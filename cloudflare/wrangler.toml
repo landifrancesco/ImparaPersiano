@@ -1,0 +1,29 @@
+# ImparaPersiano su Cloudflare Pages (direct upload via wrangler).
+# Deploy: scripts/deploy_cloudflare.sh dalla root del progetto.
+# Lo script assembla .dist/ (public/ + _headers + _routes.json) e rigenera
+# functions/_data/ da data/*.json prima di pubblicare.
+name = "impara-persiano"
+compatibility_date = "2026-12-16"
+pages_build_output_dir = ".dist"
+
+# Persistenza progressi / lezioni ingestite. Sostituire l'id con quello del
+# namespace creato (lo script di deploy lo crea e lo inserisce da solo, oppure
+# impostare KV_NAMESPACE_ID nell'ambiente). Senza KV l'app funziona lo stesso:
+# progressi solo in localStorage e ingest risponde 501, come oggi su Vercel.
+[[kv_namespaces]]
+binding = "IMPARA_KV"
+id = "<KV_NAMESPACE_ID>"
+preview_id = "<KV_NAMESPACE_ID>"
+
+# INGEST_SECRET NON va qui: è un secret, si imposta con
+#   wrangler pages secret put INGEST_SECRET --project-name impara-persiano
+# (lo script lo fa se la variabile d'ambiente INGEST_SECRET è presente).
+
+# Account/progressi per utente (D1 free). Binding impostato anche via API
+# sul progetto Pages (production+preview) il 2026-12-16, v1.7.
+[[d1_databases]]
+binding = "IMPARA_DB"
+database_name = "impara-persiano-auth"
+database_id = "56cc2422-ddfe-4394-bd1f-9c023cb61b81"
+# TURNSTILE_SECRET: secret del progetto Pages (mai qui).
+# TURNSTILE_SITEKEY: env plain_text del progetto (chiave pubblica).

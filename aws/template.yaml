@@ -1,0 +1,256 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  ImparaPersiano v1.5 su AWS: sito statico (public/, audio incluso) su S3
+  privato dietro CloudFront (OAC), API /api/* su Lambda Node 20 dietro API
+  Gateway HTTP API (stessa origine via behavior CloudFront), progressi e
+  lezioni ingestite su DynamoDB on-demand opzionale.
+  Deploy: scripts/deploy_aws.sh (vedi README.md).
+
+Parameters:
+  IngestSecret:
+    Type: String
+    Default: ''
+    NoEcho: true
+    Description: >
+      Segreto Bearer per POST /api/ingest (lezione quotidiana). Se vuoto,
+      l'ingest risponde sempre 401. Generarlo con: openssl rand -hex 32
+      e passarlo via variabile d'ambiente INGEST_SECRET a deploy_aws.sh.
+      Mai scriverlo in questo file o nel codice.
+  UseDynamoDB:
+    Type: String
+    Default: 'true'
+    AllowedValues: ['true', 'false']
+    Description: >
+      true = crea la tabella DynamoDB per progressi/ingest (consigliato,
+      costo ~0 a uso personale). false = niente tabella: progressi solo in
+      localStorage e ingest disabilitato (501), come Vercel senza KV.
+  PriceClass:
+    Type: String
+    Default: PriceClass_100
+    AllowedValues: [PriceClass_100, PriceClass_200, PriceClass_All]
+    Description: >
+      PriceClass_100 = edge in Nord America ed Europa: la piu' economica,
+      perfetta per l'uso dall'Italia.
+
+Conditions:
+  UseTable: !Equals [!Ref UseDynamoDB, 'true']
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Architectures: [arm64]
+    MemorySize: 512
+    Timeout: 15
+
+Resources:
+  # ---------------------------------------------------------------- API ---
+  DataTable:
+    Type: AWS::DynamoDB::Table
+    Condition: UseTable
+    Properties:
+      TableName: !Sub '${AWS::StackName}-data'
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: true
+
+  LambdaRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub '${AWS::StackName}-lambda-role'
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  LambdaDynamoPolicy:
+    Type: AWS::IAM::Policy
+    Condition: UseTable
+    Properties:
+      PolicyName: !Sub '${AWS::StackName}-dynamo'
+      Roles: [!Ref LambdaRole]
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action:
+              - dynamodb:GetItem
+              - dynamodb:PutItem
+            Resource: !GetAtt DataTable.Arn
+
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      CodeUri: lambda/
+      Handler: index.handler
+      Role: !GetAtt LambdaRole.Arn
+      Environment:
+        Variables:
+          TABLE_NAME: !If [UseTable, !Ref DataTable, '']
+          INGEST_SECRET: !Ref IngestSecret
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref HttpApi
+            Path: /api/{proxy+}
+            Method: ANY
+
+  HttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      # Niente CORS: il frontend chiama /api/* sulla stessa origine
+      # (CloudFront). L'endpoint execute-api diretto resta raggiungibile,
+      # ma state/progress sono aperti come oggi e ingest e' protetto
+      # dal Bearer INGEST_SECRET.
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  # --------------------------------------------------------------- Sito ---
+  SiteBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub '${AWS::StackName}-site-${AWS::AccountId}'
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+  OriginAccessControl:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${AWS::StackName}-oac'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  # Stessi header di sicurezza/noindex dell'attuale vercel.json.
+  ResponseHeadersPolicy:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub '${AWS::StackName}-headers'
+        CustomHeadersConfig:
+          Items:
+            - Header: X-Robots-Tag
+              Value: 'noindex, nofollow'
+              Override: true
+        SecurityHeadersConfig:
+          ContentTypeOptions:
+            Override: true
+          ReferrerPolicy:
+            ReferrerPolicy: no-referrer
+            Override: true
+          FrameOptions:
+            FrameOption: SAMEORIGIN
+            Override: true
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        Comment: ImparaPersiano
+        DefaultRootObject: index.html
+        PriceClass: !Ref PriceClass
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        Origins:
+          - Id: SiteOrigin
+            DomainName: !GetAtt SiteBucket.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccessControl.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+          - Id: ApiOrigin
+            DomainName: !Sub '${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+        DefaultCacheBehavior:
+          TargetOriginId: SiteOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          Compress: true
+          AllowedMethods: [GET, HEAD, OPTIONS]
+          # Managed-CachingOptimized: rispetta i Cache-Control impostati
+          # da deploy_aws.sh (audio immutable 1 anno, resto revalidate).
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+          ResponseHeadersPolicyId: !Ref ResponseHeadersPolicy
+        CacheBehaviors:
+          - PathPattern: /api/*
+            TargetOriginId: ApiOrigin
+            ViewerProtocolPolicy: redirect-to-https
+            Compress: true
+            AllowedMethods: [GET, HEAD, OPTIONS, PUT, POST, PATCH, DELETE]
+            # Managed-CachingDisabled + Managed-AllViewerExceptHostHeader
+            # (inoltra Authorization e Content-Type alla Lambda via API GW;
+            # Host deve restare quello execute-api).
+            CachePolicyId: 4135ea2d-6df8-44a8-9df3-4b5a84be39ad
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            ResponseHeadersPolicyId: !Ref ResponseHeadersPolicy
+        # SPA a pagina singola: rotte sconosciute -> index.html.
+        # Nota: anche un audio mancante tornerebbe index.html (200);
+        # il frontend lo tratta come audio non disponibile.
+        CustomErrorResponses:
+          - ErrorCode: 403
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+          - ErrorCode: 404
+            ResponseCode: 200
+            ResponsePagePath: /index.html
+            ErrorCachingMinTTL: 0
+        ViewerCertificate:
+          CloudFrontDefaultCertificate: true
+
+  SiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref SiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: AllowCloudFrontOAC
+            Effect: Allow
+            Principal:
+              Service: cloudfront.amazonaws.com
+            Action: s3:GetObject
+            Resource: !Sub '${SiteBucket.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:aws:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+
+Outputs:
+  SiteUrl:
+    Description: URL pubblico dell'app (dominio CloudFront)
+    Value: !Sub 'https://${Distribution.DomainName}'
+  DistributionId:
+    Description: ID distribuzione CloudFront (per invalidazioni)
+    Value: !Ref Distribution
+  SiteBucketName:
+    Description: Bucket S3 del sito statico (privato, solo via CloudFront)
+    Value: !Ref SiteBucket
+  ApiEndpoint:
+    Description: Endpoint diretto API Gateway (il frontend usa /api/* via CloudFront)
+    Value: !Sub 'https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com'
+  DataTableName:
+    Condition: UseTable
+    Description: Tabella DynamoDB progressi/ingest
+    Value: !Ref DataTable

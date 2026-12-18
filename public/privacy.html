@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#fdf8ec">
+<meta name="description" content="Privacy di ImparaPersiano: niente email, solo username e password.">
+<title>Privacy · ImparaPersiano</title>
+<link rel="icon" href="/logo.svg?v=313" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=313"></head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="ImparaPersiano: torna alla home">
+    <img class="brand-logo" src="/logo.svg?v=313" alt="" width="46" height="46">
+    <span class="brand-text"><strong>Impara<span>Persiano</span></strong></span>
+  </a>
+</header>
+<main class="wrap privacy-page">
+  <p class="kicker">ImparaPersiano</p>
+  <h1>Privacy, in parole semplici</h1>
+  <p class="privacy-lead"><strong>Il sito non raccoglie dati personali:
+  niente email, niente nome, niente telefono.</strong>
+  Per l’account servono solo uno username e una password.</p>
+
+  <h2>Un sito fatto con l’AI</h2>
+  <p>ImparaPersiano è un progetto personale e gratuito, creato con
+  l’aiuto dell’intelligenza artificiale. Anche lezioni, dialoghi,
+  spiegazioni e audio sono generati o preparati con strumenti AI e
+  <strong>possono contenere errori</strong> di lingua, pronuncia o cultura.
+  Usalo come supporto allo studio, non come fonte garantita.</p>
+
+  <h2>Cosa salviamo</h2>
+  <ul>
+    <li><strong>Username</strong> scelto da te. Scegline uno che non ti identifichi:
+      non usare nome e cognome se non vuoi.</li>
+    <li><strong>Password solo come hash crittografico</strong> (PBKDF2 con sale, 100.000 iterazioni: il massimo consentito dal runtime gratuito Cloudflare),
+      mai in chiaro. Nemmeno noi possiamo leggerla.</li>
+    <li><strong>Progressi di studio</strong>: XP, serie, lezioni e storie completate,
+      carte di ripasso ed eventuali frasi aggiunte da te.</li>
+    <li><strong>Sessione</strong>: un cookie tecnico (<code>impara_session</code>,
+      30 giorni) per tenerti loggato. Nessun cookie di profilazione.</li>
+    <li>Data di creazione e ultimo uso dell’account, per cancellare gli
+      account inattivi.</li>
+    <li><strong>Solo se attivi le notifiche</strong>: l’indirizzo tecnico
+      (<em>endpoint</em>) che il tuo browser assegna a questo dispositivo
+      per ricevere le push, collegato al tuo account. Niente nome, email
+      o numero di telefono. Disattivando le notifiche da Profilo,
+      l’endpoint viene cancellato.</li>
+  </ul>
+  <p>Sul tuo dispositivo, quando sei loggato, una copia dei progressi può
+  restare nella memoria locale del browser. Le registrazioni vocali degli
+  esercizi “parla” restano sul dispositivo e non vengono inviate.</p>
+
+  <h2>Servizi gratuiti usati e dati condivisi</h2>
+  <p>Il sito usa solo servizi tecnici gratuiti. Non vendiamo dati e non li
+  cediamo a terzi per marketing. I fornitori seguenti trattano solo i dati
+  necessari a far funzionare il sito:</p>
+  <ul>
+    <li><strong>Cloudflare Pages e Functions</strong> — ospitano pagine, foto,
+      audio e API. Come ogni hosting, Cloudflare tratta dati tecnici di
+      connessione, come indirizzo IP, browser e log di sicurezza.</li>
+    <li><strong>Cloudflare D1</strong> — database di account, sessioni, progressi,
+      endpoint delle notifiche (solo se le attivi) e protezioni anti-abuso.
+      Le chiavi anti-abuso sono hashate.</li>
+    <li><strong>Cloudflare Worker promemoria</strong> (<code>impara-persiano-promemoria</code>)
+      — piccolo programma gratuito con orologio automatico: alle 13:00 e
+      19:30 (ora italiana) controlla nei progressi chi non ha ancora fatto
+      la lezione del giorno e gli invia un promemoria. La nuova lezione
+      delle 7:00 viene annunciata allo stesso modo.</li>
+    <li><strong>Servizi push del tuo browser</strong> (Apple per iPhone/iPad,
+      Google per Chrome/Android, Mozilla per Firefox) — ricevono la
+      notifica <strong>cifrata</strong> e la consegnano al dispositivo.
+      Il contenuto è cifrato con le chiavi del browser: il servizio di
+      consegna non lo legge. Le notifiche sono <strong>solo opt-in</strong>:
+      partono solo se le attivi tu da Profilo e puoi disattivarle quando vuoi.</li>
+    <li><strong>Cloudflare KV</strong> — conserva lezioni e manifest audio,
+      cioè contenuti didattici, non profili utente.</li>
+    <li><strong>Cloudflare Turnstile</strong> — verifica anti-bot in registrazione
+      e login: analizza segnali del browser e indirizzo IP per distinguere
+      persone e automazioni.</li>
+    <li><strong>Microsoft Edge TTS</strong> — usato solo prima della pubblicazione
+      per generare gli MP3 con voci sintetiche persiane. A Microsoft viene
+      inviato il testo delle frasi delle lezioni, nessun dato degli utenti.
+      Quando ascolti l’audio sul sito, nessun tuo dato va a Microsoft:
+      i file sono ospitati qui.</li>
+    <li><strong>Vercel</strong> — ospita solo una vecchia copia di backup del sito
+      (versione precedente, senza account): come ogni hosting tratta dati
+      tecnici di connessione dei visitatori di quella copia.</li>
+    <li><strong>Wikimedia Commons</strong> — fonte del logo storico e delle foto
+      culturali, scaricate e ospitate su questo sito. Visitare le pagine non
+      invia dati a Wikimedia. Autori e licenze sono nei crediti qui sotto.</li>
+  </ul>
+  <p><strong>Nessuna pubblicità, nessun analytics, nessun tracker,
+  nessuna profilazione, nessuna vendita di dati.</strong>
+  Non usiamo font o script esterni, a parte Turnstile nella schermata account.</p>
+
+  <h2>Cancellazione e password persa</h2>
+  <ul>
+    <li>Puoi <strong>cancellare il tuo account in qualsiasi momento</strong> da
+      Profilo → Elimina account, con password e conferma. Vengono eliminati
+      username, hash della password, progressi, sessioni ed eventuali
+      endpoint delle notifiche.</li>
+    <li>Un account <strong>non usato per 1 anno viene cancellato automaticamente</strong>,
+      progressi compresi.</li>
+    <li>Da loggato puoi <strong>cambiare la password</strong> da
+      Profilo → Cambia password (serve la password attuale; le altre
+      sessioni vengono chiuse). Non viene raccolto nessun dato nuovo.</li>
+    <li><strong>Non esiste recupero password</strong>: non avendo la tua email,
+      se la perdi senza essere loggato, perdi account e progressi per sempre.</li>
+  </ul>
+
+  <h2>I tuoi diritti</h2>
+  <p>Secondo il GDPR hai diritto di accesso, rettifica, cancellazione,
+  limitazione, portabilità e opposizione, e puoi rivolgerti al Garante per
+  la protezione dei dati personali. Questo è un progetto personale gratuito
+  senza un titolare o un contatto formale pubblicato: non inventiamo un
+  recapito che non esiste. I diritti pratici si esercitano dall’app:
+  vedi username e progressi in Profilo e puoi cancellare tutto in autonomia.
+  Se un contatto verrà pubblicato in futuro, questa pagina sarà aggiornata.</p>
+
+  <h2>Crediti foto e logo</h2>
+  <div id="photoCredits">
+    <p>Logo: emblema Leone e Sole da Wikimedia Commons,
+    “State flag of Iran (1964–1980).svg”, pubblico dominio; composizione originale.</p>
+    <ul>
+    <li>Isfahan, Moschea dello Scià: <a href="https://commons.wikimedia.org/wiki/File:Shah_Mosque_(Isfahan).jpg">Amir Pashaei</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons (ritagliata e ridimensionata).</li>
+    <li>Isfahan, spezie al bazaar: <a href="https://commons.wikimedia.org/wiki/File:Isfahan,_Bazaar,_Iran,_21.09.2015_03.jpg">THORSTEN</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>, via Wikimedia Commons (ritagliata e ridimensionata).</li>
+    </ul>
+  </div>
+
+  <p class="privacy-back"><a href="/">Torna a ImparaPersiano</a></p>
+</main>
+<footer class="version">ImparaPersiano v3.13 · <a href="/privacy.html">Privacy</a></footer>
+</body></html>

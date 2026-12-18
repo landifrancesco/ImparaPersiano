@@ -1,0 +1,1 @@
+{"description":"ImparaPersiano API Lambda (Node 20). Nessuna dipendenza: AWS SDK v3 e' nel runtime.","engines":{"node":">=20"},"main":"index.js","name":"impara-persiano-api","private":true,"version":"1.5.0"}

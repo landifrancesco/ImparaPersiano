@@ -1,0 +1,45 @@
+name: iOS unsigned IPA
+# Da mettere alla radice del repo GitHub: .github/workflows/ios-unsigned-ipa.yml
+# (qui sta in ios-app/.github/workflows/ per non toccare il resto del progetto;
+#  i path sotto assumono che il repo contenga farsi-vercel/ con ios-app/ dentro.
+#  Se il repo è solo ios-app/, togli il prefisso farsi-vercel/ dai path.)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: farsi-vercel/ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Installa dipendenze
+        run: npm install
+      - name: Copia web app e sincronizza Capacitor
+        run: |
+          npm run copy-web
+          if [ ! -d ios ]; then npx cap add ios; fi
+          npx cap sync ios
+      - name: Permesso microfono (esercizi di pronuncia)
+        run: |
+          PLIST=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Add :NSMicrophoneUsageDescription string 'ImparaPersiano usa il microfono per gli esercizi di pronuncia.'" "$PLIST" || \
+          /usr/libexec/PlistBuddy -c "Set :NSMicrophoneUsageDescription 'ImparaPersiano usa il microfono per gli esercizi di pronuncia.'" "$PLIST"
+      - name: Build non firmata
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App \
+            -configuration Release -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Pacchettizza IPA non firmata
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qry ImparaPersiano-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImparaPersiano-unsigned-ipa
+          path: farsi-vercel/ios-app/ImparaPersiano-unsigned.ipa

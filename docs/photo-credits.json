@@ -1,0 +1,80 @@
+{
+  "generated": "2026-12-16",
+  "source": "Wikimedia Commons (verified via Commons API imageinfo/extmetadata; originals SHA-1 matched the API record)",
+  "notes": [
+    "v2.2: home ospite con sole 2 foto piccole (hero Isfahan + spezie bazaar); le altre foto sono state rimosse dal sito e dai crediti.",
+    "Entrambe CC BY-SA 4.0: attribuzione con link a fonte e licenza in privacy.html, ritaglio/ridimensionamento indicati.",
+    "File locali in public/photos/ (480 e 960 WebP), mai hotlink a Wikimedia."
+  ],
+  "total_bytes": 271328,
+  "photos": [
+    {
+      "id": "isfahan-shah-mosque",
+      "role": "home (v2.2: una delle 2 sole foto, piccola)",
+      "subject": "Isfahan: Shah Mosque dome and tilework, seen from below",
+      "alt_it": "Cupola e maioliche turchesi della Moschea dello Scià a Isfahan, viste dal basso",
+      "files": [
+        {
+          "path": "public/photos/isfahan-shah-mosque-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 36410
+        },
+        {
+          "path": "public/photos/isfahan-shah-mosque-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 170848
+        }
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Shah_Mosque_(Isfahan).jpg",
+      "commons_file_title": "File:Shah Mosque (Isfahan).jpg",
+      "original_dimensions": {
+        "width": 8210,
+        "height": 5423,
+        "bytes": 49101374
+      },
+      "author": "Amir Pashaei",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution_required": true,
+      "attribution_text": "Amir Pashaei, CC BY-SA 4.0, via Wikimedia Commons (cropped and resized)",
+      "changes": "Cropped to 3:2, resized and converted to WebP; no other alteration.",
+      "webp_quality": 48
+    },
+    {
+      "id": "isfahan-bazaar-spices",
+      "role": "home (v2.2: una delle 2 sole foto, piccola)",
+      "subject": "Isfahan: colourful spices in a bowl at the bazaar",
+      "alt_it": "Spezie colorate in una ciotola al bazaar di Isfahan",
+      "files": [
+        {
+          "path": "public/photos/isfahan-bazaar-spices-480.webp",
+          "width": 480,
+          "height": 320,
+          "bytes": 16142
+        },
+        {
+          "path": "public/photos/isfahan-bazaar-spices-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 47928
+        }
+      ],
+      "source_url": "https://commons.wikimedia.org/wiki/File:Isfahan,_Bazaar,_Iran,_21.09.2015_03.jpg",
+      "commons_file_title": "File:Isfahan, Bazaar, Iran, 21.09.2015 03.jpg",
+      "original_dimensions": {
+        "width": 3000,
+        "height": 2000,
+        "bytes": 997499
+      },
+      "author": "THORSTEN",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attribution_required": true,
+      "attribution_text": "THORSTEN, CC BY-SA 4.0, via Wikimedia Commons (cropped and resized)",
+      "changes": "Cropped to 3:2, resized and converted to WebP; no other alteration.",
+      "webp_quality": 72
+    }
+  ]
+}

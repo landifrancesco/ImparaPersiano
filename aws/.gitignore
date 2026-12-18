@@ -1,0 +1,3 @@
+.aws-sam/
+lambda/data/
+samconfig.toml

@@ -1,0 +1,1 @@
+{"description":"Pages Functions di ImparaPersiano (Cloudflare). type=module solo per i test locali con node.","name":"impara-persiano-cloudflare","private":true,"scripts":{"test":"node tests/smoke.js"},"type":"module"}

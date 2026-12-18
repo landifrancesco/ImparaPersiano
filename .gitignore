@@ -1,0 +1,29 @@
+# Segreti — mai in repo
+.notify-secret
+.vapid-public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+*secret*
+*token*.json
+credentials*.json
+
+# Cache / stato locale deploy
+.uploaded-shas.json
+.vercel/
+.wrangler/
+
+# Ambienti e dipendenze
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Sistema / editor
+.DS_Store
+*.log
