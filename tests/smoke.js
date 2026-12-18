@@ -116,8 +116,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.13 una sola volta (footer home)', (html.match(/v3\.13/g) || []).length === 1 &&
-      html.includes('?v=313') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.14 una sola volta (footer home)', (html.match(/v3\.14/g) || []).length === 1 &&
+      html.includes('?v=314') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -402,7 +402,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
     check('cultura persiana nelle nuove lezioni', ['Nowruz','haft-sin','Yalda','taarof','Hafez'].every(k => JSON.stringify(s.lessons).includes(k)));
     check('carte con registro/varianti v3.3', s.phrases.filter(p => p.variante).length >= 80 &&
       s.phrases.filter(p => p.variante).every(p => p.registro && p.variante.tts_fa));
-    check('seedVersion 10 (v3.11 glossario)', s.seedVersion === 10);
+    check('seedVersion 11 (v3.14 traduzioni registro)', s.seedVersion === 11);
     check('personaggio femminile sempre Elham, mai il vecchio nome',
       !/\bSa/.test('x') && !new RegExp('\\bSa'+'ra\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases)) &&
       JSON.stringify(s.lessons).includes('Elham') && !appJsText.includes('Sa'+'ra'));
@@ -444,7 +444,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3\.13/g) || []).length === 1 && privacyHtml.includes('?v=313'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3\.14/g) || []).length === 1 && privacyHtml.includes('?v=314'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -456,6 +456,12 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'ELIMINA','/api/auth/delete','migrate-username'].every(k => appJsText.includes(k)) &&
       !appJsText.includes('mergeProgress') && !appJsText.includes('authEmail') &&
       !appJsText.includes('entrano nel tuo account'));
+    check('v3.14 fix QA: INIZIA non copre etichetta, tooltip sotto in alto, traduzione storia hidden, Lei coerente, bekheir unico',
+      appJsText.includes('has-start') && cssText0.includes('.node-wrap.has-start{margin-top:22px}') &&
+      appJsText.includes('r.top > 190') && cssText0.includes('.bubble-it[hidden]{display:none}') &&
+      appJsText.includes('pair[want].italiano') && appJsText.includes('entryMeanings') &&
+      JSON.stringify(s).includes('Lei come sta?') && !JSON.stringify(s).includes('bekheyr') &&
+      !JSON.stringify(s).includes('la gargarismi') && s.gloss && !!s.gloss.bekheir);
     check('v3.13 cambio password in Profilo (attuale+nuova+ripeti, validazione live)',
       ['Cambia password','chpwCurrent','chpwNew','chpwConfirm',
        '/api/auth/change-password','Le altre sessioni sono state chiuse',
@@ -479,8 +485,8 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'al giorno finché non la fai','/api/push/subscribe','/api/push/test',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-    check('service worker v313 con handler push + click',
-      swText.includes('impara-persiano-v313') && swText.includes('?v=313') && swText.includes("addEventListener('push'") &&
+    check('service worker v314 con handler push + click',
+      swText.includes('impara-persiano-v314') && swText.includes('?v=314') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 

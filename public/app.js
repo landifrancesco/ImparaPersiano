@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.13 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.14 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -215,7 +215,7 @@ function toggleGloss(btn) {
   glossTipEl.style.maxWidth = tw + 'px';
   const left = Math.max(12, Math.min(r.left + r.width / 2 - tw / 2, window.innerWidth - tw - 12));
   glossTipEl.style.left = left + 'px';
-  const above = r.top > 110;
+  const above = r.top > 190; // v3.14: sotto se vicino al bordo alto (non copre NUOVA FRASE)
   glossTipEl.style.top = (above ? r.top - glossTipEl.offsetHeight - 8 : r.bottom + 8) + 'px';
 }
 document.addEventListener('click', e => {
@@ -612,7 +612,7 @@ function viewPercorso() {
         const n = { type, date: l.date, lesson: l };
         const state = nodeState(n);
         const label = type === 'lesson' ? l.topic.split(':')[0] : 'Storia';
-        h += `<div class="node-wrap p${nodeIdx % 8}">
+        h += `<div class="node-wrap p${nodeIdx % 8}${state === 'current' ? ' has-start' : ''}">
           ${state === 'current' ? '<div class="start-bubble">INIZIA</div>' : ''}
           <button class="node c-${unit.color} ${state}"
             data-node-type="${type}" data-node-date="${l.date}"
@@ -690,6 +690,7 @@ function phraseEntries() {
   return entries;
 }
 const entryForms = f => [f.finglish, f.variante && f.variante.finglish].filter(Boolean);
+const entryMeanings = f => [f.italiano, f.variante && f.variante.italiano].filter(Boolean);
 function synonymVariants(text) {
   const out = new Set();
   const base = String(text || '');
@@ -709,10 +710,10 @@ function equivalentForms(answer) {
   const meanings = new Set();
   for (const f of entries)
     if (entryForms(f).some(x => normalize(x) === normalize(answer)))
-      meanings.add(meaningKey(f.italiano));
+      entryMeanings(f).forEach(m => meanings.add(meaningKey(m)));
   for (const f of entries) {
     if (entryForms(f).some(x => normalize(x) === normalize(answer)) ||
-        (f.italiano && meanings.has(meaningKey(f.italiano))))
+        entryMeanings(f).some(m => meanings.has(meaningKey(m))))
       entryForms(f).forEach(x => out.add(normalize(x)));
   }
   synonymVariants(answer).forEach(x => out.add(normalize(x)));
@@ -727,12 +728,12 @@ function equivalentMeanings(answerIt) {
   const entries = phraseEntries();
   const forms = new Set();
   for (const f of entries)
-    if (meaningKey(f.italiano) === meaningKey(answerIt))
+    if (entryMeanings(f).some(m => meaningKey(m) === meaningKey(answerIt)))
       entryForms(f).forEach(x => forms.add(normalize(x)));
   for (const f of entries)
     if (entryForms(f).some(x => forms.has(normalize(x)) ||
         synonymVariants(x).some(y => forms.has(normalize(y))))) {
-      out.add(normalize(f.italiano)); out.add(meaningKey(f.italiano));
+      entryMeanings(f).forEach(m => { out.add(normalize(m)); out.add(meaningKey(m)); });
     }
   for (const cluster of MEANING_CLUSTERS)
     if (cluster.includes(meaningKey(answerIt)))
@@ -753,10 +754,12 @@ function registerPair(phrase) {
   const voce = phrase.voce || 'femminile';
   const pair = { nota: phrase.nota_registro || '' };
   pair[phrase.registro || 'informale'] =
-    { finglish: phrase.finglish, tts_fa: phrase.tts_fa, voce };
+    { finglish: phrase.finglish, tts_fa: phrase.tts_fa, voce,
+      italiano: phrase.italiano || '' };
   pair[phrase.variante.registro] =
     { finglish: phrase.variante.finglish, tts_fa: phrase.variante.tts_fa,
-      voce: phrase.variante.voce || voce };
+      voce: phrase.variante.voce || voce,
+      italiano: phrase.variante.italiano || phrase.italiano || '' };
   return (pair.informale && pair.formale) ? pair : null;
 }
 function effectivePhrase(phrase, mode, idx = 0) {
@@ -767,6 +770,8 @@ function effectivePhrase(phrase, mode, idx = 0) {
   out.shownRegistro = want;
   out.finglish = pair[want].finglish;
   out.tts_fa = pair[want].tts_fa;
+  // v3.14: la traduzione segue il registro mostrato (tu/Lei coerenti)
+  if (pair[want].italiano) out.italiano = pair[want].italiano;
   return out;
 }
 const REG_SITUAZIONI = {
@@ -779,7 +784,7 @@ function registerExercise(phrase, want, pool, salt = 0, mode = 'entrambi') {
   const pair = registerPair(phrase);
   if (!pair) return null;
   const other = want === 'formale' ? 'informale' : 'formale';
-  const significato = String(phrase.italiano || '').replace(/\s*\([^)]*\)/g, '').trim();
+  const significato = String(pair[want].italiano || phrase.italiano || '').replace(/\s*\([^)]*\)/g, '').trim();
   const situazioni = REG_SITUAZIONI[want];
   const eq = equivalentForms(pair[want].finglish);
   eq.add(normalize(pair[other].finglish));
@@ -1462,7 +1467,7 @@ function finishSession() {
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=313" alt="" width="96" height="96">
+    <img src="/logo.svg?v=314" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2181,7 +2186,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=313" alt="" width="88" height="88">
+    <img src="/logo.svg?v=314" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2221,7 +2226,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=313" alt="" width="90" height="90">
+      <img src="/logo.svg?v=314" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();

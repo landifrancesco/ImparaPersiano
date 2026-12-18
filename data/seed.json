@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 10,
+ "seedVersion": 11,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -420,7 +420,8 @@
        "registro": "formale",
        "finglish": "shomaa az man javaantar hastid?",
        "tts_fa": "شما از من جوان‌تر هستید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "Lei è più giovane di me?"
       }
      },
      {
@@ -465,7 +466,8 @@
        "registro": "formale",
        "finglish": "kodaam raa bishtar dust daarid?",
        "tts_fa": "کدام را بیشتر دوست دارید؟",
-       "voce": "maschile"
+       "voce": "maschile",
+       "italiano": "quale Le piace di più?"
       }
      }
     ],
@@ -914,7 +916,8 @@
        "registro": "formale",
        "finglish": "shomaa chi fekr mikonid?",
        "tts_fa": "شما چی فکر می‌کنید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "Lei cosa pensa?"
       }
      },
      {
@@ -959,7 +962,8 @@
        "registro": "formale",
        "finglish": "shaayad hagh baa shomaa baashad",
        "tts_fa": "شاید حق با شما باشد",
-       "voce": "maschile"
+       "voce": "maschile",
+       "italiano": "forse ha ragione Lei"
       }
      }
     ],
@@ -2801,7 +2805,8 @@
        "registro": "formale",
        "finglish": "baraaye shomaa kaadu gereftam",
        "tts_fa": "برای شما کادو گرفتم",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "Le ho preso un regalo"
       }
      },
      {
@@ -2816,7 +2821,8 @@
        "registro": "formale",
        "finglish": "cheraa zahmat keshidid?",
        "tts_fa": "چرا زحمت کشیدید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "perché si è disturbato/a? (grazie!)"
       }
      },
      {
@@ -3255,7 +3261,8 @@
        "registro": "formale",
        "finglish": "be shomaa khosh gozasht?",
        "tts_fa": "به شما خوش گذشت؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "si è divertito/a?"
       }
      },
      {
@@ -3686,7 +3693,8 @@
        "registro": "formale",
        "finglish": "daarid che kaar mikonid?",
        "tts_fa": "دارید چه کار می‌کنید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "cosa sta facendo?"
       }
      },
      {
@@ -3755,7 +3763,8 @@
        "registro": "formale",
        "finglish": "zud biyaaid!",
        "tts_fa": "زود بیایید!",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "venga presto! / si sbrighi!"
       }
      }
     ],
@@ -4163,7 +4172,8 @@
        "registro": "formale",
        "finglish": "kojaa miravid?",
        "tts_fa": "کجا می‌روید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "dove va?"
       }
      },
      {
@@ -4693,7 +4703,8 @@
        "registro": "formale",
        "finglish": "taarof nakonid!",
        "tts_fa": "تعارف نکنید!",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "non faccia complimenti! (mangi!)"
       }
      }
     ],
@@ -5104,7 +5115,8 @@
        "registro": "formale",
        "finglish": "sobhaane khordid?",
        "tts_fa": "صبحانه خوردید؟",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "ha fatto colazione?"
       }
      },
      {
@@ -7013,7 +7025,8 @@
       "variante": {
        "registro": "formale",
        "finglish": "chaai mikhorid yaa ghahve?",
-       "tts_fa": "چایی می‌خورید یا قهوه؟"
+       "tts_fa": "چایی می‌خورید یا قهوه؟",
+       "italiano": "Beve tè o caffè?"
       }
      },
      {
@@ -7412,14 +7425,15 @@
      {
       "finglish": "khubi? che khabar?",
       "italiano": "Stai bene? Che si dice?",
-      "nota_it": "La coppia classica dopo il saluto. kh è gutturale, come fare la gargarismi leggeri.",
+      "nota_it": "La coppia classica dopo il saluto. kh è gutturale, come fare i gargarismi leggeri.",
       "tts_fa": "خوبی؟ چه خبر؟",
       "registro": "informale",
       "nota_registro": "Con -i parli a un amico (to = tu); con -id e shomaa dai del Lei: sconosciuti, professori, persone più grandi.",
       "variante": {
        "registro": "formale",
        "finglish": "shomaa khubid? che khabar?",
-       "tts_fa": "شما خوبید؟ چه خبر؟"
+       "tts_fa": "شما خوبید؟ چه خبر؟",
+       "italiano": "Sta bene? Che si dice?"
       }
      },
      {
@@ -7445,7 +7459,8 @@
       "variante": {
        "registro": "formale",
        "finglish": "shomaa chetor hastid?",
-       "tts_fa": "شما چطور هستید؟"
+       "tts_fa": "شما چطور هستید؟",
+       "italiano": "Lei come sta?"
       }
      },
      {
@@ -7749,7 +7764,7 @@
   {
    "finglish": "khubi? che khabar?",
    "italiano": "Stai bene? Che si dice?",
-   "nota_it": "La coppia classica dopo il saluto. kh è gutturale, come fare la gargarismi leggeri.",
+   "nota_it": "La coppia classica dopo il saluto. kh è gutturale, come fare i gargarismi leggeri.",
    "tts_fa": "خوبی؟ چه خبر؟",
    "voce": "femminile",
    "topic": "Saluti e prime parole",
@@ -7768,7 +7783,8 @@
     "registro": "formale",
     "finglish": "shomaa khubid? che khabar?",
     "tts_fa": "شما خوبید؟ چه خبر؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Sta bene? Che si dice?"
    }
   },
   {
@@ -7793,7 +7809,8 @@
     "registro": "formale",
     "finglish": "shomaa chetor hastid?",
     "tts_fa": "شما چطور هستید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Lei come sta?"
    }
   },
   {
@@ -8007,7 +8024,8 @@
     "registro": "formale",
     "finglish": "taarof nakonid, raahat baashid!",
     "tts_fa": "تعارف نکنید، راحت باشید!",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Non faccia cerimonie, si metta comodo/a!"
    }
   },
   {
@@ -8082,7 +8100,8 @@
     "registro": "formale",
     "finglish": "chaai mikhorid yaa ghahve?",
     "tts_fa": "چایی می‌خورید یا قهوه؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Beve tè o caffè?"
    }
   },
   {
@@ -8282,7 +8301,8 @@
     "registro": "formale",
     "finglish": "mehmaan-e man hastid",
     "tts_fa": "مهمان من هستید",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "È mio ospite (offro io)"
    }
   },
   {
@@ -8639,7 +8659,8 @@
     "registro": "formale",
     "finglish": "shomaa chetor hastid?",
     "tts_fa": "شما چطور هستید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Lei come sta?"
    }
   },
   {
@@ -8664,7 +8685,8 @@
     "registro": "informale",
     "finglish": "chetori?",
     "tts_fa": "چطوری؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "come stai? (amico)"
    }
   },
   {
@@ -8757,7 +8779,8 @@
     "registro": "formale",
     "finglish": "khosh aamadid",
     "tts_fa": "خوش آمدید",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "benvenuto/a (formale)"
    }
   },
   {
@@ -8832,7 +8855,8 @@
     "registro": "formale",
     "finglish": "chaai mikhorid?",
     "tts_fa": "چایی می‌خورید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "beve un tè?"
    }
   },
   {
@@ -8857,7 +8881,8 @@
     "registro": "formale",
     "finglish": "ghazaa khordid?",
     "tts_fa": "غذا خوردید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "ha mangiato?"
    }
   },
   {
@@ -9750,7 +9775,8 @@
     "registro": "formale",
     "finglish": "daarid che kaar mikonid?",
     "tts_fa": "دارید چه کار می‌کنید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "cosa sta facendo?"
    }
   },
   {
@@ -9885,7 +9911,8 @@
     "registro": "formale",
     "finglish": "sobhaane khordid?",
     "tts_fa": "صبحانه خوردید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "ha fatto colazione?"
    }
   },
   {
@@ -10117,7 +10144,8 @@
     "registro": "formale",
     "finglish": "taarof nakonid!",
     "tts_fa": "تعارف نکنید!",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "non faccia complimenti! (mangi!)"
    }
   },
   {
@@ -10142,7 +10170,8 @@
     "registro": "formale",
     "finglish": "kojaa miravid?",
     "tts_fa": "کجا می‌روید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "dove va?"
    }
   },
   {
@@ -10355,7 +10384,8 @@
     "registro": "formale",
     "finglish": "zud biyaaid!",
     "tts_fa": "زود بیایید!",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "venga presto! / si sbrighi!"
    }
   },
   {
@@ -10443,7 +10473,8 @@
     "registro": "formale",
     "finglish": "be shomaa khosh gozasht?",
     "tts_fa": "به شما خوش گذشت؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "si è divertito/a?"
    }
   },
   {
@@ -10569,7 +10600,8 @@
     "registro": "formale",
     "finglish": "baraaye shomaa kaadu gereftam",
     "tts_fa": "برای شما کادو گرفتم",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Le ho preso un regalo"
    }
   },
   {
@@ -10594,7 +10626,8 @@
     "registro": "formale",
     "finglish": "cheraa zahmat keshidid?",
     "tts_fa": "چرا زحمت کشیدید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "perché si è disturbato/a? (grazie!)"
    }
   },
   {
@@ -11023,7 +11056,8 @@
     "registro": "formale",
     "finglish": "shomaa chi fekr mikonid?",
     "tts_fa": "شما چی فکر می‌کنید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Lei cosa pensa?"
    },
    "topic": "Opinioni: secondo me",
    "box": 0,
@@ -11098,7 +11132,8 @@
     "registro": "formale",
     "finglish": "shaayad hagh baa shomaa baashad",
     "tts_fa": "شاید حق با شما باشد",
-    "voce": "maschile"
+    "voce": "maschile",
+    "italiano": "forse ha ragione Lei"
    },
    "topic": "Opinioni: secondo me",
    "box": 0,
@@ -11173,7 +11208,8 @@
     "registro": "formale",
     "finglish": "shomaa az man javaantar hastid?",
     "tts_fa": "شما از من جوان‌تر هستید؟",
-    "voce": "femminile"
+    "voce": "femminile",
+    "italiano": "Lei è più giovane di me?"
    },
    "topic": "Confronti: più e meno",
    "box": 0,
@@ -11248,7 +11284,8 @@
     "registro": "formale",
     "finglish": "kodaam raa bishtar dust daarid?",
     "tts_fa": "کدام را بیشتر دوست دارید؟",
-    "voce": "maschile"
+    "voce": "maschile",
+    "italiano": "quale Le piace di più?"
    },
    "topic": "Confronti: più e meno",
    "box": 0,
