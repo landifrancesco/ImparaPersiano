@@ -116,8 +116,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.14 una sola volta (footer home)', (html.match(/v3\.14/g) || []).length === 1 &&
-      html.includes('?v=314') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.15 una sola volta (footer home)', (html.match(/v3\.15/g) || []).length === 1 &&
+      html.includes('?v=315') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -145,7 +145,8 @@ async function main() {
       { dayNumber: 22, topic: 'Y' }]);
     check('unitTitle titola unità, giorno 22 apre U4', uT[2].title === 'Unità 3 · Al mercato' &&
       uT.length === 4 && uT[3].lessons[0].dayNumber === 22);
-    check('riga unità chiara in home e percorso', appJsText.includes("Ogni unità ha 7 lezioni") &&
+    check('riga unità chiara senza doppione 7:00 in home e percorso', appJsText.includes("Ogni unità ha 7 lezioni: finita un\\'unità, ne inizia una nuova") &&
+      !appJsText.includes("Ogni unità ha 7 lezioni. Ogni giorno alle 7:00") &&
       (appJsText.match(/units-line/g) || []).length >= 2);
     check('preview ospite: solo righe unità + prossima, niente giorni', landingJs0.includes('unit-next') &&
       landingJs0.includes('in arrivo') && !appJsText.includes('lesson-row') && !landingJs0.includes('Giorno '));
@@ -444,7 +445,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3\.14/g) || []).length === 1 && privacyHtml.includes('?v=314'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3\.15/g) || []).length === 1 && privacyHtml.includes('?v=315'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -485,8 +486,8 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'al giorno finché non la fai','/api/push/subscribe','/api/push/test',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-    check('service worker v314 con handler push + click',
-      swText.includes('impara-persiano-v314') && swText.includes('?v=314') && swText.includes("addEventListener('push'") &&
+    check('service worker v315 con handler push + click',
+      swText.includes('impara-persiano-v315') && swText.includes('?v=315') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 

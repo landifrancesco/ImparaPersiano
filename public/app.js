@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.14 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.15 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -19,7 +19,7 @@ const MAX_HEARTS = 3; // v3.4: 3 cuori per tentativo, reset a ogni quiz, nessun 
 const UNIT_SIZE = 7;
 const UNIT_NAMES = { 1: 'Primi passi in Persia', 2: 'Vita vera e feste' };
 const UNIT_COLORS = ['lapis', 'turq', 'saffron', 'terra', 'green'];
-const UNITS_LINE = '🗺️ Ogni unità ha 7 lezioni. Ogni giorno alle 7:00 una lezione nuova: finita un\'unità, ne inizia una nuova.';
+const UNITS_LINE = '🗺️ Ogni unità ha 7 lezioni: finita un\'unità, ne inizia una nuova.'; // v3.15: niente doppione con il banner delle 7:00
 function buildUnits(lessons) {
   const units = [];
   for (const l of lessons) {
@@ -1467,7 +1467,7 @@ function finishSession() {
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=314" alt="" width="96" height="96">
+    <img src="/logo.svg?v=315" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2186,7 +2186,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=314" alt="" width="88" height="88">
+    <img src="/logo.svg?v=315" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2226,7 +2226,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=314" alt="" width="90" height="90">
+      <img src="/logo.svg?v=315" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();
