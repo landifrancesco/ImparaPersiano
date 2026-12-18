@@ -22,6 +22,7 @@ import base64
 import json
 import mimetypes
 import pathlib
+import os
 import subprocess
 import sys
 import urllib.request
@@ -107,8 +108,14 @@ def main():
     try:
         # v2.0: rimuovi il vecchio progresso condiviso KV (non piu usato)
         try:
-            http("DELETE", f"{API}/accounts/{account_id}/storage/kv/namespaces/"
-                           "<KV_NAMESPACE_ID>/values/farsi%3Aprogress", token)
+            kv_id = os.environ.get("IMPARA_KV_ID", "")
+            if not kv_id and pathlib.Path(".env.forgejo-sync").exists():
+                for line in pathlib.Path(".env.forgejo-sync").read_text().splitlines():
+                    if line.startswith("IMPARA_KV_ID="):
+                        kv_id = line.split("=", 1)[1].strip()
+            if kv_id:
+                http("DELETE", f"{API}/accounts/{account_id}/storage/kv/namespaces/"
+                               f"{kv_id}/values/farsi%3Aprogress", token)
             print("KV: vecchia chiave farsi:progress rimossa")
         except Exception as e:
             print("KV cleanup non riuscito (non bloccante):", type(e).__name__)
