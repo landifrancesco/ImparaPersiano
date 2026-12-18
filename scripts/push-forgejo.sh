@@ -13,4 +13,4 @@ git -c credential.helper= \
   -c "http.https://$FORGEJO_HOST/.extraHeader=CF-Access-Client-Id: $CF_ACCESS_CLIENT_ID" \
   -c "http.https://$FORGEJO_HOST/.extraHeader=CF-Access-Client-Secret: $CF_ACCESS_CLIENT_SECRET" \
   -c http.userAgent='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36' \
-  push "https://$FORGEJO_HOST/$FORGEJO_BOT_USER/impara-persiano.git" main
+  push "$@" "https://$FORGEJO_HOST/$FORGEJO_BOT_USER/impara-persiano.git" main
