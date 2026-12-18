@@ -7,6 +7,7 @@ set -a
 # shellcheck disable=SC1091
 source .env.forgejo-sync
 set +a
+./scripts/check-secrets.sh
 export GIT_TERMINAL_PROMPT=0
 git -c credential.helper= \
   -c credential.helper='!f() { echo "username=$FORGEJO_BOT_USER"; echo "password=$FORGEJO_BOT_TOKEN"; }; f' \
