@@ -170,7 +170,7 @@ const req = (method, body, headers = {}) => new Request('https://impara-persiano
 });
 const SECRET = 'test-secret-non-reale';
 const lesson = {
-  date: '2026-12-30', dayNumber: 16, topic: 'Test',
+  date: '2027-01-15', dayNumber: 99, topic: 'Test',
   content: { titolo_it: 'Prova', dialogo: [], quiz: {} },
 };
 
@@ -179,8 +179,8 @@ async function main() {
   let r = await stateGet({ env: {} });
   let s = await r.json();
   check('state senza KV -> 200 ok', r.status === 200 && s.ok);
-  check('state seedVersion 11', s.seedVersion === 11, `v=${s.seedVersion}`);
-  check('state ospite: 16 anteprime lezione', s.lessons.length === 16 && s.guest === true, `n=${s.lessons.length}`);
+  check('state seedVersion 12', s.seedVersion === 12, `v=${s.seedVersion}`);
+  check('state ospite: 17 anteprime lezione', s.lessons.length === 17 && s.guest === true, `n=${s.lessons.length}`);
   check('state kvConfigured false, kvProgress null', s.kvConfigured === false && s.kvProgress === null);
   check('state ospite: niente contenuto giocabile (frasi/audio/dialoghi)',
     s.phrases.length === 0 && Object.keys(s.gloss || {}).length === 0 && Object.keys(s.audioManifest).length === 0 &&
@@ -198,7 +198,7 @@ async function main() {
   check('state con KV -> kvConfigured true', s.kvConfigured === true);
   check('state ospite: kvProgress null (niente progresso condiviso)', s.kvProgress === null && s.user === null);
   check('state ospite: lezione ingestita solo anteprima in testa',
-    s.lessons.length === 16 && s.lessons[0].date === '2026-12-30' && s.lessons[0].locked && !s.lessons[0].content.dialogo);
+    s.lessons.length === 18 && s.lessons[0].date === '2027-01-15' && s.lessons[0].locked && !s.lessons[0].content.dialogo);
 
   // --- /api/progress ---
   const prog = { xp: 60, phrases: [], updatedAt: '2026-12-21T00:00:00.000Z' };
@@ -224,11 +224,11 @@ async function main() {
   check('ingest GET ospite -> solo anteprima seed', r.status === 200 && s.source === 'seed' && s.guest === true && s.lesson.locked && !s.lesson.content.dialogo);
   r = await ingestGet({ env: { IMPARA_KV: kv } });
   s = await r.json();
-  check('ingest GET ospite con KV -> anteprima KV', s.source === 'kv' && s.lesson.date === '2026-12-30' && !s.lesson.content.dialogo);
+  check('ingest GET ospite con KV -> anteprima KV', s.source === 'kv' && s.lesson.date === '2027-01-15' && !s.lesson.content.dialogo);
   r = await ingestGet({ request: req('GET', undefined, { Authorization: `Bearer ${SECRET}` }),
     env: { INGEST_SECRET: SECRET, IMPARA_KV: kv } });
   s = await r.json();
-  check('ingest GET con Bearer -> lezione completa', s.lesson.date === '2026-12-30' && Array.isArray(s.lesson.content.dialogo));
+  check('ingest GET con Bearer -> lezione completa', s.lesson.date === '2027-01-15' && Array.isArray(s.lesson.content.dialogo));
 
   r = await ingestPost({ request: req('POST', { lesson }), env: { INGEST_SECRET: SECRET } });
   check('ingest POST senza Bearer -> 401', r.status === 401);
@@ -262,9 +262,9 @@ async function main() {
     env: { INGEST_SECRET: SECRET, IMPARA_KV: kv3 },
   });
   s = await r.json();
-  check('ingest con Bearer+KV -> stored', r.status === 200 && s.stored === true && s.date === '2026-12-30');
+  check('ingest con Bearer+KV -> stored', r.status === 200 && s.stored === true && s.date === '2027-01-15');
   check('ingest salva latestLesson e lesson:<data>',
-    !!kv3.map.get('farsi:latestLesson') && !!kv3.map.get('farsi:lesson:2026-12-30'));
+    !!kv3.map.get('farsi:latestLesson') && !!kv3.map.get('farsi:lesson:2027-01-15'));
   check('ingest unisce audioManifest in KV',
     JSON.parse(kv3.map.get('farsi:audioManifest'))['prova|femminile|normal'] === '/audio/prova.mp3');
   check('ingest metodo non GET/POST -> 405', ingestAny().status === 405);
@@ -423,7 +423,7 @@ async function main() {
   check('state account: progressi server propri + username',
     s.kvProgress.xp === 123 && s.user.username === 'studente_1');
   check('state account: contenuto completo sbloccato, Francesco, registro v3.3',
-    s.guest === false && s.lessons.length === 16 && s.phrases.length >= 140 &&
+    s.guest === false && s.lessons.length === 17 && s.phrases.length >= 140 &&
     Object.keys(s.audioManifest).length > 100 &&
     s.lessons.every(l => Array.isArray(l.content.dialogo) && l.content.quiz) &&
     JSON.stringify(s.lessons).includes('Francesco') &&

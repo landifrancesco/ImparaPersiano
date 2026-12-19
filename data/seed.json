@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 11,
+ "seedVersion": 12,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -7739,6 +7739,505 @@
      ]
     }
    }
+  },
+  {
+   "date": "2026-12-31",
+   "dayNumber": 17,
+   "topic": "Raccontare: prima, poi, alla fine",
+   "content": {
+    "titolo_it": "Raccontare in ordine: aval, ba'd, aakhar",
+    "dialogo": [
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "diruz chi shod? daastaan ro ta'rif kon!",
+      "italiano": "Ieri cosa è successo? Racconta la storia!",
+      "tts_fa": "دیروز چی شد؟ داستان رو تعریف کن!",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "aval chaai khordim, ba'd raftim baazaar.",
+      "italiano": "Prima abbiamo bevuto il tè, poi siamo andati al bazaar.",
+      "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "ba'd chi shod?",
+      "italiano": "E poi cosa è successo?",
+      "tts_fa": "بعد چی شد؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "unjaa ye daastaan-e qashang shenidam.",
+      "italiano": "Lì ho sentito una bella storia.",
+      "tts_fa": "اونجا یه داستان قشنگ شنیدم.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "aakhar chi shod?",
+      "italiano": "Alla fine cosa è successo?",
+      "tts_fa": "آخر چی شد؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "aakhar hame khandidim! ba'dan baraat ta'rif mikonam.",
+      "italiano": "Alla fine abbiamo riso tutti! Te lo racconto dopo.",
+      "tts_fa": "آخر همه خندیدیم! بعداً برات تعریف می‌کنم.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "na, alaan ta'rif kon!",
+      "italiano": "No, raccontalo adesso!",
+      "tts_fa": "نه، الان تعریف کن!",
+      "registro": "informale"
+     }
+    ],
+    "scelte": [
+     {
+      "situazione_it": "Elham vuole la giornata di ieri in ordine: inizia il racconto.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "diruz chi shod?",
+       "italiano": "Ieri cosa è successo?",
+       "tts_fa": "دیروز چی شد؟"
+      },
+      "opzioni": [
+       {
+        "finglish": "aval chaai khordim, ba'd raftim baazaar.",
+        "italiano": "Prima abbiamo bevuto il tè, poi siamo andati al bazaar.",
+        "nota_it": "Racconto in ordine: aval (prima) e ba'd (poi) guidano chi ascolta. Si può dire anche solo raftim baazaar, ma senza aval/ba'd la storia perde il filo.",
+        "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "ba'd chi shod?",
+         "italiano": "E poi cosa è successo?",
+         "tts_fa": "بعد چی شد؟"
+        }
+       },
+       {
+        "finglish": "raftim baazaar.",
+        "italiano": "Siamo andati al bazaar.",
+        "nota_it": "Corretto e naturale, ma è solo un pezzo: con aval… ba'd… racconti la sequenza intera e Elham segue meglio.",
+        "tts_fa": "رفتیم بازار.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aval chi shod?",
+         "italiano": "Prima cosa è successo?",
+         "tts_fa": "اول چی شد؟"
+        }
+       },
+       {
+        "finglish": "aakhar hame khandidim.",
+        "italiano": "Alla fine abbiamo riso tutti.",
+        "nota_it": "Aakhar è la fine del racconto: se parti da lì, Elham non capisce perché ridete. Prima aval, poi ba'd, alla fine aakhar.",
+        "tts_fa": "آخر همه خندیدیم.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aval begu!",
+         "italiano": "Di' prima l'inizio!",
+         "tts_fa": "اول بگو!"
+        }
+       }
+      ]
+     },
+     {
+      "situazione_it": "La madre di Elham ama le storie: chiedile di raccontare, con il Lei.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "maadaram daastaan kheyli dust daare.",
+       "italiano": "Mia madre ama molto le storie.",
+       "tts_fa": "مادرم داستان خیلی دوست داره."
+      },
+      "opzioni": [
+       {
+        "finglish": "daastaan raa ta'rif konid.",
+        "italiano": "Racconti la storia (Lei).",
+        "nota_it": "Con una persona anziana: raa invece di ro e konid invece di kon. Stesso significato, registro giusto.",
+        "tts_fa": "داستان را تعریف کنید.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "maadaram khoshhaal mishe!",
+         "italiano": "Mia madre sarà contenta!",
+         "tts_fa": "مادرم خوشحال می‌شه!"
+        }
+       },
+       {
+        "finglish": "ba'd chi shod?",
+        "italiano": "E poi cosa è successo?",
+        "nota_it": "Domanda naturale per far continuare un racconto già iniziato; per chiedere di iniziare con il Lei serve daastaan raa ta'rif konid.",
+        "tts_fa": "بعد چی شد؟",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aval daastaan ro begu!",
+         "italiano": "Prima di' la storia!",
+         "tts_fa": "اول داستان رو بگو!"
+        }
+       },
+       {
+        "finglish": "daastaan ro ta'rif kon.",
+        "italiano": "Racconta la storia (tu).",
+        "nota_it": "Il significato è giusto, ma kon è il tu tra amici: con la madre di Elham ci vuole il Lei, konid.",
+        "tts_fa": "داستان رو تعریف کن.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "baa maadaram konid begu!",
+         "italiano": "Con mia madre di' konid!",
+         "tts_fa": "با مادرم کنید بگو!"
+        }
+       }
+      ]
+     }
+    ],
+    "frasi": [
+     {
+      "finglish": "aval chaai khordim, ba'd raftim baazaar",
+      "italiano": "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+      "nota_it": "La sequenza di un racconto: aval (prima) … ba'd (poi). Khordim = abbiamo bevuto/mangiato, raftim = siamo andati.",
+      "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Ba'd è il poi parlato; sepas è il poi per intero, da racconto curato o in ufficio. Anche be baazaar raftim è più completo.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "aval chaai khordim, sepas be baazaar raftim",
+       "tts_fa": "اول چایی خوردیم، سپس به بازار رفتیم",
+       "voce": "maschile"
+      }
+     },
+     {
+      "finglish": "daastaan ro ta'rif kon",
+      "italiano": "racconta la storia",
+      "nota_it": "Daastaan = storia/racconto, ta'rif kon = racconta (letteralmente «fai il racconto»). La frase per far partire una storia.",
+      "tts_fa": "داستان رو تعریف کن",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Kon è il tu tra amici; con una persona anziana o un professore serve konid e raa al posto di ro.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "daastaan raa ta'rif konid",
+       "tts_fa": "داستان را تعریف کنید",
+       "voce": "femminile",
+       "italiano": "racconti la storia (Lei)"
+      }
+     },
+     {
+      "finglish": "to aval begu, man ba'd migam",
+      "italiano": "tu parla prima, io dico dopo",
+      "nota_it": "Begu = di'/parla, migam = dico. Utile per darsi i turni in una conversazione o in un racconto a due voci.",
+      "tts_fa": "تو اول بگو، من بعد می‌گم",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Con to e begu dai del tu; befarmaaid è il «prego, dica» cortese per il Lei, e miguyam è dico per intero.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "shomaa aval befarmaaid, man ba'd miguyam",
+       "tts_fa": "شما اول بفرمایید، من بعد می‌گویم",
+       "voce": "femminile",
+       "italiano": "Lei parli prima, io dico dopo"
+      }
+     },
+     {
+      "finglish": "diruz ye daastaan-e qashang shenidam",
+      "italiano": "ieri ho sentito una bella storia",
+      "nota_it": "Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+      "tts_fa": "دیروز یه داستان قشنگ شنیدم",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Ye e qashang sono parlati; yek e zibaa sono per intero, più formali in un racconto scritto o curato.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "diruz yek daastaan-e zibaa shenidam",
+       "tts_fa": "دیروز یک داستان زیبا شنیدم",
+       "voce": "maschile"
+      }
+     },
+     {
+      "finglish": "aakhar hame khandidim",
+      "italiano": "alla fine abbiamo riso tutti",
+      "nota_it": "Aakhar = alla fine, il terzo passo del racconto dopo aval e ba'd. Khandidim = abbiamo riso, hame = tutti.",
+      "tts_fa": "آخر همه خندیدیم",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Aakhar da solo è parlato; dar paayaan (alla fine, letteralmente «nella fine») è la forma per intero e formale.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "dar paayaan hame khandidim",
+       "tts_fa": "در پایان همه خندیدیم",
+       "voce": "femminile"
+      }
+     },
+     {
+      "finglish": "ba'dan baraat ta'rif mikonam",
+      "italiano": "te lo racconto dopo",
+      "nota_it": "Ba'dan = dopo/più tardi, baraat = per te, ta'rif mikonam = racconto. La promessa classica quando ora non c'è tempo.",
+      "tts_fa": "بعداً برات تعریف می‌کنم",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Baraat è per te tra amici; baraaye shomaa è per Lei, con una persona più grande o sconosciuta.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "ba'dan baraaye shomaa ta'rif mikonam",
+       "tts_fa": "بعداً برای شما تعریف می‌کنم",
+       "voce": "maschile",
+       "italiano": "glielo racconto dopo (a Lei)"
+      }
+     }
+    ],
+    "pattern": {
+     "testo_it": "Il racconto in tre passi: aval (prima) … ba'd (poi) … aakhar (alla fine). Per far partire una storia: daastaan ro ta'rif kon! E per farla continuare: ba'd chi shod? (e poi cosa è successo?)."
+    },
+    "cultura": {
+     "titolo_it": "Daastaan: le storie che tengono insieme",
+     "testo_it": "In Persia il racconto è un'arte antica: lo Shahnameh di Ferdowsi racconta in versi la storia dei re, e a casa le nonne raccontano le qesse, le fiabe, con i bambini intorno al sofreh e un bicchiere di chaai in mano. Chi ascolta partecipa: chiede «ba'd chi shod?» (e poi?) e alla fine tutti ridono o sospirano insieme. Dire «ye daastaan-e qashang shenidam» (ho sentito una bella storia) è il modo più semplice per entrare in questa tradizione.",
+     "espressione": {
+      "finglish": "ye daastaan-e qashang",
+      "italiano": "una bella storia",
+      "nota_it": "Ye + daastaan-e + qashang: una bella storia. Qashang è la parola parlata per bello, la stessa dei confronti di ieri.",
+      "tts_fa": "یه داستان قشنگ"
+     }
+    },
+    "quiz": {
+     "mattina": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «aval chaai khordim, ba'd raftim baazaar»?",
+       "risposta": "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+       "opzioni": [
+        "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+        "racconta la storia",
+        "tu parla prima, io dico dopo",
+        "ieri ho sentito una bella storia"
+       ],
+       "spiegazione_it": "La sequenza di un racconto: aval (prima) … ba'd (poi). Khordim = abbiamo bevuto/mangiato, raftim = siamo andati.",
+       "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «prima abbiamo bevuto il tè, poi siamo andati al bazaar»?",
+       "risposta": "aval chaai khordim, ba'd raftim baazaar",
+       "opzioni": [
+        "aval chaai khordim, ba'd raftim baazaar",
+        "daastaan ro ta'rif kon",
+        "to aval begu, man ba'd migam",
+        "diruz ye daastaan-e qashang shenidam"
+       ],
+       "spiegazione_it": "La sequenza di un racconto: aval (prima) … ba'd (poi). Khordim = abbiamo bevuto/mangiato, raftim = siamo andati.",
+       "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «daastaan ro ta'rif kon»?",
+       "risposta": "racconta la storia",
+       "opzioni": [
+        "racconta la storia",
+        "tu parla prima, io dico dopo",
+        "ieri ho sentito una bella storia",
+        "alla fine abbiamo riso tutti"
+       ],
+       "spiegazione_it": "Daastaan = storia/racconto, ta'rif kon = racconta (letteralmente «fai il racconto»). La frase per far partire una storia.",
+       "tts_fa": "داستان رو تعریف کن",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «racconta la storia»?",
+       "risposta": "daastaan ro ta'rif kon",
+       "opzioni": [
+        "daastaan ro ta'rif kon",
+        "to aval begu, man ba'd migam",
+        "diruz ye daastaan-e qashang shenidam",
+        "aakhar hame khandidim"
+       ],
+       "spiegazione_it": "Daastaan = storia/racconto, ta'rif kon = racconta (letteralmente «fai il racconto»). La frase per far partire una storia.",
+       "tts_fa": "داستان رو تعریف کن",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «to aval begu, man ba'd migam»?",
+       "risposta": "tu parla prima, io dico dopo",
+       "opzioni": [
+        "tu parla prima, io dico dopo",
+        "ieri ho sentito una bella storia",
+        "alla fine abbiamo riso tutti",
+        "te lo racconto dopo"
+       ],
+       "spiegazione_it": "Begu = di'/parla, migam = dico. Utile per darsi i turni in una conversazione o in un racconto a due voci.",
+       "tts_fa": "تو اول بگو، من بعد می‌گم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «tu parla prima, io dico dopo»?",
+       "risposta": "to aval begu, man ba'd migam",
+       "opzioni": [
+        "to aval begu, man ba'd migam",
+        "diruz ye daastaan-e qashang shenidam",
+        "aakhar hame khandidim",
+        "ba'dan baraat ta'rif mikonam"
+       ],
+       "spiegazione_it": "Begu = di'/parla, migam = dico. Utile per darsi i turni in una conversazione o in un racconto a due voci.",
+       "tts_fa": "تو اول بگو، من بعد می‌گم",
+       "voce": "femminile"
+      }
+     ],
+     "pomeriggio": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «diruz ye daastaan-e qashang shenidam»?",
+       "risposta": "ieri ho sentito una bella storia",
+       "opzioni": [
+        "ieri ho sentito una bella storia",
+        "alla fine abbiamo riso tutti",
+        "te lo racconto dopo",
+        "prima abbiamo bevuto il tè, poi siamo andati al bazaar"
+       ],
+       "spiegazione_it": "Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+       "tts_fa": "دیروز یه داستان قشنگ شنیدم",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «ieri ho sentito una bella storia»?",
+       "risposta": "diruz ye daastaan-e qashang shenidam",
+       "opzioni": [
+        "diruz ye daastaan-e qashang shenidam",
+        "aakhar hame khandidim",
+        "ba'dan baraat ta'rif mikonam",
+        "aval chaai khordim, ba'd raftim baazaar"
+       ],
+       "spiegazione_it": "Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+       "tts_fa": "دیروز یه داستان قشنگ شنیدم",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «aakhar hame khandidim»?",
+       "risposta": "alla fine abbiamo riso tutti",
+       "opzioni": [
+        "alla fine abbiamo riso tutti",
+        "te lo racconto dopo",
+        "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+        "racconta la storia"
+       ],
+       "spiegazione_it": "Aakhar = alla fine, il terzo passo del racconto dopo aval e ba'd. Khandidim = abbiamo riso, hame = tutti.",
+       "tts_fa": "آخر همه خندیدیم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «alla fine abbiamo riso tutti»?",
+       "risposta": "aakhar hame khandidim",
+       "opzioni": [
+        "aakhar hame khandidim",
+        "ba'dan baraat ta'rif mikonam",
+        "aval chaai khordim, ba'd raftim baazaar",
+        "daastaan ro ta'rif kon"
+       ],
+       "spiegazione_it": "Aakhar = alla fine, il terzo passo del racconto dopo aval e ba'd. Khandidim = abbiamo riso, hame = tutti.",
+       "tts_fa": "آخر همه خندیدیم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «ba'dan baraat ta'rif mikonam»?",
+       "risposta": "te lo racconto dopo",
+       "opzioni": [
+        "te lo racconto dopo",
+        "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+        "racconta la storia",
+        "tu parla prima, io dico dopo"
+       ],
+       "spiegazione_it": "Ba'dan = dopo/più tardi, baraat = per te, ta'rif mikonam = racconto. La promessa classica quando ora non c'è tempo.",
+       "tts_fa": "بعداً برات تعریف می‌کنم",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «te lo racconto dopo»?",
+       "risposta": "ba'dan baraat ta'rif mikonam",
+       "opzioni": [
+        "ba'dan baraat ta'rif mikonam",
+        "aval chaai khordim, ba'd raftim baazaar",
+        "daastaan ro ta'rif kon",
+        "to aval begu, man ba'd migam"
+       ],
+       "spiegazione_it": "Ba'dan = dopo/più tardi, baraat = per te, ta'rif mikonam = racconto. La promessa classica quando ora non c'è tempo.",
+       "tts_fa": "بعداً برات تعریف می‌کنم",
+       "voce": "maschile"
+      }
+     ],
+     "sera": [
+      {
+       "tipo": "order",
+       "consegna_it": "Metti le parole in ordine",
+       "risposta": "aval chaai khordim ba'd raftim baazaar",
+       "opzioni": [
+        "aval",
+        "chaai",
+        "khordim",
+        "ba'd",
+        "raftim",
+        "baazaar"
+       ],
+       "spiegazione_it": "La sequenza di un racconto: aval (prima) … ba'd (poi). Khordim = abbiamo bevuto/mangiato, raftim = siamo andati.",
+       "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "type",
+       "consegna_it": "Traduci: «te lo racconto dopo»",
+       "risposta": "ba'dan baraat ta'rif mikonam",
+       "opzioni": [],
+       "spiegazione_it": "Ba'dan = dopo/più tardi, baraat = per te, ta'rif mikonam = racconto. La promessa classica quando ora non c'è tempo.",
+       "tts_fa": "بعداً برات تعریف می‌کنم",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "listen_type",
+       "consegna_it": "Ascolta e scrivi",
+       "risposta": "diruz ye daastaan-e qashang shenidam",
+       "opzioni": [],
+       "spiegazione_it": "ieri ho sentito una bella storia. Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+       "tts_fa": "دیروز یه داستان قشنگ شنیدم",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "speak",
+       "consegna_it": "Dillo ad alta voce",
+       "risposta": "aakhar hame khandidim",
+       "opzioni": [],
+       "spiegazione_it": "alla fine abbiamo riso tutti",
+       "tts_fa": "آخر همه خندیدیم",
+       "voce": "femminile"
+      }
+     ]
+    }
+   }
   }
  ],
  "phrases": [
@@ -11297,12 +11796,166 @@
    "reps": 0,
    "saved": false,
    "lastSeenDate": ""
+  },
+  {
+   "finglish": "aval chaai khordim, ba'd raftim baazaar",
+   "italiano": "prima abbiamo bevuto il tè, poi siamo andati al bazaar",
+   "nota_it": "La sequenza di un racconto: aval (prima) … ba'd (poi). Khordim = abbiamo bevuto/mangiato, raftim = siamo andati.",
+   "tts_fa": "اول چایی خوردیم، بعد رفتیم بازار",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Ba'd è il poi parlato; sepas è il poi per intero, da racconto curato o in ufficio. Anche be baazaar raftim è più completo.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "aval chaai khordim, sepas be baazaar raftim",
+    "tts_fa": "اول چایی خوردیم، سپس به بازار رفتیم",
+    "voce": "maschile"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "daastaan ro ta'rif kon",
+   "italiano": "racconta la storia",
+   "nota_it": "Daastaan = storia/racconto, ta'rif kon = racconta (letteralmente «fai il racconto»). La frase per far partire una storia.",
+   "tts_fa": "داستان رو تعریف کن",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Kon è il tu tra amici; con una persona anziana o un professore serve konid e raa al posto di ro.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "daastaan raa ta'rif konid",
+    "tts_fa": "داستان را تعریف کنید",
+    "voce": "femminile",
+    "italiano": "racconti la storia (Lei)"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "to aval begu, man ba'd migam",
+   "italiano": "tu parla prima, io dico dopo",
+   "nota_it": "Begu = di'/parla, migam = dico. Utile per darsi i turni in una conversazione o in un racconto a due voci.",
+   "tts_fa": "تو اول بگو، من بعد می‌گم",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Con to e begu dai del tu; befarmaaid è il «prego, dica» cortese per il Lei, e miguyam è dico per intero.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "shomaa aval befarmaaid, man ba'd miguyam",
+    "tts_fa": "شما اول بفرمایید، من بعد می‌گویم",
+    "voce": "femminile",
+    "italiano": "Lei parli prima, io dico dopo"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "diruz ye daastaan-e qashang shenidam",
+   "italiano": "ieri ho sentito una bella storia",
+   "nota_it": "Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+   "tts_fa": "دیروز یه داستان قشنگ شنیدم",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Ye e qashang sono parlati; yek e zibaa sono per intero, più formali in un racconto scritto o curato.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "diruz yek daastaan-e zibaa shenidam",
+    "tts_fa": "دیروز یک داستان زیبا شنیدم",
+    "voce": "maschile"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "aakhar hame khandidim",
+   "italiano": "alla fine abbiamo riso tutti",
+   "nota_it": "Aakhar = alla fine, il terzo passo del racconto dopo aval e ba'd. Khandidim = abbiamo riso, hame = tutti.",
+   "tts_fa": "آخر همه خندیدیم",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Aakhar da solo è parlato; dar paayaan (alla fine, letteralmente «nella fine») è la forma per intero e formale.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "dar paayaan hame khandidim",
+    "tts_fa": "در پایان همه خندیدیم",
+    "voce": "femminile"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "ba'dan baraat ta'rif mikonam",
+   "italiano": "te lo racconto dopo",
+   "nota_it": "Ba'dan = dopo/più tardi, baraat = per te, ta'rif mikonam = racconto. La promessa classica quando ora non c'è tempo.",
+   "tts_fa": "بعداً برات تعریف می‌کنم",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Baraat è per te tra amici; baraaye shomaa è per Lei, con una persona più grande o sconosciuta.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "ba'dan baraaye shomaa ta'rif mikonam",
+    "tts_fa": "بعداً برای شما تعریف می‌کنم",
+    "voce": "maschile",
+    "italiano": "glielo racconto dopo (a Lei)"
+   },
+   "topic": "Raccontare: prima, poi, alla fine",
+   "box": 0,
+   "dueDate": "2026-12-31",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
   }
  ],
  "gloss": {
   "aab": "acqua",
   "aafarin": "bravo/a",
   "aafiyat": "salute (ti faccia bene)",
+  "aakhar": "fine / alla fine",
   "aali-e": "è perfetto",
   "aamaade-am": "sono pronto/a",
   "aamadam": "sono arrivato/a (formale)",
@@ -11352,6 +12005,7 @@
   "bedar": "fuori (Sizdah Bedar)",
   "bedid": "date / dia",
   "bedoon-e": "senza",
+  "befarmaaid": "prego, dica (Lei)",
   "befarmayid": "prego (formale)",
   "begir": "prendi",
   "begu": "di’",
@@ -11431,6 +12085,8 @@
   "daari": "hai",
   "daarid": "avete / ha (Lei)",
   "daashte": "abbia avuto",
+  "daastaan": "storia / racconto",
+  "daastaan-e": "storia di…",
   "dah": "dieci",
   "dar": "in / a (formale)",
   "dard": "dolore",
@@ -11535,6 +12191,7 @@
   "khaanevaade-t": "la tua famiglia",
   "khabar": "notizia / novità",
   "khabari": "novità (khabari nist = nessuna novità)",
+  "khandidim": "abbiamo riso",
   "khaste-am": "sono stanco/a",
   "khaste-i": "sei stanco/a",
   "kheyli": "molto",
@@ -11544,8 +12201,10 @@
   "khodetune": "è casa vostra",
   "khordi": "hai mangiato",
   "khordid": "avete mangiato",
+  "khordim": "abbiamo bevuto / mangiato",
   "khosh": "piacevole / ben-",
   "khoshbakhtam": "piacere (di conoscerti)",
+  "khoshhaal": "contento/a",
   "khoshmaze": "delizioso",
   "khoshmaze-i": "delizioso",
   "khoshmaze-st": "è delizioso",
@@ -11569,6 +12228,7 @@
   "kojaa": "dove",
   "kojaa-i": "dove sei",
   "komak": "aiuto",
+  "kon": "fa’ / fai (tu)",
   "konam": "faccia (kaar konam = lavorare)",
   "konid": "fate",
   "kutaah": "corto",
@@ -11604,6 +12264,7 @@
   "mifahmam": "capisco",
   "mifrestam": "mando",
   "migam": "dico",
+  "miguyam": "dico (formale)",
   "mikhaad": "vuole",
   "mikhaahad": "vuole (formale)",
   "mikhaaham": "voglio (formale)",
@@ -11683,6 +12344,7 @@
   "oomadid": "siete arrivati / benvenuti",
   "oomadim": "siamo arrivati",
   "oonjaa": "là",
+  "paayaan": "fine (formale)",
   "pahn-e": "è stesa",
   "panj": "cinque",
   "pas": "allora / quindi",
@@ -11694,13 +12356,16 @@
   "peyaade": "a piedi / scendo",
   "pokhtam": "ho cucinato",
   "qaabeli": "poca cosa (qaabeli nadaare = figurati)",
+  "qashang": "bello/a",
   "qashangtar": "più bello",
   "qashangtar-e": "è più bello",
+  "qesse": "fiaba",
   "raa": "il/la… (oggetto, formale)",
   "raahat": "comodo / tranquillo",
   "raast": "destra / giusto",
   "raast-e": "è a destra",
   "raftam": "sono andato/a",
+  "raftim": "siamo andati",
   "rasmi": "formale / ufficiale",
   "ro": "il/la… (oggetto)",
   "ruzi-e": "giorno è",
@@ -11719,6 +12384,7 @@
   "seer": "sazio",
   "seeram": "sono sazio/a",
   "sekke": "moneta",
+  "sepas": "poi (formale)",
   "shaayad": "forse",
   "shab": "notte / sera",
   "shab-e": "notte di",
@@ -11726,11 +12392,13 @@
   "sham": "divento (bidar sham = svegliarmi)",
   "shavam": "diventi (formale)",
   "she're": "è poesia",
+  "shenidam": "ho sentito / ascoltato",
   "shesh": "sei",
   "shim": "diventiamo",
   "shir": "latte",
   "shiraaz": "Shiraz",
   "shirini": "dolci / pasticcini",
+  "shod": "è successo / è diventato",
   "shodam": "sono diventato/a",
   "shokr": "grazie / lode (khodaa ro shokr)",
   "shomaa": "Lei / voi",
@@ -11741,6 +12409,7 @@
   "sobhune": "colazione",
   "sofreh": "tovaglia (del pasto)",
   "ta'arof": "taarof (cerimonie)",
+  "ta'rif": "racconto (ta’rif kon = racconta)",
   "ta'tilaat": "vacanze",
   "taa": "fino a",
   "taarof": "taarof (cerimonie di cortesia)",
@@ -11761,6 +12430,7 @@
   "tulani-e": "è lungo",
   "umadid": "benvenuti",
   "un": "quello",
+  "unjaa": "lì / là",
   "va": "e (formale)",
   "vaay": "oh!",
   "vali": "ma",
@@ -11771,6 +12441,7 @@
   "yek": "un / uno",
   "za'feraan": "zafferano",
   "zahmat": "disturbo / fatica",
+  "zibaa": "bello/a (formale)",
   "zud": "presto / in fretta"
  }
 }

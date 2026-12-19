@@ -216,6 +216,16 @@ GLOSS = {
  # forme con copula/possessivo frequenti
  'to-st': 'è tuo / per te', 'to-e': 'è tuo / con te',
  'maast': 'è nostro (ospite)',
+ # giorno 17: raccontare
+ 'daastaan': 'storia / racconto', 'daastaan-e': 'storia di…', "ta'rif": 'racconto (ta’rif kon = racconta)',
+ 'kon': 'fa’ / fai (tu)', 'shod': 'è successo / è diventato',
+ 'sepas': 'poi (formale)', 'befarmaaid': 'prego, dica (Lei)',
+ 'miguyam': 'dico (formale)', 'shenidam': 'ho sentito / ascoltato',
+ 'zibaa': 'bello/a (formale)', 'aakhar': 'fine / alla fine',
+ 'paayaan': 'fine (formale)', 'khandidim': 'abbiamo riso',
+ 'khordim': 'abbiamo bevuto / mangiato', 'raftim': 'siamo andati',
+ 'qashang': 'bello/a', 'qesse': 'fiaba', 'mikonam': 'faccio',
+ 'unjaa': 'lì / là', 'khoshhaal': 'contento/a',
 }
 
 def tokens(seed):

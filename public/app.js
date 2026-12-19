@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.15 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.16 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
