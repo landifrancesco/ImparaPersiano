@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.16 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.17 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -187,11 +187,57 @@ function feedbackPhrase(e) {
     return { text: e.finglish.replace(/_{2,}/, e.answer || ''), filled: true,
              html: e.finglish.split(/_{2,}/).map(glossHtml)
                .join(`<mark class="fb-fill">${glossHtml(e.answer || '')}</mark>`) };
+  if (e.fbText) return { text: e.fbText, filled: false, html: glossHtml(e.fbText) };
   if (e.finglish) return { text: e.finglish, filled: false, html: glossHtml(e.finglish) };
   // ordine/scrivi/ripeti/come-si-dice/risposta storia: la risposta È la frase intera
   if (e.answer && (e.answerFa || ['order', 'type', 'speak'].includes(e.kind)))
     return { text: e.answer, filled: false, html: glossHtml(e.answer) };
   return null;
+}
+/* v3.17 Perché più leggibile: le parole persiane dentro il Perché
+   sono cliccabili gloss come altrove. Solo sequenze persiane vere
+   (tra «» oppure 2+ parole glossate di fila): le parole italiane
+   che coincidono col glossario (e, a, o, che…) non si sottolineano. */
+const WHY_IT_STOP = new Set(('e a o di da in con su per che il lo la i gli le un una uno ' +
+  'è si non come ma se qui questo questa questi queste più anche già poi quando dove ' +
+  'cosa chi lui lei noi voi loro mio tuo suo nostro vostro essere avere fare dire ' +
+  'alla allo alle agli del dello della dei degli nel nella sul sulla tra fra').split(' '));
+function whyHtml(text) {
+  const glossRun = seg => {
+    const parts = String(seg).split(/([A-Za-zÀ-ÿ']+(?:-[A-Za-zÀ-ÿ']+)*)/g);
+    const isFa = w => /^[A-Za-zÀ-ÿ']/.test(w) && !WHY_IT_STOP.has(w.toLowerCase()) && !!glossOf(w);
+    return parts.map((part, i) => {
+      if (!/^[A-Za-zÀ-ÿ']/.test(part)) return esc(part);
+      if (!isFa(part)) return esc(part);
+      const prev = parts.slice(0, i).reverse().find(x => /^[A-Za-zÀ-ÿ']/.test(x));
+      const next = parts.slice(i + 1).find(x => /^[A-Za-zÀ-ÿ']/.test(x));
+      return (isFa(prev || '') || isFa(next || '')) ? glossHtml(part) : esc(part);
+    }).join('');
+  };
+  return String(text ?? '').split(/(«[^»]*»)/g).map(seg =>
+    seg.startsWith('«') ? '«' + glossHtml(seg.slice(1, -1)) + '»' : glossRun(seg)).join('');
+}
+/* v3.17 traduzione italiana SEMPRE nel feedback (mai pre-risposta):
+   dal campo italiano dell'esercizio o, in fallback, dalla frase del
+   seed con la stessa forma (variante inclusa, tu/Lei coerenti). */
+function feedbackTranslation(e, fbPhrase) {
+  if (!e || e.kind === 'pairs') return '';
+  if (e.italiano) return e.italiano;
+  if (e.revealLine && e.revealLine.italiano) return e.revealLine.italiano;
+  if (e.replyLine && e.replyLine.italiano) return e.replyLine.italiano;
+  if (e.answer && phraseEntries().some(f =>
+      normalize(f.italiano) === normalize(e.answer) ||
+      (f.variante && normalize(f.variante.italiano || '') === normalize(e.answer))))
+    return e.answer;
+  const targets = [fbPhrase && fbPhrase.text, e.answer].filter(Boolean)
+    .map(x => normalize(x));
+  for (const f of phraseEntries()) {
+    if (normalize(f.finglish) === targets[0] || targets.includes(normalize(f.finglish)))
+      return f.italiano || '';
+    if (f.variante && targets.includes(normalize(f.variante.finglish)))
+      return f.variante.italiano || f.italiano || '';
+  }
+  return '';
 }
 /* gloss:end */
 let glossTipEl = null, glossOpenFor = null;
@@ -799,7 +845,7 @@ function registerExercise(phrase, want, pool, salt = 0, mode = 'entrambi') {
   return { kind: 'choice', register: true, strictRegister: single,
     prompt: `${situazioni[salt % situazioni.length]}. ${regLabel}, come dici «${significato}»?`,
     finglish: '', tts: pair[want].tts_fa, voce: pair[want].voce,
-    answer: pair[want].finglish,
+    answer: pair[want].finglish, italiano: pair[want].italiano || phrase.italiano || '',
     options: shuffle(uniq(single
       ? [pair[want].finglish, pair[other].finglish, ...distract]
       : [pair[want].finglish, ...distract])),
@@ -835,17 +881,28 @@ function legacyPool(L) {
 }
 function fromLegacy(q) {
   if (!q) return null;
+  // v3.17: traduzione per il feedback ricavata dalla consegna
+  // («…» italiano da tradurre) o dalla risposta se è già italiano
+  const quotedIt = String(q.consegna_it || '')
+    .match(/(?:traduci|come si dice|come dici|scrivi)[^«]*«([^»]+)»/i);
   const base = { prompt: q.consegna_it, finglish: q.finglish || '', tts: q.tts_fa,
                  voce: q.voce || 'femminile', answer: q.risposta,
                  accepted: q.accettate || [],
                  acceptedAnswers: q.accettate || [],
                  altNote: q.nota_accettata || '',
+                 italiano: q.italiano || (quotedIt ? quotedIt[1] : '') ||
+                   (/traduci la frase|cosa significa|scegli il significato/i.test(q.consegna_it || '') ? q.risposta : ''),
                  why: q.spiegazione_it || '' };
-  if (['choice', 'fill'].includes(q.tipo))
+  if (['choice', 'fill'].includes(q.tipo)) {
     // fill: niente audio della frase intera, direbbe la parola mancante
+    // "Cosa significa «…»?" (v3.17): nel feedback frase persiana +
+    // traduzione (la risposta stessa è l'italiano)
+    const meaning = String(q.consegna_it || '').match(/cosa significa «([^»]+)»/i);
     return { ...base, kind: 'choice', options: shuffle(q.opzioni || []),
+             ...(meaning ? { fbText: meaning[1], italiano: q.risposta } : {}),
              answerFa: q.tipo === 'fill' || /come si dice|come dici/i.test(q.consegna_it || ''),
              noPhraseAudio: q.tipo === 'fill' };
+  }
   if (q.tipo === 'listen_choice')
     return { ...base, kind: 'choice', listen: true, options: shuffle(q.opzioni || []) };
   if (q.tipo === 'order')
@@ -861,9 +918,9 @@ function distractors(values, correct, n = 3, exclude = null) {
     normalize(v) !== normalize(correct) && !banned.has(normalize(v)) &&
     !banned.has(meaningKey(v)))).slice(0, n);
 }
-function choiceEx({ prompt, finglish = '', tts, voce, answer, options, why = '', listen = false, pair = null, acceptedAnswers = [], altNote = '', answerFa = false }) {
+function choiceEx({ prompt, finglish = '', tts, voce, answer, options, why = '', listen = false, pair = null, acceptedAnswers = [], altNote = '', answerFa = false, italiano = '' }) {
   return { kind: 'choice', prompt, finglish, tts, voce: voce || 'femminile',
-           answer, acceptedAnswers, altNote, answerFa,
+           answer, acceptedAnswers, altNote, answerFa, italiano,
            options: shuffle(uniq([answer, ...options])), why, listen, pair };
 }
 function pairsEx(frasi, n = 4) {
@@ -906,19 +963,19 @@ function buildLessonExercises(L, mode = registerMode()) {
     // 1) parola/frase nuova → riconoscimento
     push({ kind: 'intro', phrase: p(0) });
     push(choiceEx({ prompt: 'Cosa significa?', finglish: p(0).finglish, tts: p(0).tts_fa,
-      answer: p(0).italiano, options: itOptions(p(0).italiano), why: (p(0).nota_it || ''),
+      answer: p(0).italiano, italiano: p(0).italiano, options: itOptions(p(0).italiano), why: (p(0).nota_it || ''),
       pair: p(0).pair }));
     if (frasi.length > 1) {
       push({ kind: 'intro', phrase: p(1) });
       push(choiceEx({ prompt: 'Ascolta e scegli', tts: p(1).tts_fa, listen: true,
-        answer: p(1).finglish, answerFa: true, options: faOptions(p(1).finglish) }));
+        answer: p(1).finglish, italiano: p(1).italiano, answerFa: true, options: faOptions(p(1).finglish) }));
     }
     // 2) coppie
     push(pairsEx(frasi));
     // 3) produzione guidata
     if (frasi.length > 2)
       push(choiceEx({ prompt: `Come si dice «${p(2).italiano}»?`, tts: p(2).tts_fa,
-        answer: p(2).finglish, answerFa: true, options: faOptions(p(2).finglish), why: (p(2).nota_it || ''),
+        answer: p(2).finglish, italiano: p(2).italiano, answerFa: true, options: faOptions(p(2).finglish), why: (p(2).nota_it || ''),
         pair: p(2).pair }));
   }
   // 3b) registro dedicato: situazione amico vs professore, forma giusta
@@ -927,20 +984,20 @@ function buildLessonExercises(L, mode = registerMode()) {
   push(fromLegacy(byType('fill')[0]));
   push(fromLegacy(byType('order')[0]) || (frasi.length > 3 ? {
     kind: 'order', prompt: 'Metti le parole in ordine', tts: p(3).tts_fa, voce: 'femminile',
-    answer: p(3).finglish, words: shuffle(p(3).finglish.replace(/[.,!?]/g, '').split(/\s+/)),
-    why: p(3).italiano } : null));
+    answer: p(3).finglish, italiano: p(3).italiano, words: shuffle(p(3).finglish.replace(/[.,!?]/g, '').split(/\s+/)),
+    why: '' } : null));
   byType('choice').slice(0, 2).forEach(q => push(fromLegacy(q)));
   push(fromLegacy(byType('listen_choice')[0]));
   // 5) produzione libera: scrivi, ascolta-e-scrivi, parla
   push(fromLegacy(byType('type')[0]) || (frasi.length > 3 ? {
     kind: 'type', prompt: `Traduci: «${p(3).italiano}»`, tts: p(3).tts_fa, voce: 'femminile',
-    answer: p(3).finglish, accepted: [...equivalentForms(p(3).finglish)], why: p(3).nota_it || '' } : null));
+    answer: p(3).finglish, italiano: p(3).italiano, accepted: [...equivalentForms(p(3).finglish)], why: p(3).nota_it || '' } : null));
   push(fromLegacy(byType('listen_type')[0]) || (frasi.length > 4 ? {
     kind: 'type', listen: true, prompt: 'Ascolta e scrivi', tts: p(4).tts_fa, voce: 'femminile',
-    answer: p(4).finglish, accepted: [...equivalentForms(p(4).finglish)], why: p(4).italiano } : null));
+    answer: p(4).finglish, italiano: p(4).italiano, accepted: [...equivalentForms(p(4).finglish)], why: '' } : null));
   push(fromLegacy(byType('speak')[0]) || (frasi.length ? {
     kind: 'speak', prompt: 'Dillo ad alta voce', finglish: p(0).finglish,
-    tts: p(0).tts_fa, voce: 'femminile', answer: p(0).finglish, why: p(0).italiano } : null));
+    tts: p(0).tts_fa, voce: 'femminile', answer: p(0).finglish, italiano: p(0).italiano, why: '' } : null));
   // 6) chiusura più difficile dal serbatoio
   const rest = shuffle(pool).map(fromLegacy).filter(Boolean);
   for (const e of rest) { if (ex.length >= 14) break; push(e); }
@@ -980,8 +1037,8 @@ function buildStorySteps(L) {
     return { kind: 'choice', story: true, prompt: 'Completa la frase',
       bubble: { ...line, finglish: shown }, bubbleNoAudio: true, bubbleNoTranslation: true,
       tts: line.tts_fa, voce: line.genere,
-      answer, options: shuffle(uniq([answer, ...distractors(others, answer, 3, equivalentForms(answer))])),
-      why: line.italiano, revealLine: line };
+      answer, italiano: line.italiano, options: shuffle(uniq([answer, ...distractors(others, answer, 3, equivalentForms(answer))])),
+      why: '', revealLine: line };
   };
   // esercizio "migliore risposta" dalle scelte del seed
   const replyStep = sc => {
@@ -990,23 +1047,23 @@ function buildStorySteps(L) {
     return { kind: 'choice', story: true,
       prompt: sc.situazione_it ? `${sc.situazione_it} Cosa rispondi?` : 'Cosa rispondi?',
       bubble: sc.battuta, tts: correct.tts_fa, voce: 'femminile',
-      answer: correct.finglish, answerFa: true,
+      answer: correct.finglish, italiano: correct.italiano || '', answerFa: true,
       acceptedAnswers: accepted.map(o => o.finglish),
       altNotes: Object.fromEntries(accepted.map(o =>
         [normalize(o.finglish), o.nota_it || ''])),
       altNote: `Va bene anche. Più completa/mirata: «${correct.finglish}».`,
       options: shuffle(sc.opzioni.map(o => o.finglish)),
-      why: correct.nota_it || correct.italiano,
+      why: correct.nota_it || '',
       replyLine: { nome: 'Tu', genere: 'femminile', finglish: correct.finglish,
                    italiano: correct.italiano, tts_fa: correct.tts_fa },
       reactionLine: correct.reazione || null };
   };
   // comprensione: cosa ha detto?
-  const comprehensionStep = line => choiceEx({
+  const comprehensionStep = line => ({ ...choiceEx({
     prompt: `Cosa ha detto ${line.nome}?`, tts: line.tts_fa, voce: line.genere,
-    listen: true, answer: line.italiano,
+    listen: true, answer: line.italiano, italiano: line.italiano,
     options: distractors(dialogo.map(l => l.italiano), line.italiano, 3, equivalentMeanings(line.italiano)),
-    why: `«${line.finglish}» = ${line.italiano}` });
+    why: '' }), fbText: line.finglish });
 
   let sceltaUsata = 0;
   const comprehensionIdx = dialogo.length > 5
@@ -1025,7 +1082,7 @@ function buildStorySteps(L) {
       bubble: dialogo[i], bubbleInTranscript: true, tts: next.tts_fa, voce: next.genere, answer: next.finglish, answerFa: true,
       options: shuffle(uniq([next.finglish,
         ...distractors(dialogo.map(l => l.finglish), next.finglish, 3, equivalentForms(next.finglish))])),
-      why: next.italiano });
+      italiano: next.italiano, why: '' });
   }
   if (frasi.length >= 3) steps.push(pairsEx(frasi));
   return steps;
@@ -1105,6 +1162,7 @@ function startSession(type, date) {
 function quitSession() {
   stopAudio();
   session = null;
+  document.documentElement.style.removeProperty('--sheet-h');
   document.body.classList.remove('quiz-mode');
   tab = 'percorso'; render();
 }
@@ -1132,6 +1190,20 @@ function checkTyped(e, value) {
     ...synonymVariants(e.answer)];
   return candidates.some(a => fold(a) === v);
 }
+/* v3.17: il banner feedback/check è fisso in basso, ma la pagina
+   deve restare scorrevole e ogni opzione deve poter salire sopra
+   il banner: padding inferiore = altezza reale del banner. */
+function fitSheet() {
+  const sheet = document.querySelector('.feedback-sheet, .checkbar');
+  const h = sheet ? Math.ceil(sheet.getBoundingClientRect().height) : 0;
+  document.documentElement.style.setProperty('--sheet-h', (h || 120) + 'px');
+  if (sheet) requestAnimationFrame(() => {
+    const h2 = Math.ceil(sheet.getBoundingClientRect().height);
+    if (h2 && h2 !== h)
+      document.documentElement.style.setProperty('--sheet-h', h2 + 'px');
+  });
+}
+window.addEventListener('resize', () => { if (session) fitSheet(); });
 function viewSession() {
   renderHeader();
   const e = session.queue[0];
@@ -1239,25 +1311,46 @@ function viewSession() {
     const answerShown = fbPhrase && (fbPhrase.filled ||
       normalize(fbPhrase.text) === normalize(e.answer));
     const xpEach = Math.max(1, Math.round((session.type === 'lesson' ? LESSON_XP : STORY_XP) / Math.max(1, session.gradedTotal)));
+    // v3.17: feedback completo e richiudibile — frase persiana
+    // (gloss), traduzione italiana sempre, Perché con persiano
+    // cliccabile; la pagina sotto resta scorrevole (fitSheet).
+    const fbIt = feedbackTranslation(e, fbPhrase);
+    const whyText = (e.why && normalize(e.why) !== normalize(fbIt)) ? e.why : '';
     h += `<div class="feedback-sheet ${ok ? 'good' : 'bad'}" role="status">
       <div class="checkbar-inner">
+        <button type="button" class="fb-handle" id="fbToggle" aria-expanded="true"
+          aria-label="Nascondi il feedback per rivedere le risposte"><span class="fb-grip"></span></button>
         <div class="fb-head"><span class="fb-icon">${ok ? '✓' : '✕'}</span>
           <strong>${ok ? (session.altAccepted ? 'Va bene anche! ✓' : 'Esatto!') : 'Non proprio'}</strong>
           ${ok ? '<span class="xp-pop">+' + xpEach + ' XP</span>' : '<span class="heart-pop">💔 -1</span>'}
         </div>
+        <div class="fb-body">
         ${ok && session.altAccepted && e.answer && !answerShown ? `<div class="fb-answer">Forma preferita qui: <strong>${glossHtml(e.answer)}</strong></div>` : ''}
         ${ok || !e.answer || answerShown ? '' : `<div class="fb-answer">Risposta giusta: <strong>${glossHtml(e.answer)}</strong></div>`}
-        ${ok && session.altAccepted && session.altNote ? `<div class="fb-why">${esc(session.altNote)}</div>` : ''}
-        ${e.why ? `<div class="fb-why"><strong>Perché?</strong> ${esc(e.why)}</div>` : ''}
-        ${pairHtml(e.pair)}
         ${fbPhrase ? `<div class="fb-phrase"><span>${fbPhrase.html}</span>${audioBtns(e.tts, e.voce)}</div>`
           : e.tts && !e.pair ? `<div class="fb-phrase">${audioBtns(e.tts, e.voce)}</div>` : ''}
+        ${pairHtml(e.pair)}
+        ${fbIt ? `<div class="fb-it">${esc(fbIt)}</div>` : ''}
+        ${e.kind === 'pairs' ? `<div class="fb-it">${e.pairs.map(pr => `${glossHtml(pr.fa)} = ${esc(pr.it)}`).join(' · ')}</div>` : ''}
+        ${ok && session.altAccepted && session.altNote ? `<div class="fb-why">${whyHtml(session.altNote)}</div>` : ''}
+        ${whyText ? `<div class="fb-why"><strong>Perché?</strong> ${whyHtml(whyText)}</div>` : ''}
+        </div>
         <button class="btn ${ok ? 'primary' : 'red'} check-btn" id="nextQ">Continua</button>
       </div></div>`;
   }
   $('#app').innerHTML = h;
   bindAudio($('#app'));
   bindBubbles($('#app'));
+  fitSheet();
+  const fbToggle = $('#fbToggle');
+  if (fbToggle) fbToggle.onclick = () => {
+    const sheet = fbToggle.closest('.feedback-sheet');
+    const collapsed = sheet.classList.toggle('collapsed');
+    fbToggle.setAttribute('aria-expanded', String(!collapsed));
+    fbToggle.setAttribute('aria-label', collapsed
+      ? 'Mostra il feedback' : 'Nascondi il feedback per rivedere le risposte');
+    fitSheet();
+  };
   const transcript = $('.transcript');
   if (transcript) transcript.scrollTop = transcript.scrollHeight;
   // v3.8: autoplay voce una sola volta per schermata (i re-render
@@ -1467,7 +1560,7 @@ function finishSession() {
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=315" alt="" width="96" height="96">
+    <img src="/logo.svg?v=317" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2186,7 +2279,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=315" alt="" width="88" height="88">
+    <img src="/logo.svg?v=317" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2226,7 +2319,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=315" alt="" width="90" height="90">
+      <img src="/logo.svg?v=317" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();

@@ -150,7 +150,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 
 /* quiz player */
 body.quiz-mode .topbar,body.quiz-mode .tabbar,body.quiz-mode .version{display:none}
-body.quiz-mode .wrap{padding-top:12px;padding-bottom:196px}
+body.quiz-mode .wrap{padding-top:12px;padding-bottom:calc(var(--sheet-h,196px) + 28px)}
 .player{max-width:600px;margin:0 auto}
 .player-top{display:flex;align-items:center;gap:12px;padding:6px 0 22px}
 .quit-btn{width:44px;height:44px;flex:0 0 44px;border:none;background:none;font-size:22px;
@@ -186,7 +186,14 @@ body.quiz-mode .wrap{padding-top:12px;padding-bottom:196px}
 .checkbar-inner{max-width:600px;margin:0 auto}
 .check-btn{width:100%;padding:16px;font-size:16px;min-height:54px}
 .check-btn:disabled{background:var(--grey);border-color:var(--grey-edge);color:var(--muted);opacity:1}
-.feedback-sheet{animation:sheetUp .3s ease both}
+.feedback-sheet{animation:sheetUp .3s ease both;max-height:86dvh;overflow-y:auto;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.fb-handle{display:block;width:100%;padding:2px 0 8px;margin:-6px 0 0;border:none;
+  background:none;cursor:pointer}
+.fb-grip{display:block;width:52px;height:5px;border-radius:99px;margin:0 auto;
+  background:rgba(60,50,30,.28)}
+.feedback-sheet.collapsed .fb-body{display:none}
+.feedback-sheet .check-btn{position:sticky;bottom:0}
 .feedback-sheet.good{background:var(--green-soft);border-top-color:transparent}
 .feedback-sheet.bad{background:var(--red-soft);border-top-color:transparent}
 @keyframes sheetUp{from{transform:translateY(105%)}to{transform:none}}
@@ -196,6 +203,9 @@ body.quiz-mode .wrap{padding-top:12px;padding-bottom:196px}
 .xp-pop{margin-left:auto;font-weight:900;color:var(--saffron-edge)}
 .heart-pop{margin-left:auto;font-weight:900;color:var(--red)}
 .fb-answer,.fb-why,.fb-phrase{font-size:15px;line-height:1.45;margin:3px 0}
+.fb-it{font-size:15px;line-height:1.45;margin:2px 0 6px;color:var(--muted);
+  font-style:italic;font-weight:700}
+.fb-why{margin-top:6px}
 .fb-phrase{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;margin:8px 0 2px}
 .fb-fill{background:var(--saffron-soft);color:inherit;border-radius:6px;padding:1px 5px;box-shadow:inset 0 0 0 2px var(--saffron)}
 .feedback-sheet .check-btn{margin-top:12px}
@@ -241,7 +251,7 @@ body.quiz-mode .wrap{padding-top:12px;padding-bottom:196px}
   .wrap{padding:14px 14px 110px}
   .node{width:66px;height:61px;font-size:27px}
   .player-prompt{font-size:20px}.player-phrase{font-size:22px}
-  body.quiz-mode .wrap{padding-bottom:210px}
+  body.quiz-mode .wrap{padding-bottom:calc(var(--sheet-h,210px) + 28px)}
 }
 @media(prefers-reduced-motion:reduce){
   .start-bubble,.feedback-sheet,.hearts.shake{animation:none!important}

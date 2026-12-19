@@ -179,7 +179,7 @@ async function main() {
   let r = await stateGet({ env: {} });
   let s = await r.json();
   check('state senza KV -> 200 ok', r.status === 200 && s.ok);
-  check('state seedVersion 12', s.seedVersion === 12, `v=${s.seedVersion}`);
+  check('state seedVersion 13', s.seedVersion === 13, `v=${s.seedVersion}`);
   check('state ospite: 17 anteprime lezione', s.lessons.length === 17 && s.guest === true, `n=${s.lessons.length}`);
   check('state kvConfigured false, kvProgress null', s.kvConfigured === false && s.kvProgress === null);
   check('state ospite: niente contenuto giocabile (frasi/audio/dialoghi)',

@@ -1,7 +1,7 @@
 // ImparaPersiano service worker — app shell + audio, mai /api.
-const CACHE = 'impara-persiano-v316';
-const SHELL = ['/', '/index.html', '/app.js?v=316', '/style.css?v=316',
-  '/logo.svg?v=316', '/manifest.webmanifest?v=316',
+const CACHE = 'impara-persiano-v317';
+const SHELL = ['/', '/index.html', '/app.js?v=317', '/style.css?v=317',
+  '/logo.svg?v=317', '/manifest.webmanifest?v=317',
   '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -116,8 +116,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.16 una sola volta (footer home)', (html.match(/v3\.16/g) || []).length === 1 &&
-      html.includes('?v=316') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.17 una sola volta (footer home)', (html.match(/v3.17/g) || []).length === 1 &&
+      html.includes('?v=317') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -403,7 +403,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
     check('cultura persiana nelle nuove lezioni', ['Nowruz','haft-sin','Yalda','taarof','Hafez'].every(k => JSON.stringify(s.lessons).includes(k)));
     check('carte con registro/varianti v3.3', s.phrases.filter(p => p.variante).length >= 80 &&
       s.phrases.filter(p => p.variante).every(p => p.registro && p.variante.tts_fa));
-    check('seedVersion 12 (giorno 17 raccontare)', s.seedVersion === 12);
+    check('seedVersion 13 (giorno 17 raccontare)', s.seedVersion === 13);
     check('personaggio femminile sempre Elham, mai il vecchio nome',
       !/\bSa/.test('x') && !new RegExp('\\bSa'+'ra\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases)) &&
       JSON.stringify(s.lessons).includes('Elham') && !appJsText.includes('Sa'+'ra'));
@@ -445,7 +445,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3\.16/g) || []).length === 1 && privacyHtml.includes('?v=316'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.17/g) || []).length === 1 && privacyHtml.includes('?v=317'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -486,8 +486,8 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'al giorno finché non la fai','/api/push/subscribe','/api/push/test',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-    check('service worker v316 con handler push + click',
-      swText.includes('impara-persiano-v316') && swText.includes('?v=316') && swText.includes("addEventListener('push'") &&
+    check('service worker v317 con handler push + click',
+      swText.includes('impara-persiano-v317') && swText.includes('?v=317') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 
@@ -705,6 +705,78 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       }
       return graded > 500 && filled >= 5 && cssText0.includes('.fb-fill') &&
         appJsText.includes('bubbleHtml(e.revealLine, { markWord: e.answer })');
+    })());
+    // v3.17 segnalazioni utente 2026-12-19: scroll col banner,
+    // o/va coerenti testo-audio, traduzione sempre nel feedback,
+    // Perché con persiano cliccabile
+    check('v3.17 scroll feedback + o/va + traduzione + Perché gloss', (() => {
+      const vm = require('vm');
+      const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seed.json'), 'utf8'));
+      // o/va: nessun finglish con "o" congiunzione mentre il tts_fa
+      // ha "و" (letto "va" dalla voce fa-IR) e viceversa
+      let ovaBad = 0, vaCount = 0;
+      const walkOva = x => {
+        if (Array.isArray(x)) return x.forEach(walkOva);
+        if (!x || typeof x !== 'object') return;
+        if (x.finglish && x.tts_fa) {
+          const hasO = /(?<![\w-])o(?![\w-])/.test(x.finglish.toLowerCase());
+          const hasVa = /(?<![\w-])va(?![\w-])/.test(x.finglish.toLowerCase());
+          const ttsVa = /(^|\s)و(\s|$|[.,!?؟،])/.test(x.tts_fa);
+          if (hasVa) vaCount++;
+          if ((hasO && ttsVa) || (hasVa && !ttsVa) || (!hasO && !hasVa && ttsVa)) ovaBad++;
+        }
+        Object.values(x).forEach(walkOva);
+      };
+      walkOva(seed);
+      if (ovaBad || vaCount < 10) { console.log('o/va bad', ovaBad, 'va', vaCount); return false; }
+      // traduzione: ogni esercizio valutato generato/legacy la ha
+      const glossSeg = appJsText.slice(appJsText.indexOf('/* gloss:start'),
+        appJsText.indexOf('/* gloss:end */'));
+      const shuffleSrc = appJsText.slice(appJsText.indexOf('const shuffle'),
+        appJsText.indexOf('const uniq'));
+      const buildSeg = appJsText.slice(appJsText.indexOf('/* ---------- registro'),
+        appJsText.indexOf('/* ---------- player lezione/storia'));
+      const ctx = { S: seed, console,
+        esc: x => String(x ?? '').replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c])),
+        normalize: x => String(x || '').toLowerCase().replace(/[.,!?;:«»\"']/g, ' ').replace(/\s+/g, ' ').trim(),
+        uniq: a => [...new Set(a.filter(Boolean))] };
+      vm.createContext(ctx);
+      vm.runInContext(shuffleSrc + glossSeg + buildSeg +
+        ';this.__fb = feedbackPhrase; this.__it = feedbackTranslation; this.__why = whyHtml;' +
+        'this.__ex = buildLessonExercises; this.__st = buildStorySteps; this.__legacy = fromLegacy;', ctx);
+      // caso screenshot 3: Ascolta e scegli
+      const shot = { kind: 'choice', listen: true, answerFa: true,
+        answer: 'man ghahve raa kheyli doost daaram' };
+      if (!ctx.__it(shot, ctx.__fb(shot))) return false;
+      let graded = 0, missing = [];
+      const auditIt = e => {
+        if (['intro', 'story-line', 'pairs'].includes(e.kind)) return;
+        graded++;
+        if (!ctx.__it(e, ctx.__fb(e))) missing.push(e.kind + '|' + (e.prompt || '') + '|' + (e.answer || ''));
+      };
+      for (const L of seed.lessons) {
+        for (const mode of ['entrambi', 'formale', 'informale'])
+          for (let i = 0; i < 3; i++) ctx.__ex(L, mode).forEach(auditIt);
+        for (let i = 0; i < 3; i++) ctx.__st(L).forEach(auditIt);
+        for (const q of Object.values(L.content.quiz || {}).flat()) {
+          const e = ctx.__legacy(q); if (e) auditIt(e);
+        }
+      }
+      if (missing.length) { console.log('feedback senza traduzione:', missing.slice(0, 8)); return false; }
+      // Perché: persiano cliccabile, italiano non sottolineato
+      const why = ctx.__why('Alla domanda tè o caffè si risponde ordinando: yek ghahve mikhaam.');
+      if (!why.includes('data-word="yek"') || !why.includes('data-word="mikhaam"') ||
+          why.includes('data-word="o"') || why.includes('data-word="caffè"')) return false;
+      const why2 = ctx.__why('Qui serve la forma formale: «yek khaahar va yek baraadar daaram».');
+      if (!why2.includes('data-word="va"')) return false;
+      // scroll: padding dinamico + banner richiudibile + Continua sticky
+      return graded > 500 &&
+        appJsText.includes('fitSheet') && appJsText.includes('--sheet-h') &&
+        appJsText.includes('id="fbToggle"') && appJsText.includes("classList.toggle('collapsed')") &&
+        appJsText.includes('class="fb-it"') && appJsText.includes('whyHtml(whyText)') &&
+        cssText0.includes('padding-bottom:calc(var(--sheet-h') &&
+        cssText0.includes('.feedback-sheet.collapsed .fb-body{display:none}') &&
+        cssText0.includes('max-height:86dvh') && cssText0.includes('.fb-it{');
     })());
     // v3.6 casualità: rifare la stessa lezione cambia sequenza e opzioni
     check('v3.6 quiz casuali: sequenze e opzioni diverse tra tentativi', (() => {

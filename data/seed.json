@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 12,
+ "seedVersion": 13,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -1717,7 +1717,7 @@
      {
       "nome": "Elham",
       "genere": "femminile",
-      "finglish": "berenj o morgh. baayad berim bazaar.",
+      "finglish": "berenj va morgh. baayad berim bazaar.",
       "italiano": "Riso e pollo. Dobbiamo andare al bazaar.",
       "tts_fa": "برنج و مرغ. باید بریم بازار."
      },
@@ -1800,7 +1800,7 @@
         "reazione": {
          "nome": "Francesco",
          "genere": "maschile",
-         "finglish": "aare, chaai mikhorim o film mibinim.",
+         "finglish": "aare, chaai mikhorim va film mibinim.",
          "italiano": "Sì, beviamo un tè e guardiamo un film.",
          "tts_fa": "آره، چایی می‌خوریم و فیلم می‌بینیم."
         }
@@ -4025,7 +4025,7 @@
      {
       "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "Shiraaz shahr-e gol o she're! key miri?",
+      "finglish": "Shiraaz shahr-e gol va she're! key miri?",
       "italiano": "Shiraz è la città dei fiori e della poesia! Quando parti?",
       "tts_fa": "شیراز شهر گل و شعره! کی می‌ری؟",
       "registro": "informale"
@@ -5431,7 +5431,7 @@
      {
       "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "merci, maadaram o pedaram khuban. yek khaahar daaram.",
+      "finglish": "merci, maadaram va pedaram khuban. yek khaahar daaram.",
       "italiano": "Grazie, mia madre e mio padre stanno bene. Ho una sorella.",
       "tts_fa": "مرسی، مادرم و پدرم خوبن. یه خواهر دارم."
      },
@@ -5508,14 +5508,14 @@
       },
       "opzioni": [
        {
-        "finglish": "merci, khuban. yek khaahar o yek baraadar daaram.",
+        "finglish": "merci, khuban. yek khaahar va yek baraadar daaram.",
         "italiano": "Grazie, stanno bene. Ho una sorella e un fratello.",
         "nota_it": "Risposta calda e completa: khaahar, baraadar e daaram (ho).",
         "tts_fa": "مرسی، خوبن. یه خواهر و یه برادر دارم.",
         "reazione": {
          "nome": "Maman",
          "genere": "femminile",
-         "finglish": "che khube! maadaret o pedaret chetoran?",
+         "finglish": "che khube! maadaret va pedaret chetoran?",
          "italiano": "Che bello! Tua madre e tuo padre come stanno?",
          "tts_fa": "چه خوبه! مادرت و پدرت چطورن؟"
         }
@@ -5598,7 +5598,7 @@
       }
      },
      {
-      "finglish": "yek khaahar o yek baraadar daaram",
+      "finglish": "yek khaahar va yek baraadar daaram",
       "italiano": "ho una sorella e un fratello",
       "nota_it": "khaahar = sorella, baraadar = fratello, daaram = ho.",
       "tts_fa": "یه خواهر و یه برادر دارم",
@@ -5726,7 +5726,7 @@
       {
        "tipo": "fill",
        "consegna_it": "Completa: «Ho una sorella e un fratello»",
-       "finglish": "yek khaahar o yek ___ daaram",
+       "finglish": "yek khaahar va yek ___ daaram",
        "opzioni": [
         "maadar",
         "pedar",
@@ -5735,7 +5735,7 @@
        ],
        "risposta": "baraadar",
        "accettate": [],
-       "spiegazione_it": "yek khaahar o yek baraadar daaram: una sorella e un fratello.",
+       "spiegazione_it": "yek khaahar va yek baraadar daaram: una sorella e un fratello.",
        "tts_fa": "یه خواهر و یه برادر دارم"
       },
       {
@@ -5751,7 +5751,8 @@
        "risposta": "man az Italiaa oomadam",
        "accettate": [],
        "spiegazione_it": "man + az Italiaa + oomadam: il verbo alla fine.",
-       "tts_fa": "من از ایتالیا اومدم"
+       "tts_fa": "من از ایتالیا اومدم",
+       "italiano": "Vengo dall'Italia"
       },
       {
        "tipo": "choice",
@@ -5781,18 +5782,19 @@
        "risposta": "man az Italiaa oomadam, khoshbakhtam",
        "accettate": [],
        "spiegazione_it": "az Italiaa oomadam + khoshbakhtam: presentazione completa.",
-       "tts_fa": "سلام، خوش اومدی! از کجا اومدی؟"
+       "tts_fa": "سلام، خوش اومدی! از کجا اومدی؟",
+       "italiano": "Vengo dall'Italia, piacere di conoscerti"
       }
      ],
      "sera": [
       {
        "tipo": "listen_type",
        "consegna_it": "Ascolta e scrivi in Finglish ciò che senti",
-       "finglish": "yek khaahar o yek baraadar daaram",
+       "finglish": "yek khaahar va yek baraadar daaram",
        "opzioni": [],
-       "risposta": "yek khaahar o yek baraadar daaram",
+       "risposta": "yek khaahar va yek baraadar daaram",
        "accettate": [
-        "yek khahar o yek baradar daram",
+        "yek khahar va yek baradar daram",
         "yek khaahar va yek baraadar daaram"
        ],
        "spiegazione_it": "khaahar e baraadar con aa lunga; daaram = ho.",
@@ -5814,12 +5816,13 @@
       {
        "tipo": "speak",
        "consegna_it": "Ti presenti a Maman: saluta, di' da dove vieni e che hai una sorella e un fratello, ad alta voce",
-       "finglish": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar o yek baraadar daaram.",
+       "finglish": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar va yek baraadar daaram.",
        "opzioni": [],
-       "risposta": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar o yek baraadar daaram.",
+       "risposta": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar va yek baraadar daaram.",
        "accettate": [],
        "spiegazione_it": "Scandisci khosh-bakh-tam e khaa-har: kh in gola, aa lunga.",
-       "tts_fa": "سلام، مرسی! من از ایتالیا اومدم. خوشبختم! یه خواهر و یه برادر دارم."
+       "tts_fa": "سلام، مرسی! من از ایتالیا اومدم. خوشبختم! یه خواهر و یه برادر دارم.",
+       "italiano": "Ciao, grazie! Vengo dall'Italia. Piacere di conoscerti! Ho una sorella e un fratello."
       },
       {
        "tipo": "type",
@@ -6277,7 +6280,8 @@
        "risposta": "mostaghim berid, ba'd raast. haminjaa negah daarid, lotfan.",
        "accettate": [],
        "spiegazione_it": "mostaghim, raast, haminjaa: tre parole e guidi tu il taxi.",
-       "tts_fa": "مستقیم برید، بعد راست. همین‌جا نگه دارید، لطفاً."
+       "tts_fa": "مستقیم برید، بعد راست. همین‌جا نگه دارید، لطفاً.",
+       "italiano": "Andate dritto, poi a destra. Fermatevi proprio qui, per favore."
       },
       {
        "tipo": "type",
@@ -6728,7 +6732,8 @@
        "risposta": "salaam! yek kilo sib chand tomane? yek kam geroone, arzoontar mishe?",
        "accettate": [],
        "spiegazione_it": "Scandisci chand tomane e ar-zoon-tar: sorriso incluso.",
-       "tts_fa": "سلام! یه کیلو سیب چند تومنه؟ یکم گرونه، ارزون‌تر می‌شه؟"
+       "tts_fa": "سلام! یه کیلو سیب چند تومنه؟ یکم گرونه، ارزون‌تر می‌شه؟",
+       "italiano": "Ciao! Quanto costa un chilo di mele? È un po' caro, può costare meno?"
       },
       {
        "tipo": "type",
@@ -6771,7 +6776,7 @@
      {
       "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "salaam Elham! merci, khubam, vali yek kam khaste-am o teshne-am.",
+      "finglish": "salaam Elham! merci, khubam, vali yek kam khaste-am va teshne-am.",
       "italiano": "Ciao Elham! Grazie, sto bene, ma sono un po' stanco e ho sete.",
       "tts_fa": "سلام الهام! مرسی، خوبم، ولی یکم خسته‌ام و تشنه‌ام."
      },
@@ -6888,7 +6893,7 @@
       "battuta": {
        "nome": "Elham",
        "genere": "femminile",
-       "finglish": "man khaste-am o teshne-am. to chi mikhaai?",
+       "finglish": "man khaste-am va teshne-am. to chi mikhaai?",
        "italiano": "Io sono stanca e ho sete. Tu cosa vuoi?",
        "tts_fa": "من خسته‌ام و تشنه‌ام. تو چی می‌خوای؟"
       },
@@ -7311,7 +7316,8 @@
        "risposta": "yek ghahve mikhaam, lotfan. man ghahve ro kheyli doost daaram!",
        "accettate": [],
        "spiegazione_it": "Scandisci ghah-ve ro, khey-li: gh e kh in gola, v sonora.",
-       "tts_fa": "یه قهوه می‌خوام، لطفاً. من قهوه رو خیلی دوست دارم!"
+       "tts_fa": "یه قهوه می‌خوام، لطفاً. من قهوه رو خیلی دوست دارم!",
+       "italiano": "Un caffè, per favore. Mi piace molto il caffè!"
       },
       {
        "tipo": "choice",
@@ -7344,7 +7350,8 @@
        "risposta": "yek chaai baa nabat mikhaam, lotfan",
        "accettate": [],
        "spiegazione_it": "yek chaai baa nabat: un tè con il nabat, il candito da tè.",
-       "tts_fa": "یه چایی با نبات می‌خوام، لطفاً"
+       "tts_fa": "یه چایی با نبات می‌خوام، لطفاً",
+       "italiano": "Vorrei un tè con lo zucchero candito, per favore."
       }
      ]
     }
@@ -7603,7 +7610,8 @@
        "risposta": "khubi",
        "accettate": [],
        "spiegazione_it": "Dopo salaam si chiede khubi? — stai bene?",
-       "tts_fa": "سلام! خوبی؟ چه خبر؟"
+       "tts_fa": "سلام! خوبی؟ چه خبر؟",
+       "italiano": "Ciao! Stai bene? Che novità?"
       },
       {
        "tipo": "order",
@@ -7620,7 +7628,8 @@
        "accettate": [],
        "spiegazione_it": "manam = anch'io, khodaa ro shokr = grazie a Dio.",
        "tts_fa": "منم خوبم، خدا رو شکر",
-       "voce": "femminile"
+       "voce": "femminile",
+       "italiano": "Anch'io sto bene, grazie a Dio."
       },
       {
        "tipo": "listen_choice",
@@ -7635,7 +7644,8 @@
        "risposta": "merci, khubam. to chetori?",
        "accettate": [],
        "spiegazione_it": "Si risponde e si rilancia la domanda: è il ritmo del saluto.",
-       "tts_fa": "سلام! خوبی؟"
+       "tts_fa": "سلام! خوبی؟",
+       "italiano": "Grazie, sto bene. Tu come stai?"
       },
       {
        "tipo": "choice",
@@ -7701,7 +7711,8 @@
        "risposta": "salaam! sobh bekheir, khubi? che khabar?",
        "accettate": [],
        "spiegazione_it": "La sequenza completa del saluto mattutino.",
-       "tts_fa": "سلام! صبح بخیر، خوبی؟ چه خبر؟"
+       "tts_fa": "سلام! صبح بخیر، خوبی؟ چه خبر؟",
+       "italiano": "Ciao! Buongiorno, stai bene? Che novità?"
       },
       {
        "tipo": "choice",
@@ -7734,7 +7745,8 @@
        "accettate": [],
        "spiegazione_it": "Saluto, risposta, rilancio: il giro completo.",
        "tts_fa": "سلام الهام! مرسی، خوبم. تو چطوری؟",
-       "voce": "maschile"
+       "voce": "maschile",
+       "italiano": "Ciao Elham! Grazie, sto bene. Tu come stai?"
       }
      ]
     }
@@ -9112,7 +9124,7 @@
    }
   },
   {
-   "finglish": "yek khaahar o yek baraadar daaram",
+   "finglish": "yek khaahar va yek baraadar daaram",
    "italiano": "ho una sorella e un fratello",
    "nota_it": "khaahar = sorella, baraadar = fratello, daaram = ho.",
    "tts_fa": "یه خواهر و یه برادر دارم",
@@ -12337,7 +12349,6 @@
   "nowruz": "Nowruz (capodanno persiano)",
   "nowruz-e": "Nowruz a…",
   "nowruze": "è Nowruz",
-  "o": "e",
   "omid": "Omid (nome) / speranza",
   "oomadam": "sono arrivato/a",
   "oomadi": "sei arrivato/a",
@@ -12431,7 +12442,7 @@
   "umadid": "benvenuti",
   "un": "quello",
   "unjaa": "lì / là",
-  "va": "e (formale)",
+  "va": "e",
   "vaay": "oh!",
   "vali": "ma",
   "valiasr": "Valiasr (piazza/via)",
