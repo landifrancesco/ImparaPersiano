@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 13,
+ "seedVersion": 14,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -686,7 +686,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "in arzuntar-e, vali un qashangtar-e",
        "opzioni": [],
-       "spiegazione_it": "questo è più economico, ma quello è più bello. arzun = economico, qashang = bello. Due confronti in una frase, legati da vali (ma).",
+       "spiegazione_it": "Arzun = economico, qashang = bello. Due confronti in una frase, legati da vali (ma).",
        "tts_fa": "این ارزون‌تره، ولی اون قشنگ‌تره",
        "voce": "maschile"
       },
@@ -695,7 +695,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "be nazaram, in behtarin-e",
        "opzioni": [],
-       "spiegazione_it": "secondo me, questo è il migliore",
+       "spiegazione_it": "-tarin = il più: behtarin = il migliore. Riprendi be nazaram di ieri per dare il verdetto finale.",
        "tts_fa": "به نظرم، این بهترینه",
        "voce": "femminile"
       }
@@ -1182,7 +1182,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "movaafegh nistam, vali mifahmam",
        "opzioni": [],
-       "spiegazione_it": "non sono d'accordo, ma capisco. Il modo gentile di dissentire: prima il no, poi vali (ma) + mifahmam (capisco).",
+       "spiegazione_it": "Il modo gentile di dissentire: prima il no, poi vali (ma) + mifahmam (capisco).",
        "tts_fa": "موافق نیستم، ولی می‌فهمم",
        "voce": "femminile"
       },
@@ -1191,7 +1191,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "shaayad hagh baa to baashe",
        "opzioni": [],
-       "spiegazione_it": "forse hai ragione tu",
+       "spiegazione_it": "shaayad = forse; hagh baa to = la ragione è con te; baashe = sia. Concedere con eleganza.",
        "tts_fa": "شاید حق با تو باشه",
        "voce": "maschile"
       }
@@ -1659,7 +1659,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "delam gerefte",
        "opzioni": [],
-       "spiegazione_it": "sono giù di morale. Letteralmente «il cuore mi si è stretto»: malinconia in persiano.",
+       "spiegazione_it": "Letteralmente «il cuore mi si è stretto»: malinconia in persiano.",
        "tts_fa": "دلم گرفته",
        "voce": "femminile"
       },
@@ -1668,7 +1668,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "emshab mehmun daaram",
        "opzioni": [],
-       "spiegazione_it": "stasera ho ospiti",
+       "spiegazione_it": "mehmun = ospite (a voce; per intero mehmaan). daaram = ho.",
        "tts_fa": "امشب مهمون دارم",
        "voce": "femminile"
       }
@@ -2122,7 +2122,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "delam chaai mikhaad",
        "opzioni": [],
-       "spiegazione_it": "ho voglia di un tè. delam mikhaad + cosa: il desiderio del cuore, più dolce di mikhaam.",
+       "spiegazione_it": "Delam mikhaad + cosa: il desiderio del cuore, più dolce di mikhaam.",
        "tts_fa": "دلم چایی می‌خواد",
        "voce": "femminile"
       },
@@ -2131,7 +2131,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "chi bekharim?",
        "opzioni": [],
-       "spiegazione_it": "cosa compriamo?",
+       "spiegazione_it": "bekharim = che compriamo (congiuntivo noi). Da kharidan, comprare.",
        "tts_fa": "چی بخریم؟",
        "voce": "femminile"
       }
@@ -2590,7 +2590,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "nabayad dir bekhaabim",
        "opzioni": [],
-       "spiegazione_it": "non dobbiamo dormire tardi. nabayad = non si deve. bekhaabim = che dormiamo (noi).",
+       "spiegazione_it": "Nabayad = non si deve. bekhaabim = che dormiamo (noi).",
        "tts_fa": "نباید دیر بخوابیم",
        "voce": "femminile"
       },
@@ -2599,7 +2599,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "delam mikhaad birun beram",
        "opzioni": [],
-       "spiegazione_it": "ho voglia di uscire",
+       "spiegazione_it": "delam mikhaad = il mio cuore vuole: più caldo di mikhaam (voglio).",
        "tts_fa": "دلم می‌خواد بیرون برم",
        "voce": "femminile"
       }
@@ -3042,7 +3042,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "haft-sin chidam",
        "opzioni": [],
-       "spiegazione_it": "ho preparato l'haft-sin. Sette oggetti con la lettera sin sulla tavola: sib (mela), sabze (germogli), sekke (monete)...",
+       "spiegazione_it": "Sette oggetti con la lettera sin sulla tavola: sib (mela), sabze (germogli), sekke (monete)...",
        "tts_fa": "هفت‌سین چیدم",
        "voce": "femminile"
       },
@@ -3051,7 +3051,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "baraat kaadu gereftam",
        "opzioni": [],
-       "spiegazione_it": "ti ho preso un regalo",
+       "spiegazione_it": "baraat = per te, tra amici. kaadu gereftan = comprare un regalo.",
        "tts_fa": "برات کادو گرفتم",
        "voce": "femminile"
       }
@@ -3504,7 +3504,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "baa dustam birun raftam",
        "opzioni": [],
-       "spiegazione_it": "sono uscito/a con il mio amico. birun raftan = uscire. baa dustam = con il mio amico/a.",
+       "spiegazione_it": "Birun raftan = uscire. baa dustam = con il mio amico/a.",
        "tts_fa": "با دوستم بیرون رفتم",
        "voce": "femminile"
       },
@@ -3513,7 +3513,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "khosh gozasht?",
        "opzioni": [],
-       "spiegazione_it": "ti sei divertito/a?",
+       "spiegazione_it": "Letteralmente «è passato bene?»: la domanda dopo ogni uscita o viaggio.",
        "tts_fa": "خوش گذشت؟",
        "voce": "femminile"
       }
@@ -3982,7 +3982,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "daaram ghazaa mipazam",
        "opzioni": [],
-       "spiegazione_it": "sto cucinando. paz- è la radice di pokhtan (cucinare): mipazam = cucino.",
+       "spiegazione_it": "Paz- è la radice di pokhtan (cucinare): mipazam = cucino.",
        "tts_fa": "دارم غذا می‌پزم",
        "voce": "femminile"
       },
@@ -3991,7 +3991,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "alaan khune-am",
        "opzioni": [],
-       "spiegazione_it": "adesso sono a casa",
+       "spiegazione_it": "alaan = adesso/ora. Utile in ogni telefonata.",
        "tts_fa": "الان خونه‌ام",
        "voce": "femminile"
       }
@@ -4447,7 +4447,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "safar ro dust daaram",
        "opzioni": [],
-       "spiegazione_it": "amo viaggiare. safar ro: ro segna l'oggetto amato. dust daaram = mi piace/amo.",
+       "spiegazione_it": "Safar ro: ro segna l'oggetto amato. dust daaram = mi piace/amo.",
        "tts_fa": "سفر رو دوست دارم",
        "voce": "femminile"
       },
@@ -4456,7 +4456,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "fardaa sobh miraam",
        "opzioni": [],
-       "spiegazione_it": "parto domani mattina",
+       "spiegazione_it": "fardaa = domani, sobh = mattina. Il verbo va in fondo: ...miraam.",
        "tts_fa": "فردا صبح می‌رم",
        "voce": "femminile"
       }
@@ -4909,7 +4909,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "dastet dard nakone",
        "opzioni": [],
-       "spiegazione_it": "grazie per aver cucinato (a un amico). Letteralmente «che la tua mano non faccia male»: il grazie a chi ha cucinato o aiutato.",
+       "spiegazione_it": "Letteralmente «che la tua mano non faccia male»: il grazie a chi ha cucinato o aiutato.",
        "tts_fa": "دستت درد نکنه",
        "voce": "femminile"
       },
@@ -4918,7 +4918,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "nooshe jaan!",
        "opzioni": [],
-       "spiegazione_it": "buon appetito!",
+       "spiegazione_it": "Si dice a chi mangia/beve: «che ti nutra l'anima». Risposta: merci!",
        "tts_fa": "نوش جان!",
        "voce": "femminile"
       }
@@ -5369,7 +5369,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "hanooz nakhordam",
        "opzioni": [],
-       "spiegazione_it": "non ho ancora mangiato. hanooz = ancora; na- davanti al verbo lo nega: nakhordam = non ho mangiato.",
+       "spiegazione_it": "Hanooz = ancora; na- davanti al verbo lo nega: nakhordam = non ho mangiato.",
        "tts_fa": "هنوز نخوردم",
        "voce": "femminile"
       },
@@ -5378,7 +5378,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "khune ro tamiz kardam",
        "opzioni": [],
-       "spiegazione_it": "ho pulito casa",
+       "spiegazione_it": "ro dopo l'oggetto definito: khune ro. Per intero diventa raa: khaane raa.",
        "tts_fa": "خونه رو تمیز کردم",
        "voce": "femminile"
       }
@@ -5603,7 +5603,7 @@
       "nota_it": "khaahar = sorella, baraadar = fratello, daaram = ho.",
       "tts_fa": "یه خواهر و یه برادر دارم",
       "registro": "informale",
-      "nota_registro": "O è l'«e» parlato; va è quello per intero, formale e scritto.",
+      "nota_registro": "Va si scrive come lo pronuncia la voce, anche nel parlato di ogni giorno.",
       "variante": {
        "registro": "formale",
        "finglish": "yek khaahar va yek baraadar daaram",
@@ -5703,7 +5703,7 @@
        ],
        "risposta": "khoshbakhtam",
        "accettate": [],
-       "spiegazione_it": "khoshbakhtam si dice alle presentazioni.",
+       "spiegazione_it": "khoshbakhtam si dice stringendo la mano a una presentazione: letteralmente «sono fortunato/a», cioè piacere di conoscerti.",
        "tts_fa": "خوشبختم"
       },
       {
@@ -5735,7 +5735,7 @@
        ],
        "risposta": "baraadar",
        "accettate": [],
-       "spiegazione_it": "yek khaahar va yek baraadar daaram: una sorella e un fratello.",
+       "spiegazione_it": "khaahar è sorella e baraadar fratello: yek… va yek… elenca i due, e daaram (ho) chiude la frase, col verbo in fondo.",
        "tts_fa": "یه خواهر و یه برادر دارم"
       },
       {
@@ -5781,9 +5781,10 @@
        ],
        "risposta": "man az Italiaa oomadam, khoshbakhtam",
        "accettate": [],
-       "spiegazione_it": "az Italiaa oomadam + khoshbakhtam: presentazione completa.",
+       "spiegazione_it": "az + luogo dice da dove vieni; khoshbakhtam (piacere) chiude la presentazione con cortesia, specie con una persona più grande.",
        "tts_fa": "سلام، خوش اومدی! از کجا اومدی؟",
-       "italiano": "Vengo dall'Italia, piacere di conoscerti"
+       "italiano": "Vengo dall'Italia, piacere di conoscerti",
+       "finglish_it": "Ciao, benvenuto/a! Da dove vieni?"
       }
      ],
      "sera": [
@@ -5810,7 +5811,7 @@
         "man az Italiaa oomadam khoshbakhtam",
         "az italia oomadam khoshbakhtam"
        ],
-       "spiegazione_it": "az Italiaa oomadam, khoshbakhtam.",
+       "spiegazione_it": "az segna la provenienza (da) e oomadam è «sono venuto/a»; khoshbakhtam aggiunge il piacere di conoscersi, importante con una persona più grande.",
        "tts_fa": "از ایتالیا اومدم، خوشبختم"
       },
       {
@@ -5834,7 +5835,7 @@
         "esmet chie",
         "esmet chi-ye?"
        ],
-       "spiegazione_it": "esm + et = il tuo nome: esmet chie?",
+       "spiegazione_it": "esm è nome e -et è «tuo»: esmet chie? chiede il nome col tu; col Lei diventa esmetun chie?",
        "tts_fa": "اسمت چیه؟"
       }
      ]
@@ -6164,7 +6165,7 @@
        ],
        "risposta": "mostaghim",
        "accettate": [],
-       "spiegazione_it": "mostaghim berid = andate dritto.",
+       "spiegazione_it": "mostaghim è dritto; con berid (andate, Lei) diventa l'indicazione per il tassista: mostaghim berid, lotfan.",
        "tts_fa": "مستقیم"
       },
       {
@@ -6211,7 +6212,7 @@
        ],
        "risposta": "injaa negah daarid, lotfan",
        "accettate": [],
-       "spiegazione_it": "injaa (qui) + negah daarid (fermatevi) + lotfan.",
+       "spiegazione_it": "injaa vuol dire qui; negah daarid è il Lei di «fermatevi», adatto al tassista, e lotfan rende la richiesta cortese.",
        "tts_fa": "اینجا نگه دارید، لطفاً"
       },
       {
@@ -6241,8 +6242,9 @@
        ],
        "risposta": "mostaghim berid, lotfan",
        "accettate": "maschile",
-       "spiegazione_it": "Né destra né sinistra: mostaghim, dritto.",
-       "tts_fa": "راست برم یا چپ؟"
+       "spiegazione_it": "raast è destra e chap è sinistra; mostaghim (dritto) è la terza via. berid è il Lei: col tassista si dà del Lei.",
+       "tts_fa": "راست برم یا چپ؟",
+       "finglish_it": "Vado a destra o a sinistra?"
       }
      ],
      "sera": [
@@ -6269,7 +6271,7 @@
         "inja negah darid lotfan",
         "injaa negah darid, lotfan"
        ],
-       "spiegazione_it": "injaa negah daarid, lotfan: la frase per fermare il taxi.",
+       "spiegazione_it": "injaa vuol dire qui; negah daarid è il Lei di «fermatevi», adatto al tassista, e lotfan rende la richiesta cortese.",
        "tts_fa": "اینجا نگه دارید، لطفاً"
       },
       {
@@ -6293,7 +6295,7 @@
         "ta meydoon-e Valiasr chand tomane",
         "taa meydun-e Valiasr chand tomane?"
        ],
-       "spiegazione_it": "taa + meydoon-e Valiasr + chand tomane.",
+       "spiegazione_it": "taa + destinazione + chand tomane? chiede la tariffa prima di partire: così eviti sorprese a fine corsa.",
        "tts_fa": "تا میدون ولیعصر چند تومنه؟"
       }
      ]
@@ -6647,7 +6649,7 @@
        ],
        "risposta": "kilo",
        "accettate": [],
-       "spiegazione_it": "nim kilo = mezzo chilo.",
+       "spiegazione_it": "nim è metà e sta prima dell'unità di misura: nim kilo, come yek kilo (un chilo) e do kilo (due chili).",
        "tts_fa": "نیم کیلو می‌خوام، لطفاً"
       },
       {
@@ -6663,7 +6665,7 @@
        ],
        "risposta": "yek kam geroone, arzoontar mishe?",
        "accettate": [],
-       "spiegazione_it": "Prima yek kam geroone (è un po' caro), poi arzoontar mishe?",
+       "spiegazione_it": "yek kam (un po') ammorbidisce geroone (è caro) e arzoontar mishe? chiede se può costare meno: è la trattativa gentile, senza accusare il venditore.",
        "tts_fa": "یکم گرونه، ارزون‌تر می‌شه؟"
       },
       {
@@ -6693,8 +6695,9 @@
        ],
        "risposta": "yek kam geroone, arzoontar mishe?",
        "accettate": "maschile",
-       "spiegazione_it": "yek kam geroone + arzoontar mishe? è la trattativa gentile.",
-       "tts_fa": "ده هزار تومن."
+       "spiegazione_it": "yek kam (un po') ammorbidisce geroone (è caro) e arzoontar mishe? chiede se può costare meno: è la trattativa gentile, senza accusare il venditore.",
+       "tts_fa": "ده هزار تومن.",
+       "finglish_it": "Diecimila toman."
       }
      ],
      "sera": [
@@ -6708,7 +6711,7 @@
         "yek kam gerune arzoontar mishe",
         "yekam geroone arzoontar mishe"
        ],
-       "spiegazione_it": "geroone = è caro; arzoontar mishe? = si può fare meno?",
+       "spiegazione_it": "yek kam (un po') ammorbidisce geroone (è caro) e arzoontar mishe? chiede se può costare meno: è la trattativa gentile, senza accusare il venditore.",
        "tts_fa": "یکم گرونه، ارزون‌تر می‌شه؟"
       },
       {
@@ -6745,7 +6748,7 @@
         "nim kilo mikham lotfan",
         "nim kiloo mikhaam, lotfan"
        ],
-       "spiegazione_it": "nim = metà: nim kilo mikhaam, lotfan.",
+       "spiegazione_it": "nim (metà) sta prima dell'unità: nim kilo. mikhaam (voglio) + lotfan chiude l'ordinazione gentile.",
        "tts_fa": "نیم کیلو می‌خوام، لطفاً"
       }
      ]
@@ -6953,7 +6956,7 @@
        {
         "finglish": "merci, kheyli lotf daari!",
         "italiano": "Grazie, sei molto gentile!",
-        "nota_it": "La risposta calda e giusta: accetti l'ospitalità ringraziando come si deve.",
+        "nota_it": "hesaab baa man è taarof: Omid vi dichiara suoi ospiti. Accettare ringraziando — kheyli lotf daari, sei molto gentile — è la mossa giusta; insistere a pagare riapre la battaglia del taarof.",
         "tts_fa": "مرسی، خیلی لطف داری!",
         "reazione": {
          "nome": "Omid",
@@ -7151,7 +7154,7 @@
        ],
        "risposta": "Vorrei un tè, per favore",
        "accettate": [],
-       "spiegazione_it": "yek chaai mikhaam = vorrei un tè; lotfan = per favore.",
+       "spiegazione_it": "yek + cosa + mikhaam (voglio) è la formula per ordinare; lotfan in fondo la rende gentile.",
        "tts_fa": "یه چایی می‌خوام، لطفاً"
       },
       {
@@ -7198,7 +7201,7 @@
        ],
        "risposta": "yek ghahve mikhaam, lotfan",
        "accettate": [],
-       "spiegazione_it": "yek + cosa + mikhaam + lotfan: la formula dell'ordinazione.",
+       "spiegazione_it": "La formula per ordinare: yek (uno) + cosa + mikhaam (voglio) + lotfan (per favore). mikhaam è più morbido di un secco «dammi».",
        "tts_fa": "یه قهوه می‌خوام، لطفاً"
       }
      ],
@@ -7247,9 +7250,10 @@
        ],
        "risposta": "yek ghahve mikhaam, lotfan",
        "accettate": [],
-       "spiegazione_it": "Alla domanda tè o caffè si risponde ordinando: yek ghahve mikhaam.",
+       "spiegazione_it": "mikhaaid è il Lei cortese di Omid e yaa vuol dire «o»: alla sua domanda si ordina con yek (uno) + mikhaam (voglio), e lotfan ammorbidisce la richiesta.",
        "tts_fa": "چایی می‌خواید یا قهوه؟",
-       "voce": "maschile"
+       "voce": "maschile",
+       "finglish_it": "Vuole tè o caffè?"
       },
       {
        "tipo": "choice",
@@ -7305,7 +7309,7 @@
         "man teshne-am, aab mikhaam",
         "teshnam ab mikham"
        ],
-       "spiegazione_it": "teshne-am come khaste-am; aab = acqua, mikhaam = voglio.",
+       "spiegazione_it": "teshne-am funziona come khaste-am: la -am finale dice «io sono». aab è acqua, mikhaam è voglio.",
        "tts_fa": "تشنه‌ام، آب می‌خوام"
       },
       {
@@ -7333,7 +7337,8 @@
        "accettate": [],
        "spiegazione_it": "bishtar = di più; chaai ro con il solito ro.",
        "tts_fa": "من چایی رو بیشتر دوست دارم",
-       "voce": "femminile"
+       "voce": "femminile",
+       "finglish_it": "Mi piace di più il tè"
       },
       {
        "tipo": "order",
@@ -7592,7 +7597,7 @@
        ],
        "risposta": "to chetori?",
        "accettate": [],
-       "spiegazione_it": "to = tu, chetori = come stai.",
+       "spiegazione_it": "to è il tu tra amici e chetori? chiede come stai; col Lei si dice shomaa chetorid?, con -id finale.",
        "tts_fa": "تو چطوری؟"
       }
      ],
@@ -7609,7 +7614,7 @@
        ],
        "risposta": "khubi",
        "accettate": [],
-       "spiegazione_it": "Dopo salaam si chiede khubi? — stai bene?",
+       "spiegazione_it": "khubi? è «stai bene?» col tu tra amici; col Lei diventa shomaa khubid?, con -id finale.",
        "tts_fa": "سلام! خوبی؟ چه خبر؟",
        "italiano": "Ciao! Stai bene? Che novità?"
       },
@@ -7643,9 +7648,10 @@
        ],
        "risposta": "merci, khubam. to chetori?",
        "accettate": [],
-       "spiegazione_it": "Si risponde e si rilancia la domanda: è il ritmo del saluto.",
+       "spiegazione_it": "merci + khubam risponde a khubi?; to chetori? rilancia la domanda: il saluto persiano è un giro di domande e risposte, non una frase sola.",
        "tts_fa": "سلام! خوبی؟",
-       "italiano": "Grazie, sto bene. Tu come stai?"
+       "italiano": "Grazie, sto bene. Tu come stai?",
+       "finglish_it": "Ciao! Stai bene?"
       },
       {
        "tipo": "choice",
@@ -7660,7 +7666,8 @@
        "risposta": "Devo andare",
        "accettate": [],
        "spiegazione_it": "baayad = devo, beram = che io vada.",
-       "tts_fa": "من باید برم"
+       "tts_fa": "من باید برم",
+       "finglish_it": "Devo andare"
       },
       {
        "tipo": "type",
@@ -7687,7 +7694,7 @@
         "che khabar",
         "che khabare"
        ],
-       "spiegazione_it": "che khabar? — che si dice?",
+       "spiegazione_it": "che è cosa e khabar è notizia: dopo il saluto è una domanda rituale, più «che si dice?» che una vera richiesta di notizie.",
        "tts_fa": "چه خبر؟"
       },
       {
@@ -7710,7 +7717,7 @@
        "opzioni": [],
        "risposta": "salaam! sobh bekheir, khubi? che khabar?",
        "accettate": [],
-       "spiegazione_it": "La sequenza completa del saluto mattutino.",
+       "spiegazione_it": "La sequenza del saluto mattutino: salaam, sobh bekheir (buongiorno), khubi? (stai bene?) e che khabar? (che si dice?).",
        "tts_fa": "سلام! صبح بخیر، خوبی؟ چه خبر؟",
        "italiano": "Ciao! Buongiorno, stai bene? Che novità?"
       },
@@ -7726,8 +7733,9 @@
        ],
        "risposta": "khodaahaafez! be salaamat",
        "accettate": [],
-       "spiegazione_it": "Se deve andare, ci si congeda: arrivederci, stammi bene.",
-       "tts_fa": "من باید برم"
+       "spiegazione_it": "baayad beram annuncia la partenza: si risponde col congedo khodaahaafez e l'augurio be salaamat (stammi bene), non con un altro saluto.",
+       "tts_fa": "من باید برم",
+       "finglish_it": "Devo andare"
       },
       {
        "tipo": "order",
@@ -7743,7 +7751,7 @@
        ],
        "risposta": "salaam Elham! merci, khubam. to chetori?",
        "accettate": [],
-       "spiegazione_it": "Saluto, risposta, rilancio: il giro completo.",
+       "spiegazione_it": "Saluto, risposta e rilancio: merci, khubam risponde, to chetori? rimanda la domanda. È il giro completo del saluto.",
        "tts_fa": "سلام الهام! مرسی، خوبم. تو چطوری؟",
        "voce": "maschile",
        "italiano": "Ciao Elham! Grazie, sto bene. Tu come stai?"
@@ -8234,7 +8242,7 @@
        "consegna_it": "Ascolta e scrivi",
        "risposta": "diruz ye daastaan-e qashang shenidam",
        "opzioni": [],
-       "spiegazione_it": "ieri ho sentito una bella storia. Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
+       "spiegazione_it": "Shenidam = ho sentito/ascoltato. Ye = una, qashang = bella: ye daastaan-e qashang, una bella storia.",
        "tts_fa": "دیروز یه داستان قشنگ شنیدم",
        "voce": "maschile"
       },
@@ -8243,7 +8251,7 @@
        "consegna_it": "Dillo ad alta voce",
        "risposta": "aakhar hame khandidim",
        "opzioni": [],
-       "spiegazione_it": "alla fine abbiamo riso tutti",
+       "spiegazione_it": "Aakhar = alla fine, il terzo passo del racconto dopo aval e ba'd. Khandidim = abbiamo riso, hame = tutti.",
        "tts_fa": "آخر همه خندیدیم",
        "voce": "femminile"
       }

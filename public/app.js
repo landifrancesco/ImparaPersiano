@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.17 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.18 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -217,27 +217,52 @@ function whyHtml(text) {
   return String(text ?? '').split(/(«[^»]*»)/g).map(seg =>
     seg.startsWith('«') ? '«' + glossHtml(seg.slice(1, -1)) + '»' : glossRun(seg)).join('');
 }
-/* v3.17 traduzione italiana SEMPRE nel feedback (mai pre-risposta):
-   dal campo italiano dell'esercizio o, in fallback, dalla frase del
-   seed con la stessa forma (variante inclusa, tu/Lei coerenti). */
-function feedbackTranslation(e, fbPhrase) {
-  if (!e || e.kind === 'pairs') return '';
-  if (e.italiano) return e.italiano;
-  if (e.revealLine && e.revealLine.italiano) return e.revealLine.italiano;
-  if (e.replyLine && e.replyLine.italiano) return e.replyLine.italiano;
-  if (e.answer && phraseEntries().some(f =>
-      normalize(f.italiano) === normalize(e.answer) ||
-      (f.variante && normalize(f.variante.italiano || '') === normalize(e.answer))))
-    return e.answer;
-  const targets = [fbPhrase && fbPhrase.text, e.answer].filter(Boolean)
-    .map(x => normalize(x));
+/* v3.17 traduzione italiana SEMPRE nel feedback (mai pre-risposta).
+   v3.18: la traduzione deve corrispondere alla frase MOSTRATA; se la
+   risposta giusta è un'altra frase (es. ascolta la domanda, scegli la
+   risposta), si mostrano entrambe, ciascuna con la sua traduzione.
+   Il Perché è un'altra cosa: spiegazione vera, mai traduzione. */
+function translationFor(text, e) {
+  if (!text) return '';
+  const t = normalize(text);
+  if (e && e.promptIt && normalize(e.finglish) === t) return e.promptIt;
+  if (e && e.revealLine && normalize(e.revealLine.finglish) === t)
+    return e.revealLine.italiano || '';
+  if (e && e.replyLine && normalize(e.replyLine.finglish) === t)
+    return e.replyLine.italiano || '';
   for (const f of phraseEntries()) {
-    if (normalize(f.finglish) === targets[0] || targets.includes(normalize(f.finglish)))
-      return f.italiano || '';
-    if (f.variante && targets.includes(normalize(f.variante.finglish)))
+    if (normalize(f.finglish) === t) return f.italiano || '';
+    if (f.variante && normalize(f.variante.finglish) === t)
       return f.variante.italiano || f.italiano || '';
   }
   return '';
+}
+function feedbackTranslations(e, fbPhrase) {
+  if (!e || e.kind === 'pairs') return { phraseIt: '', answerIt: '', answerDiffers: false };
+  const phraseText = fbPhrase ? fbPhrase.text : '';
+  let phraseIt = translationFor(phraseText, e);
+  // risposta in italiano (cosa significa): è la traduzione della frase
+  const answerIsIt = e.answer && phraseEntries().some(f =>
+    normalize(f.italiano) === normalize(e.answer) ||
+    (f.variante && normalize(f.variante.italiano || '') === normalize(e.answer)));
+  if (!phraseIt && answerIsIt) phraseIt = e.answer;
+  if (!phraseIt && e.italiano && (!phraseText ||
+      normalize(phraseText) === normalize(e.answer) || e.pair))
+    phraseIt = e.italiano;
+  const answerDiffers = !!(e.answer && !answerIsIt && phraseText &&
+    !(fbPhrase && fbPhrase.filled) &&
+    normalize(e.answer) !== normalize(phraseText));
+  let answerIt = '';
+  if (answerDiffers) {
+    answerIt = translationFor(e.answer, e) ||
+      (e.italiano && normalize(e.italiano) !== normalize(phraseIt) ? e.italiano : '');
+  }
+  if (!phraseIt && !answerIt && e.italiano) phraseIt = e.italiano;
+  return { phraseIt, answerIt, answerDiffers };
+}
+function feedbackTranslation(e, fbPhrase) {
+  const t = feedbackTranslations(e, fbPhrase);
+  return t.phraseIt || t.answerIt || '';
 }
 /* gloss:end */
 let glossTipEl = null, glossOpenFor = null;
@@ -885,7 +910,8 @@ function fromLegacy(q) {
   // («…» italiano da tradurre) o dalla risposta se è già italiano
   const quotedIt = String(q.consegna_it || '')
     .match(/(?:traduci|come si dice|come dici|scrivi)[^«]*«([^»]+)»/i);
-  const base = { prompt: q.consegna_it, finglish: q.finglish || '', tts: q.tts_fa,
+  const base = { prompt: q.consegna_it, finglish: q.finglish || '',
+                 promptIt: q.finglish_it || '', tts: q.tts_fa,
                  voce: q.voce || 'femminile', answer: q.risposta,
                  accepted: q.accettate || [],
                  acceptedAnswers: q.accettate || [],
@@ -1314,8 +1340,10 @@ function viewSession() {
     // v3.17: feedback completo e richiudibile — frase persiana
     // (gloss), traduzione italiana sempre, Perché con persiano
     // cliccabile; la pagina sotto resta scorrevole (fitSheet).
-    const fbIt = feedbackTranslation(e, fbPhrase);
-    const whyText = (e.why && normalize(e.why) !== normalize(fbIt)) ? e.why : '';
+    const fbTr = feedbackTranslations(e, fbPhrase);
+    const fbIt = fbTr.phraseIt;
+    const whyText = (e.why && normalize(e.why) !== normalize(fbIt) &&
+      normalize(e.why) !== normalize(fbTr.answerIt)) ? e.why : '';
     h += `<div class="feedback-sheet ${ok ? 'good' : 'bad'}" role="status">
       <div class="checkbar-inner">
         <button type="button" class="fb-handle" id="fbToggle" aria-expanded="true"
@@ -1325,12 +1353,12 @@ function viewSession() {
           ${ok ? '<span class="xp-pop">+' + xpEach + ' XP</span>' : '<span class="heart-pop">💔 -1</span>'}
         </div>
         <div class="fb-body">
-        ${ok && session.altAccepted && e.answer && !answerShown ? `<div class="fb-answer">Forma preferita qui: <strong>${glossHtml(e.answer)}</strong></div>` : ''}
-        ${ok || !e.answer || answerShown ? '' : `<div class="fb-answer">Risposta giusta: <strong>${glossHtml(e.answer)}</strong></div>`}
         ${fbPhrase ? `<div class="fb-phrase"><span>${fbPhrase.html}</span>${audioBtns(e.tts, e.voce)}</div>`
           : e.tts && !e.pair ? `<div class="fb-phrase">${audioBtns(e.tts, e.voce)}</div>` : ''}
         ${pairHtml(e.pair)}
         ${fbIt ? `<div class="fb-it">${esc(fbIt)}</div>` : ''}
+        ${ok && session.altAccepted && e.answer && !answerShown ? `<div class="fb-answer">Forma preferita qui: <strong>${glossHtml(e.answer)}</strong></div>${fbTr.answerIt ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
+        ${(!ok && e.answer && !answerShown) || (fbTr.answerDiffers && fbTr.answerIt && !(ok && session.altAccepted)) ? `<div class="fb-answer">Risposta giusta: <strong>${glossHtml(e.answer)}</strong></div>${fbTr.answerIt ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
         ${e.kind === 'pairs' ? `<div class="fb-it">${e.pairs.map(pr => `${glossHtml(pr.fa)} = ${esc(pr.it)}`).join(' · ')}</div>` : ''}
         ${ok && session.altAccepted && session.altNote ? `<div class="fb-why">${whyHtml(session.altNote)}</div>` : ''}
         ${whyText ? `<div class="fb-why"><strong>Perché?</strong> ${whyHtml(whyText)}</div>` : ''}
@@ -1560,7 +1588,7 @@ function finishSession() {
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=317" alt="" width="96" height="96">
+    <img src="/logo.svg?v=318" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2279,7 +2307,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=317" alt="" width="88" height="88">
+    <img src="/logo.svg?v=318" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2319,7 +2347,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=317" alt="" width="90" height="90">
+      <img src="/logo.svg?v=318" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();
