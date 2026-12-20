@@ -226,6 +226,14 @@ GLOSS = {
  'khordim': 'abbiamo bevuto / mangiato', 'raftim': 'siamo andati',
  'qashang': 'bello/a', 'qesse': 'fiaba', 'mikonam': 'faccio',
  'unjaa': 'lì / là', 'khoshhaal': 'contento/a',
+ # giorno 18: motivi con chon/pas
+ 'qashange': 'è bello/a', 'daastaanesh': 'la sua storia',
+ 'daastaanash': 'la sua storia (formale)', 'zibaast': 'è bello/a (formale)',
+ 'aaraamam': 'mi (rende tranquillo)', 'mikone': 'fa (parlato)',
+ 'mikonad': 'fa (formale)', 'mimunam': 'resto', 'mimaanam': 'resto (formale)',
+ 'naraahat': 'triste / preoccupato', 'benushim': 'beviamo (formale)',
+ 'age': 'se', 'agar': 'se (formale)', 'esteraahat': 'riposo',
+ 'ostaad': 'professore', 'khaste': 'stanco/a',
 }
 
 def tokens(seed):

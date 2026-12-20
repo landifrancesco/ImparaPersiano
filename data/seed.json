@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 14,
+ "seedVersion": 15,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -8258,6 +8258,503 @@
      ]
     }
    }
+  },
+  {
+   "date": "2027-01-01",
+   "dayNumber": 18,
+   "topic": "Perché e quindi: chon, pas",
+   "content": {
+    "titolo_it": "Dare motivi: cheraa, chon, pas",
+    "dialogo": [
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "emshab film bebinim?",
+      "italiano": "Stasera guardiamo un film?",
+      "tts_fa": "امشب فیلم ببینیم؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "aare, be nazaram in film qashange.",
+      "italiano": "Sì, secondo me questo film è bello.",
+      "tts_fa": "آره، به نظرم این فیلم قشنگه.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "cheraa?",
+      "italiano": "Perché?",
+      "tts_fa": "چرا؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "chon daastaanesh khube va aaraamam mikone.",
+      "italiano": "Perché la sua storia è bella e mi rilassa.",
+      "tts_fa": "چون داستانش خوبه و آرامم می‌کنه.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "pas chaai ham bokhorim!",
+      "italiano": "Allora beviamo anche il tè!",
+      "tts_fa": "پس چایی هم بخوریم!",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "aare, vali aval esteraahat mikonam, khaste-am.",
+      "italiano": "Sì, ma prima mi riposo, sono stanco.",
+      "tts_fa": "آره، ولی اول استراحت می‌کنم، خسته‌ام.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "baashe, pas ba'dan film bebinim.",
+      "italiano": "Va bene, allora dopo guardiamo il film.",
+      "tts_fa": "باشه، پس بعداً فیلم ببینیم.",
+      "registro": "informale"
+     }
+    ],
+    "scelte": [
+     {
+      "situazione_it": "Elham chiede perché ti piace il film: dai il motivo con chon.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "cheraa in film ro dust daari?",
+       "italiano": "Perché ti piace questo film?",
+       "tts_fa": "چرا این فیلم رو دوست داری؟"
+      },
+      "opzioni": [
+       {
+        "finglish": "chon daastaanesh khube.",
+        "italiano": "Perché la sua storia è bella.",
+        "nota_it": "Chon risponde a cheraa con il motivo vero: la storia del film. È la coppia da ricordare, domanda e risposta.",
+        "tts_fa": "چون داستانش خوبه.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "pas emshab bebinim!",
+         "italiano": "Allora stasera guardiamolo!",
+         "tts_fa": "پس امشب ببینیم!"
+        }
+       },
+       {
+        "finglish": "daastaanesh khube.",
+        "italiano": "La sua storia è bella.",
+        "nota_it": "Naturale e chiaro anche senza chon: il motivo si capisce lo stesso. Con chon davanti la risposta a cheraa è completa.",
+        "tts_fa": "داستانش خوبه.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aare, daastaanesh kheyli khube!",
+         "italiano": "Sì, la sua storia è molto bella!",
+         "tts_fa": "آره، داستانش خیلی خوبه!"
+        }
+       },
+       {
+        "finglish": "chon havaa abri-e.",
+        "italiano": "Perché il tempo è nuvoloso.",
+        "nota_it": "La forma con chon è giusta, ma il motivo è un altro: il tempo nuvoloso spiega perché resti a casa, non perché il film ti piace.",
+        "tts_fa": "چون هوا ابریه.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "e'? havaa abri-e?",
+         "italiano": "Eh? È nuvoloso?",
+         "tts_fa": "اه؟ هوا ابریه؟"
+        }
+       }
+      ]
+     },
+     {
+      "situazione_it": "Il professore è stanco: consiglia il riposo con il Lei.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "ostaad emruz kheyli khaste ast.",
+       "italiano": "Il professore oggi è molto stanco.",
+       "tts_fa": "استاد امروز خیلی خسته است."
+      },
+      "opzioni": [
+       {
+        "finglish": "agar khaste hastid, esteraahat konid.",
+        "italiano": "Se è stanco, si riposi (Lei).",
+        "nota_it": "Agar apre la condizione e konid dà del Lei: il consiglio cortese giusto per un professore.",
+        "tts_fa": "اگر خسته هستید، استراحت کنید.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aali-e, merci!",
+         "italiano": "Perfetto, grazie!",
+         "tts_fa": "عالیه، مرسی!"
+        }
+       },
+       {
+        "finglish": "pas esteraahat konid.",
+        "italiano": "Allora si riposi (Lei).",
+        "nota_it": "Cortese e naturale, con konid del Lei: manca solo la condizione con agar, ma il consiglio arriva lo stesso.",
+        "tts_fa": "پس استراحت کنید.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "pas zud esteraahat konid.",
+         "italiano": "Allora si riposi presto.",
+         "tts_fa": "پس زود استراحت کنید."
+        }
+       },
+       {
+        "finglish": "age khaste-i, esteraahat kon.",
+        "italiano": "Se sei stanco, riposati (tu).",
+        "nota_it": "Il significato è giusto, ma age e kon danno del tu: con il professore serve il Lei, agar… konid.",
+        "tts_fa": "اگه خسته‌ای، استراحت کن.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "baa ostaad konid begu!",
+         "italiano": "Con il professore di' konid!",
+         "tts_fa": "با استاد کنید بگو!"
+        }
+       }
+      ]
+     }
+    ],
+    "frasi": [
+     {
+      "finglish": "be nazaram in film qashange, chon daastaanesh khube",
+      "italiano": "secondo me questo film è bello, perché la sua storia è bella",
+      "nota_it": "Chon introduce il motivo: prima l'opinione con be nazaram, poi la ragione. Daastaanesh = la sua storia, con -esh attaccato a daastaan.",
+      "tts_fa": "به نظرم این فیلم قشنگه، چون داستانش خوبه",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Be nazar-e man per intero, zibaast e khub ast con ast detto tutto: registro curato, da ufficio o con persone più grandi.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "be nazar-e man in film zibaast, chon daastaanash khub ast",
+       "tts_fa": "به نظر من این فیلم زیباست، چون داستانش خوب است",
+       "voce": "maschile"
+      }
+     },
+     {
+      "finglish": "man chaai dust daaram, chon aaraamam mikone",
+      "italiano": "mi piace il tè perché mi rilassa",
+      "nota_it": "Dust daaram con una cosa significa mi piace (letteralmente: ho amicizia per…). Aaraamam mikone = mi rende tranquillo, mi rilassa.",
+      "tts_fa": "من چایی دوست دارم، چون آرامم می‌کنه",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Raa segna l'oggetto per intero (nel parlato qui cade) e mikonad è fa detto tutto, invece del parlato mikone.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "man chaai raa dust daaram, chon aaraamam mikonad",
+       "tts_fa": "من چایی را دوست دارم، چون آرامم می‌کند",
+       "voce": "femminile"
+      }
+     },
+     {
+      "finglish": "emruz khune mimunam, chon havaa abri-e",
+      "italiano": "oggi resto a casa perché il tempo è nuvoloso",
+      "nota_it": "Mimunam = resto. Havaa abri-e: il tempo è nuvoloso, con la -e finale parlata che vale è.",
+      "tts_fa": "امروز خونه می‌مونم، چون هوا ابریه",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Dar khaane e mimaanam sono le forme per intero; khune e mimunam sono quelle di ogni giorno tra amici.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "emruz dar khaane mimaanam, chon havaa abri ast",
+       "tts_fa": "امروز در خانه می‌مانم، چون هوا ابری است",
+       "voce": "maschile"
+      }
+     },
+     {
+      "finglish": "to cheraa naraahati",
+      "italiano": "tu perché sei triste?",
+      "nota_it": "Cheraa chiede il motivo e chon lo spiega: cheraa naraahati? e la risposta comincia con chon… Naraahat = triste o preoccupato, la -i finale vale sei.",
+      "tts_fa": "تو چرا ناراحتی؟",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Con shomaa e hastid dai del Lei: per un professore, una persona anziana o uno sconosciuto.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "shomaa cheraa naraahat hastid",
+       "tts_fa": "شما چرا ناراحت هستید؟",
+       "voce": "femminile",
+       "italiano": "Lei perché è triste?"
+      }
+     },
+     {
+      "finglish": "pas baa ham chaai bokhorim",
+      "italiano": "allora beviamo il tè insieme",
+      "nota_it": "Pas tira la conclusione: dopo un motivo o una notizia, pas più la proposta. Baa ham = insieme, bokhorim = beviamo o mangiamo.",
+      "tts_fa": "پس با هم چایی بخوریم",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Benushim è beviamo per intero e cortese, da tavola formale; bokhorim è il beviamo di tutti i giorni.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "pas baa ham chaai benushim",
+       "tts_fa": "پس با هم چایی بنوشیم",
+       "voce": "femminile"
+      }
+     },
+     {
+      "finglish": "age khaste-i, esteraahat kon",
+      "italiano": "se sei stanco, riposati",
+      "nota_it": "Age apre la condizione (se…), poi arriva il consiglio con l'imperativo kon. Esteraahat è il riposo: esteraahat kon vale riposati.",
+      "tts_fa": "اگه خسته‌ای، استراحت کن",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Agar e konid sono le forme del Lei; age e kon sono il tu tra amici.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "agar khaste hastid, esteraahat konid",
+       "tts_fa": "اگر خسته هستید، استراحت کنید",
+       "voce": "maschile",
+       "italiano": "se è stanco, si riposi (Lei)"
+      }
+     }
+    ],
+    "pattern": {
+     "testo_it": "Motivo e conclusione: cheraa? (perché?) → chon… (perché…) per spiegare, pas… (allora, quindi…) per concludere o proporre. E la condizione: age… (se…) più un consiglio, per esempio esteraahat kon (riposati)."
+    },
+    "cultura": {
+     "titolo_it": "Cheraa e chon: la conversazione davanti al chaai",
+     "testo_it": "In Persia una conversazione vera, davanti a un bicchiere di chaai, va avanti a motivi: un film è bello, cheraa? La risposta comincia con chon e racconta una storia, un ricordo, un verso di Hafez. Poi qualcuno tira la conclusione con pas: pas chaai bokhorim, allora beviamo il tè. Saper dire perché, e non solo cosa, è il passo che trasforma frasi imparate in una chiacchierata vera con Elham e gli amici.",
+     "espressione": {
+      "finglish": "chon daastaanesh khube",
+      "italiano": "perché la sua storia è bella",
+      "nota_it": "Chon più il motivo: la risposta più semplice a cheraa, per un film, un libro o una giornata intera.",
+      "tts_fa": "چون داستانش خوبه"
+     }
+    },
+    "quiz": {
+     "mattina": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «be nazaram in film qashange, chon daastaanesh khube»?",
+       "risposta": "secondo me questo film è bello, perché la sua storia è bella",
+       "opzioni": [
+        "secondo me questo film è bello, perché la sua storia è bella",
+        "mi piace il tè perché mi rilassa",
+        "oggi resto a casa perché il tempo è nuvoloso",
+        "tu perché sei triste?"
+       ],
+       "spiegazione_it": "Chon introduce il motivo: prima l'opinione con be nazaram, poi la ragione. Daastaanesh = la sua storia, con -esh attaccato a daastaan.",
+       "tts_fa": "به نظرم این فیلم قشنگه، چون داستانش خوبه",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «secondo me questo film è bello, perché la sua storia è bella»?",
+       "risposta": "be nazaram in film qashange, chon daastaanesh khube",
+       "opzioni": [
+        "be nazaram in film qashange, chon daastaanesh khube",
+        "man chaai dust daaram, chon aaraamam mikone",
+        "emruz khune mimunam, chon havaa abri-e",
+        "to cheraa naraahati"
+       ],
+       "spiegazione_it": "Chon introduce il motivo: prima l'opinione con be nazaram, poi la ragione. Daastaanesh = la sua storia, con -esh attaccato a daastaan.",
+       "tts_fa": "به نظرم این فیلم قشنگه، چون داستانش خوبه",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «man chaai dust daaram, chon aaraamam mikone»?",
+       "risposta": "mi piace il tè perché mi rilassa",
+       "opzioni": [
+        "mi piace il tè perché mi rilassa",
+        "oggi resto a casa perché il tempo è nuvoloso",
+        "tu perché sei triste?",
+        "allora beviamo il tè insieme"
+       ],
+       "spiegazione_it": "Dust daaram con una cosa significa mi piace (letteralmente: ho amicizia per…). Aaraamam mikone = mi rende tranquillo, mi rilassa.",
+       "tts_fa": "من چایی دوست دارم، چون آرامم می‌کنه",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «mi piace il tè perché mi rilassa»?",
+       "risposta": "man chaai dust daaram, chon aaraamam mikone",
+       "opzioni": [
+        "man chaai dust daaram, chon aaraamam mikone",
+        "emruz khune mimunam, chon havaa abri-e",
+        "to cheraa naraahati",
+        "pas baa ham chaai bokhorim"
+       ],
+       "spiegazione_it": "Dust daaram con una cosa significa mi piace (letteralmente: ho amicizia per…). Aaraamam mikone = mi rende tranquillo, mi rilassa.",
+       "tts_fa": "من چایی دوست دارم، چون آرامم می‌کنه",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «emruz khune mimunam, chon havaa abri-e»?",
+       "risposta": "oggi resto a casa perché il tempo è nuvoloso",
+       "opzioni": [
+        "oggi resto a casa perché il tempo è nuvoloso",
+        "tu perché sei triste?",
+        "allora beviamo il tè insieme",
+        "se sei stanco, riposati"
+       ],
+       "spiegazione_it": "Mimunam = resto. Havaa abri-e: il tempo è nuvoloso, con la -e finale parlata che vale è.",
+       "tts_fa": "امروز خونه می‌مونم، چون هوا ابریه",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «oggi resto a casa perché il tempo è nuvoloso»?",
+       "risposta": "emruz khune mimunam, chon havaa abri-e",
+       "opzioni": [
+        "emruz khune mimunam, chon havaa abri-e",
+        "to cheraa naraahati",
+        "pas baa ham chaai bokhorim",
+        "age khaste-i, esteraahat kon"
+       ],
+       "spiegazione_it": "Mimunam = resto. Havaa abri-e: il tempo è nuvoloso, con la -e finale parlata che vale è.",
+       "tts_fa": "امروز خونه می‌مونم، چون هوا ابریه",
+       "voce": "maschile"
+      }
+     ],
+     "pomeriggio": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «to cheraa naraahati»?",
+       "risposta": "tu perché sei triste?",
+       "opzioni": [
+        "tu perché sei triste?",
+        "allora beviamo il tè insieme",
+        "se sei stanco, riposati",
+        "secondo me questo film è bello, perché la sua storia è bella"
+       ],
+       "spiegazione_it": "Cheraa chiede il motivo e chon lo spiega: cheraa naraahati? e la risposta comincia con chon… Naraahat = triste o preoccupato, la -i finale vale sei.",
+       "tts_fa": "تو چرا ناراحتی؟",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «tu perché sei triste?»?",
+       "risposta": "to cheraa naraahati",
+       "opzioni": [
+        "to cheraa naraahati",
+        "pas baa ham chaai bokhorim",
+        "age khaste-i, esteraahat kon",
+        "be nazaram in film qashange, chon daastaanesh khube"
+       ],
+       "spiegazione_it": "Cheraa chiede il motivo e chon lo spiega: cheraa naraahati? e la risposta comincia con chon… Naraahat = triste o preoccupato, la -i finale vale sei.",
+       "tts_fa": "تو چرا ناراحتی؟",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «pas baa ham chaai bokhorim»?",
+       "risposta": "allora beviamo il tè insieme",
+       "opzioni": [
+        "allora beviamo il tè insieme",
+        "se sei stanco, riposati",
+        "secondo me questo film è bello, perché la sua storia è bella",
+        "mi piace il tè perché mi rilassa"
+       ],
+       "spiegazione_it": "Pas tira la conclusione: dopo un motivo o una notizia, pas più la proposta. Baa ham = insieme, bokhorim = beviamo o mangiamo.",
+       "tts_fa": "پس با هم چایی بخوریم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «allora beviamo il tè insieme»?",
+       "risposta": "pas baa ham chaai bokhorim",
+       "opzioni": [
+        "pas baa ham chaai bokhorim",
+        "age khaste-i, esteraahat kon",
+        "be nazaram in film qashange, chon daastaanesh khube",
+        "man chaai dust daaram, chon aaraamam mikone"
+       ],
+       "spiegazione_it": "Pas tira la conclusione: dopo un motivo o una notizia, pas più la proposta. Baa ham = insieme, bokhorim = beviamo o mangiamo.",
+       "tts_fa": "پس با هم چایی بخوریم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «age khaste-i, esteraahat kon»?",
+       "risposta": "se sei stanco, riposati",
+       "opzioni": [
+        "se sei stanco, riposati",
+        "secondo me questo film è bello, perché la sua storia è bella",
+        "mi piace il tè perché mi rilassa",
+        "oggi resto a casa perché il tempo è nuvoloso"
+       ],
+       "spiegazione_it": "Age apre la condizione (se…), poi arriva il consiglio con l'imperativo kon. Esteraahat è il riposo: esteraahat kon vale riposati.",
+       "tts_fa": "اگه خسته‌ای، استراحت کن",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «se sei stanco, riposati»?",
+       "risposta": "age khaste-i, esteraahat kon",
+       "opzioni": [
+        "age khaste-i, esteraahat kon",
+        "be nazaram in film qashange, chon daastaanesh khube",
+        "man chaai dust daaram, chon aaraamam mikone",
+        "emruz khune mimunam, chon havaa abri-e"
+       ],
+       "spiegazione_it": "Age apre la condizione (se…), poi arriva il consiglio con l'imperativo kon. Esteraahat è il riposo: esteraahat kon vale riposati.",
+       "tts_fa": "اگه خسته‌ای، استراحت کن",
+       "voce": "maschile"
+      }
+     ],
+     "sera": [
+      {
+       "tipo": "order",
+       "consegna_it": "Metti le parole in ordine",
+       "risposta": "pas baa ham chaai bokhorim",
+       "opzioni": [
+        "pas",
+        "baa",
+        "ham",
+        "chaai",
+        "bokhorim"
+       ],
+       "spiegazione_it": "Pas tira la conclusione: dopo un motivo o una notizia, pas più la proposta. Baa ham = insieme, bokhorim = beviamo o mangiamo.",
+       "tts_fa": "پس با هم چایی بخوریم",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "type",
+       "consegna_it": "Traduci: «se sei stanco, riposati»",
+       "risposta": "age khaste-i, esteraahat kon",
+       "opzioni": [],
+       "spiegazione_it": "Age apre la condizione (se…), poi arriva il consiglio con l'imperativo kon. Esteraahat è il riposo: esteraahat kon vale riposati.",
+       "tts_fa": "اگه خسته‌ای، استراحت کن",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "listen_type",
+       "consegna_it": "Ascolta e scrivi",
+       "risposta": "emruz khune mimunam, chon havaa abri-e",
+       "opzioni": [],
+       "spiegazione_it": "Mimunam = resto. Havaa abri-e: il tempo è nuvoloso, con la -e finale parlata che vale è.",
+       "tts_fa": "امروز خونه می‌مونم، چون هوا ابریه",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "speak",
+       "consegna_it": "Dillo ad alta voce",
+       "risposta": "to cheraa naraahati",
+       "opzioni": [],
+       "spiegazione_it": "Cheraa chiede il motivo e chon lo spiega: cheraa naraahati? e la risposta comincia con chon… Naraahat = triste o preoccupato, la -i finale vale sei.",
+       "tts_fa": "تو چرا ناراحتی؟",
+       "voce": "femminile"
+      }
+     ]
+    }
+   }
   }
  ],
  "phrases": [
@@ -11969,6 +12466,158 @@
    "reps": 0,
    "saved": false,
    "lastSeenDate": ""
+  },
+  {
+   "finglish": "be nazaram in film qashange, chon daastaanesh khube",
+   "italiano": "secondo me questo film è bello, perché la sua storia è bella",
+   "nota_it": "Chon introduce il motivo: prima l'opinione con be nazaram, poi la ragione. Daastaanesh = la sua storia, con -esh attaccato a daastaan.",
+   "tts_fa": "به نظرم این فیلم قشنگه، چون داستانش خوبه",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Be nazar-e man per intero, zibaast e khub ast con ast detto tutto: registro curato, da ufficio o con persone più grandi.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "be nazar-e man in film zibaast, chon daastaanash khub ast",
+    "tts_fa": "به نظر من این فیلم زیباست، چون داستانش خوب است",
+    "voce": "maschile"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "man chaai dust daaram, chon aaraamam mikone",
+   "italiano": "mi piace il tè perché mi rilassa",
+   "nota_it": "Dust daaram con una cosa significa mi piace (letteralmente: ho amicizia per…). Aaraamam mikone = mi rende tranquillo, mi rilassa.",
+   "tts_fa": "من چایی دوست دارم، چون آرامم می‌کنه",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Raa segna l'oggetto per intero (nel parlato qui cade) e mikonad è fa detto tutto, invece del parlato mikone.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "man chaai raa dust daaram, chon aaraamam mikonad",
+    "tts_fa": "من چایی را دوست دارم، چون آرامم می‌کند",
+    "voce": "femminile"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "emruz khune mimunam, chon havaa abri-e",
+   "italiano": "oggi resto a casa perché il tempo è nuvoloso",
+   "nota_it": "Mimunam = resto. Havaa abri-e: il tempo è nuvoloso, con la -e finale parlata che vale è.",
+   "tts_fa": "امروز خونه می‌مونم، چون هوا ابریه",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Dar khaane e mimaanam sono le forme per intero; khune e mimunam sono quelle di ogni giorno tra amici.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "emruz dar khaane mimaanam, chon havaa abri ast",
+    "tts_fa": "امروز در خانه می‌مانم، چون هوا ابری است",
+    "voce": "maschile"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "to cheraa naraahati",
+   "italiano": "tu perché sei triste?",
+   "nota_it": "Cheraa chiede il motivo e chon lo spiega: cheraa naraahati? e la risposta comincia con chon… Naraahat = triste o preoccupato, la -i finale vale sei.",
+   "tts_fa": "تو چرا ناراحتی؟",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Con shomaa e hastid dai del Lei: per un professore, una persona anziana o uno sconosciuto.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "shomaa cheraa naraahat hastid",
+    "tts_fa": "شما چرا ناراحت هستید؟",
+    "voce": "femminile",
+    "italiano": "Lei perché è triste?"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "pas baa ham chaai bokhorim",
+   "italiano": "allora beviamo il tè insieme",
+   "nota_it": "Pas tira la conclusione: dopo un motivo o una notizia, pas più la proposta. Baa ham = insieme, bokhorim = beviamo o mangiamo.",
+   "tts_fa": "پس با هم چایی بخوریم",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Benushim è beviamo per intero e cortese, da tavola formale; bokhorim è il beviamo di tutti i giorni.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "pas baa ham chaai benushim",
+    "tts_fa": "پس با هم چایی بنوشیم",
+    "voce": "femminile"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "age khaste-i, esteraahat kon",
+   "italiano": "se sei stanco, riposati",
+   "nota_it": "Age apre la condizione (se…), poi arriva il consiglio con l'imperativo kon. Esteraahat è il riposo: esteraahat kon vale riposati.",
+   "tts_fa": "اگه خسته‌ای، استراحت کن",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Agar e konid sono le forme del Lei; age e kon sono il tu tra amici.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "agar khaste hastid, esteraahat konid",
+    "tts_fa": "اگر خسته هستید، استراحت کنید",
+    "voce": "maschile",
+    "italiano": "se è stanco, si riposi (Lei)"
+   },
+   "topic": "Perché e quindi: chon, pas",
+   "box": 0,
+   "dueDate": "2027-01-01",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
   }
  ],
  "gloss": {
@@ -11982,10 +12631,13 @@
   "aamadid": "siete arrivati (formale)",
   "aan": "quello (formale)",
   "aaraam": "tranquillo",
+  "aaraamam": "mi (rende tranquillo)",
   "aaraame": "è tranquillo",
   "aare": "sì",
   "abri": "nuvoloso",
   "abri-e": "è nuvoloso",
+  "agar": "se (formale)",
+  "age": "se",
   "aks": "foto",
   "alaan": "adesso / ora",
   "alaaqame": "mi piace (preferito)",
@@ -12044,6 +12696,7 @@
   "bekheir": "bene / buono (sobh bekheir = buongiorno)",
   "bekhunam": "studi / legga",
   "bemunim": "restiamo",
+  "benushim": "beviamo (formale)",
   "bepazam": "cucini (voglio cucinare)",
   "bepors": "chiedi",
   "beram": "vada / andare",
@@ -12107,6 +12760,8 @@
   "daashte": "abbia avuto",
   "daastaan": "storia / racconto",
   "daastaan-e": "storia di…",
+  "daastaanash": "la sua storia (formale)",
+  "daastaanesh": "la sua storia",
   "dah": "dieci",
   "dar": "in / a (formale)",
   "dard": "dolore",
@@ -12136,6 +12791,7 @@
   "esmam": "il mio nome",
   "esmet": "il tuo nome",
   "esmetun": "il vostro nome",
+  "esteraahat": "riposo",
   "faal-e": "responso di",
   "faghat": "solo",
   "fardaa": "domani",
@@ -12212,6 +12868,7 @@
   "khabar": "notizia / novità",
   "khabari": "novità (khabari nist = nessuna novità)",
   "khandidim": "abbiamo riso",
+  "khaste": "stanco/a",
   "khaste-am": "sono stanco/a",
   "khaste-i": "sei stanco/a",
   "kheyli": "molto",
@@ -12300,9 +12957,13 @@
   "mikhorim": "mangiamo / beviamo",
   "mikhunam": "studio / leggo",
   "mikhuni": "studi / leggi",
+  "mikonad": "fa (formale)",
   "mikonam": "faccio",
+  "mikone": "fa (parlato)",
   "mikoni": "fai",
   "mikonid": "fate",
+  "mimaanam": "resto (formale)",
+  "mimunam": "resto",
   "mimunim": "restiamo",
   "mipazam": "cucino",
   "mipazi": "cucini",
@@ -12338,6 +12999,7 @@
   "nakon": "non fare",
   "nakone": "non faccia (dastet dard nakone = grazie)",
   "nakonid": "non fate",
+  "naraahat": "triste / preoccupato",
   "naraahatam": "sono triste",
   "naraahati": "sei triste",
   "nazar-e": "opinione di",
@@ -12357,12 +13019,14 @@
   "nowruz": "Nowruz (capodanno persiano)",
   "nowruz-e": "Nowruz a…",
   "nowruze": "è Nowruz",
+  "o": "e",
   "omid": "Omid (nome) / speranza",
   "oomadam": "sono arrivato/a",
   "oomadi": "sei arrivato/a",
   "oomadid": "siete arrivati / benvenuti",
   "oomadim": "siamo arrivati",
   "oonjaa": "là",
+  "ostaad": "professore",
   "paayaan": "fine (formale)",
   "pahn-e": "è stesa",
   "panj": "cinque",
@@ -12376,6 +13040,7 @@
   "pokhtam": "ho cucinato",
   "qaabeli": "poca cosa (qaabeli nadaare = figurati)",
   "qashang": "bello/a",
+  "qashange": "è bello/a",
   "qashangtar": "più bello",
   "qashangtar-e": "è più bello",
   "qesse": "fiaba",
@@ -12450,7 +13115,7 @@
   "umadid": "benvenuti",
   "un": "quello",
   "unjaa": "lì / là",
-  "va": "e",
+  "va": "e (formale)",
   "vaay": "oh!",
   "vali": "ma",
   "valiasr": "Valiasr (piazza/via)",
@@ -12461,6 +13126,7 @@
   "za'feraan": "zafferano",
   "zahmat": "disturbo / fatica",
   "zibaa": "bello/a (formale)",
+  "zibaast": "è bello/a (formale)",
   "zud": "presto / in fretta"
  }
 }
