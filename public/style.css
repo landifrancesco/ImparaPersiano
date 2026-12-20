@@ -19,7 +19,7 @@
   --font:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 }
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%} /* v3.20 clip: i fixed restano ancorati su iOS */
 body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);min-height:100dvh}
 img{max-width:100%}
 .wrap{max-width:600px;margin:0 auto;padding:18px 18px 116px}
@@ -97,7 +97,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .unit-terra{background-color:var(--terra)} .unit-green{background-color:var(--green)}
 .path{position:relative;padding:34px 0 6px}
 .node-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 auto 30px;width:min(170px,46vw)}
-.node-wrap.has-start{margin-top:22px} /* v3.14: spazio per la bolla INIZIA, non copre l'etichetta sopra */
+.node-wrap.has-start{margin-top:52px} /* v3.20: margini collassano (max, non somma): spazio vero per INIZIA */
 .node-wrap.p1{transform:translateX(clamp(28px,13vw,52px))}
 .node-wrap.p2{transform:translateX(clamp(40px,19vw,76px))}
 .node-wrap.p3{transform:translateX(clamp(28px,13vw,52px))}
@@ -120,7 +120,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
   border:2px solid var(--line-strong);border-bottom-width:4px;border-radius:999px;
   padding:7px 14px;font-family:var(--font);font-size:13px;font-weight:900;cursor:pointer;white-space:nowrap}
 .skip-node-btn:active{transform:translateY(2px);border-bottom-width:2px}
-.start-bubble{position:absolute;top:-38px;left:50%;transform:translateX(-50%);z-index:2;
+.start-bubble{position:absolute;top:-44px;left:50%;transform:translateX(-50%);z-index:2;
   background:var(--card);color:var(--turq-edge);font-weight:900;font-size:13px;letter-spacing:.05em;
   padding:6px 12px;border-radius:12px;border:2px solid var(--line);white-space:nowrap;
   animation:bubbleBounce 1.2s ease-in-out infinite}
@@ -206,6 +206,7 @@ body.quiz-mode .wrap{padding-top:12px;padding-bottom:calc(var(--sheet-h,196px) +
 .fb-it{font-size:15px;line-height:1.45;margin:2px 0 6px;color:var(--muted);
   font-style:italic;font-weight:700}
 .fb-why{margin-top:6px}
+.fb-cultura{font-size:15px;line-height:1.45;margin:6px 0 2px}
 .fb-phrase{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:800;margin:8px 0 2px}
 .fb-fill{background:var(--saffron-soft);color:inherit;border-radius:6px;padding:1px 5px;box-shadow:inset 0 0 0 2px var(--saffron)}
 .feedback-sheet .check-btn{margin-top:12px}
@@ -229,7 +230,7 @@ body.quiz-mode .wrap{padding-top:12px;padding-bottom:calc(var(--sheet-h,196px) +
 .level-bar>i{display:block;height:100%;background:var(--saffron);border-radius:99px}
 
 /* bottom nav */
-.tabbar{position:fixed;left:50%;right:auto;transform:translateX(-50%);bottom:0;z-index:20;
+.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:0;z-index:20;
   width:min(600px,100%);display:flex;gap:4px;background:var(--bg);
   border-top:2px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
 .tabbar button{flex:1;border:2px solid transparent;background:none;border-radius:14px;

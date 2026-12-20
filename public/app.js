@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.19 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.20 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -242,9 +242,14 @@ function feedbackTranslations(e, fbPhrase) {
   const phraseText = fbPhrase ? fbPhrase.text : '';
   let phraseIt = translationFor(phraseText, e);
   // risposta in italiano (cosa significa): è la traduzione della frase
-  const answerIsIt = e.answer && phraseEntries().some(f =>
+  // v3.20: se la risposta È l'italiano (opzioni significato), è la
+  // traduzione della frase: niente "Risposta giusta" duplicata.
+  const answerIsIt = e.answer && ((e.italiano &&
+    normalize(e.italiano) === normalize(e.answer)) ||
+    (phraseIt && normalize(phraseIt) === normalize(e.answer)) ||
+    phraseEntries().some(f =>
     normalize(f.italiano) === normalize(e.answer) ||
-    (f.variante && normalize(f.variante.italiano || '') === normalize(e.answer)));
+    (f.variante && normalize(f.variante.italiano || '') === normalize(e.answer))));
   if (!phraseIt && answerIsIt) phraseIt = e.answer;
   if (!phraseIt && e.italiano && (!phraseText ||
       normalize(phraseText) === normalize(e.answer) || e.pair))
@@ -314,8 +319,9 @@ function unlockFeedbackAudio() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     if (!feedbackCtx) feedbackCtx = new AC();
-    if (feedbackCtx.state === 'suspended' || feedbackCtx.state === 'interrupted')
-      feedbackCtx.resume();
+    if (feedbackCtx.state === 'suspended' || feedbackCtx.state === 'interrupted') {
+      const r = feedbackCtx.resume(); if (r && r.catch) r.catch(() => {});
+    }
     return feedbackCtx;
   } catch (e) { return null; }
 }
@@ -333,10 +339,10 @@ function feedbackTone(ctx, freq, delay, dur, peak, type) {
   osc.start(t0); osc.stop(t0 + dur + 0.05);
 }
 const FEEDBACK_NOTES = {
-  correct:  [[659.25, 0, 0.18, 0.055], [880, 0.09, 0.22, 0.055]],
-  wrong:    [[220, 0, 0.2, 0.045, 'triangle'], [174.61, 0.12, 0.26, 0.045, 'triangle']],
-  complete: [[523.25, 0, 0.2, 0.05], [659.25, 0.1, 0.2, 0.05],
-             [783.99, 0.2, 0.22, 0.05], [1046.5, 0.3, 0.34, 0.055]],
+  correct:  [[659.25, 0, 0.18, 0.09], [880, 0.09, 0.22, 0.09]],
+  wrong:    [[220, 0, 0.2, 0.07, 'triangle'], [174.61, 0.12, 0.26, 0.07, 'triangle']],
+  complete: [[523.25, 0, 0.2, 0.08], [659.25, 0.1, 0.2, 0.08],
+             [783.99, 0.2, 0.22, 0.08], [1046.5, 0.3, 0.34, 0.085]],
 };
 function playFeedback(kind) {
   if (!soundsOn() || !FEEDBACK_NOTES[kind]) return false;
@@ -347,11 +353,14 @@ function playFeedback(kind) {
     for (const [freq, delay, dur, peak, type] of FEEDBACK_NOTES[kind])
       feedbackTone(ctx, freq, delay, dur, peak, type);
   };
-  // iOS: se il contesto è ancora suspended/interrupted, programma le
-  // note solo dopo il resume, altrimenti si perdono o partono tardi.
-  if (ctx.state && ctx.state !== 'running' && ctx.resume)
-    ctx.resume().then(schedule).catch(schedule);
-  else schedule();
+  // v3.20 iOS: programma le note SUBITO (currentTime è fermo finché
+  // il contesto è suspended, partono al resume) e sblocca senza
+  // aspettare la promise: se resume() resta appeso (interrupted dopo
+  // la voce MP3, es. coppie) il suono non si perde più.
+  if (ctx.state && ctx.state !== 'running' && ctx.resume) {
+    try { const r = ctx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  }
+  schedule(); // v3.20: mai gated sul resume
   return true;
 }
 /* suoni-feedback:end */
@@ -564,7 +573,13 @@ function viewLocked(what) {
   </div>`;
   bindGoAuth($('#app'));
 }
+let pendingPathScroll = false; // v3.20: dopo lezione/storia, atterra sul nodo corrente
+function resetSheetState() {
+  document.documentElement.style.removeProperty('--sheet-h');
+  document.body.classList.remove('quiz-mode');
+}
 function render() {
+  if (tab !== 'sessione') resetSheetState(); // niente residui del banner fuori dal quiz
   document.body.classList.toggle('guest', isGuest());
   renderHeader();
   if (AUTH.user && AUTH.user.migrationRequired) { tab = 'profilo'; viewProfilo(); window.scrollTo(0, 0); return; }
@@ -573,6 +588,11 @@ function render() {
   else if (isGuest() && tab === 'frasi') viewLocked('Il frasario');
   else ({ percorso: viewPercorso, ripasso: viewRipasso,
      frasi: viewFrasi, profilo: viewProfilo })[tab]();
+  if (tab === 'percorso' && pendingPathScroll) {
+    pendingPathScroll = false;
+    const cur = document.querySelector('.node-wrap.has-start');
+    if (cur) { cur.scrollIntoView({ block: 'center' }); return; }
+  }
   window.scrollTo(0, 0);
 }
 
@@ -1188,8 +1208,8 @@ function startSession(type, date) {
 function quitSession() {
   stopAudio();
   session = null;
-  document.documentElement.style.removeProperty('--sheet-h');
-  document.body.classList.remove('quiz-mode');
+  resetSheetState();
+  pendingPathScroll = true;
   tab = 'percorso'; render();
 }
 function heartsHtml(shake) {
@@ -1342,24 +1362,32 @@ function viewSession() {
     // cliccabile; la pagina sotto resta scorrevole (fitSheet).
     const fbTr = feedbackTranslations(e, fbPhrase);
     const fbIt = fbTr.phraseIt;
-    const whyText = (e.why && normalize(e.why) !== normalize(fbIt) &&
+    const whyText = (e.kind !== 'pairs' && e.why && normalize(e.why) !== normalize(fbIt) &&
       normalize(e.why) !== normalize(fbTr.answerIt)) ? e.why : '';
+    // v3.20 feedback minimo: gloss SOLO su persiano, mai su italiano;
+    // coppie: traduzioni già nelle celle, solo Esatto + una frase cultura.
+    const answerIsFa = !!(e.answerFa || e.pair || translationFor(e.answer, e));
+    const answerHtml = answerIsFa ? glossHtml(e.answer) : esc(e.answer);
+    const culturaNota = e.kind === 'pairs'
+      ? ((session.lesson && session.lesson.content.cultura &&
+          session.lesson.content.cultura.espressione &&
+          session.lesson.content.cultura.espressione.nota_it) || '') : '';
     h += `<div class="feedback-sheet ${ok ? 'good' : 'bad'}" role="status">
       <div class="checkbar-inner">
         <button type="button" class="fb-handle" id="fbToggle" aria-expanded="true"
           aria-label="Nascondi il feedback per rivedere le risposte"><span class="fb-grip"></span></button>
         <div class="fb-head"><span class="fb-icon">${ok ? '✓' : '✕'}</span>
-          <strong>${ok ? (session.altAccepted ? 'Va bene anche! ✓' : 'Esatto!') : 'Non proprio'}</strong>
-          ${ok ? '<span class="xp-pop">+' + xpEach + ' XP</span>' : '<span class="heart-pop">💔 -1</span>'}
+          <strong>${ok ? (session.altAccepted ? 'Va bene anche! ✓' : 'Esatto!') : e.kind === 'pairs' ? 'Completato' : 'Non proprio'}</strong>
+          ${ok ? '<span class="xp-pop">+' + xpEach + ' XP</span>' : e.kind === 'pairs' ? '' : '<span class="heart-pop">💔 -1</span>'}
         </div>
         <div class="fb-body">
         ${fbPhrase ? `<div class="fb-phrase"><span>${fbPhrase.html}</span>${audioBtns(e.tts, e.voce)}</div>`
           : e.tts && !e.pair ? `<div class="fb-phrase">${audioBtns(e.tts, e.voce)}</div>` : ''}
         ${pairHtml(e.pair)}
         ${fbIt ? `<div class="fb-it">${esc(fbIt)}</div>` : ''}
-        ${ok && session.altAccepted && e.answer && !answerShown ? `<div class="fb-answer">Forma preferita qui: <strong>${glossHtml(e.answer)}</strong></div>${fbTr.answerIt ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
-        ${(!ok && e.answer && !answerShown) || (fbTr.answerDiffers && fbTr.answerIt && !(ok && session.altAccepted)) ? `<div class="fb-answer">Risposta giusta: <strong>${glossHtml(e.answer)}</strong></div>${fbTr.answerIt ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
-        ${e.kind === 'pairs' ? `<div class="fb-it">${e.pairs.map(pr => `${glossHtml(pr.fa)} = ${esc(pr.it)}`).join(' · ')}</div>` : ''}
+        ${ok && session.altAccepted && e.answer && !answerShown && answerIsFa ? `<div class="fb-answer">Forma preferita qui: <strong>${answerHtml}</strong></div>${fbTr.answerIt && normalize(fbTr.answerIt) !== normalize(e.answer) ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
+        ${answerIsFa && ((!ok && e.answer && !answerShown) || (fbTr.answerDiffers && fbTr.answerIt && !(ok && session.altAccepted))) ? `<div class="fb-answer">Risposta giusta: <strong>${answerHtml}</strong></div>${fbTr.answerIt && normalize(fbTr.answerIt) !== normalize(e.answer) && normalize(fbTr.answerIt) !== normalize(fbIt) ? `<div class="fb-it">${esc(fbTr.answerIt)}</div>` : ''}` : ''}
+        ${culturaNota ? `<div class="fb-cultura">🌿 ${esc(culturaNota)}</div>` : ''}
         ${ok && session.altAccepted && session.altNote ? `<div class="fb-why">${whyHtml(session.altNote)}</div>` : ''}
         ${whyText ? `<div class="fb-why"><strong>Perché?</strong> ${whyHtml(whyText)}</div>` : ''}
         </div>
@@ -1511,9 +1539,11 @@ function viewSession() {
       }
     };
     document.querySelectorAll('[data-pair-left]').forEach(b => b.onclick = () => {
+      unlockFeedbackAudio(); // v3.20: sblocco iOS nel gesto, suono coppia udibile
       ps.selLeft = +b.dataset.pairLeft; ps.wrongPair = null; viewSession(); tryMatch();
     });
     document.querySelectorAll('[data-pair-right]').forEach(b => b.onclick = () => {
+      unlockFeedbackAudio();
       ps.selRight = +b.dataset.pairRight; ps.wrongPair = null; viewSession(); tryMatch();
     });
   }
@@ -1551,7 +1581,7 @@ function failSession() {
   stopAudio(); // niente secondo suono: l'errore che ha finito i cuori ha già suonato
   const { type, date } = session;
   session = null;
-  document.body.classList.remove('quiz-mode');
+  resetSheetState();
   const cosa = type === 'story' ? 'la storia' : 'la lezione';
   $('#app').innerHTML = `<div class="card reward">
     <div class="reward-emoji">💔</div>
@@ -1562,7 +1592,7 @@ function failSession() {
     <button class="btn big" id="goPath">Torna al percorso</button></div>`;
   renderHeader();
   $('#retrySession').onclick = () => startSession(type, date);
-  $('#goPath').onclick = () => { tab = 'percorso'; render(); };
+  $('#goPath').onclick = () => { pendingPathScroll = true; tab = 'percorso'; render(); };
 }
 function finishSession() {
   stopAudio();
@@ -1583,12 +1613,12 @@ function finishSession() {
   touchStudyDay();
   saveProgress();
   session = null;
-  document.body.classList.remove('quiz-mode');
+  resetSheetState();
   playFeedback('complete'); // v3.5: piccolo jingle morbido
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=319" alt="" width="96" height="96">
+    <img src="/logo.svg?v=320" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -1609,7 +1639,7 @@ function finishSession() {
     };
     requestAnimationFrame(tick);
   } else if (counter) counter.textContent = gained;
-  $('#goPath').onclick = () => { tab = 'percorso'; render(); };
+  $('#goPath').onclick = () => { pendingPathScroll = true; tab = 'percorso'; render(); };
 }
 
 /* ---------- vista Ripasso (spaced repetition) ---------- */
@@ -2307,7 +2337,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=319" alt="" width="88" height="88">
+    <img src="/logo.svg?v=320" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2347,7 +2377,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=319" alt="" width="90" height="90">
+      <img src="/logo.svg?v=320" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();

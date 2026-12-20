@@ -116,8 +116,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.19 una sola volta (footer home)', (html.match(/v3.19/g) || []).length === 1 &&
-      html.includes('?v=319') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.20 una sola volta (footer home)', (html.match(/v3.20/g) || []).length === 1 &&
+      html.includes('?v=320') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -238,7 +238,7 @@ async function main() {
       const ctx = { console, session: { hearts: 3, type: 'lesson', date: '2026-12-15' },
         tab: 'sessione', started: null,
         document: { body: { classList: { remove() {} } } },
-        $: sel => els[sel], renderHeader() {}, render() {}, playFeedback() {}, stopAudio() {} };
+        $: sel => els[sel], renderHeader() {}, render() {}, playFeedback() {}, stopAudio() {}, resetSheetState() {} };
       ctx.startSession = (t, d) => { ctx.started = [t, d]; ctx.session = { hearts: 3 }; };
       vm.createContext(ctx);
       vm.runInContext(seg + ';this.__hh = heartsHtml; this.__fail = failSession; this.__max = MAX_HEARTS;', ctx);
@@ -403,7 +403,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
     check('cultura persiana nelle nuove lezioni', ['Nowruz','haft-sin','Yalda','taarof','Hafez'].every(k => JSON.stringify(s.lessons).includes(k)));
     check('carte con registro/varianti v3.3', s.phrases.filter(p => p.variante).length >= 80 &&
       s.phrases.filter(p => p.variante).every(p => p.registro && p.variante.tts_fa));
-    check('seedVersion 15 (lezione giorno 18 v3.19)', s.seedVersion === 15);
+    check('seedVersion 15 (lezione giorno 18 v3.20)', s.seedVersion === 15);
     check('personaggio femminile sempre Elham, mai il vecchio nome',
       !/\bSa/.test('x') && !new RegExp('\\bSa'+'ra\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases)) &&
       JSON.stringify(s.lessons).includes('Elham') && !appJsText.includes('Sa'+'ra'));
@@ -445,7 +445,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.19/g) || []).length === 1 && privacyHtml.includes('?v=319'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.20/g) || []).length === 1 && privacyHtml.includes('?v=320'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -458,7 +458,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       !appJsText.includes('mergeProgress') && !appJsText.includes('authEmail') &&
       !appJsText.includes('entrano nel tuo account'));
     check('v3.14 fix QA: INIZIA non copre etichetta, tooltip sotto in alto, traduzione storia hidden, Lei coerente, bekheir unico',
-      appJsText.includes('has-start') && cssText0.includes('.node-wrap.has-start{margin-top:22px}') &&
+      appJsText.includes('has-start') && cssText0.includes('.node-wrap.has-start{margin-top:52px}') &&
       appJsText.includes('r.top > 190') && cssText0.includes('.bubble-it[hidden]{display:none}') &&
       appJsText.includes('pair[want].italiano') && appJsText.includes('entryMeanings') &&
       JSON.stringify(s).includes('Lei come sta?') && !JSON.stringify(s).includes('bekheyr') &&
@@ -486,8 +486,8 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'al giorno finché non la fai','/api/push/subscribe','/api/push/test',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
-    check('service worker v319 con handler push + click',
-      swText.includes('impara-persiano-v319') && swText.includes('?v=319') && swText.includes("addEventListener('push'") &&
+    check('service worker v320 con handler push + click',
+      swText.includes('impara-persiano-v320') && swText.includes('?v=320') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 
@@ -632,7 +632,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
         !appJsText.slice(appJsText.indexOf('function failSession'),
           appJsText.indexOf('function finishSession')).includes('playFeedback') &&
         appJsText.includes("feedbackCtx.state === 'suspended' || feedbackCtx.state === 'interrupted'") &&
-        appJsText.includes('ctx.resume().then(schedule)');
+        appJsText.includes('schedule(); // v3.20: mai gated sul resume');
     })());
     check('v3.12 suono con AudioContext suspended: note dopo resume (vm)', await (async () => {
       const vm = require('vm');
@@ -899,6 +899,80 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
         appJsText.includes('delete rec.lessonSkipped') &&
         cssText.includes('.node.skipped') && cssText.includes('.skip-node-btn') &&
         !appJsText.includes('id="skipBtn"'); // niente salta singolo esercizio
+    })());
+
+    // v3.20 segnalazioni utente 2026-12-20: feedback minimo (niente
+    // doppioni, gloss solo persiano), coppie Esatto+cultura senza
+    // lista traduzioni, suono coppie udibile, percorso post-lezione
+    check('v3.20 feedback minimo + coppie + suono + percorso', (() => {
+      const vm = require('vm');
+      const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seed.json'), 'utf8'));
+      // coppie: niente lista paia=traduzioni, solo cultura
+      if (appJsText.includes('e.pairs.map(pr =>')) return false;
+      if (!appJsText.includes('fb-cultura') || !cssText0.includes('.fb-cultura{')) return false;
+      if (!appJsText.includes("e.kind === 'pairs' ? 'Completato'")) return false;
+      // gloss solo persiano nella riga risposta
+      if (!appJsText.includes('const answerIsFa') ||
+          !appJsText.includes('answerIsFa ? glossHtml(e.answer) : esc(e.answer)')) return false;
+      // screenshot: Ascolta e scegli il significato, risposta italiana
+      const glossSeg = appJsText.slice(appJsText.indexOf('/* gloss:start'),
+        appJsText.indexOf('/* gloss:end */'));
+      const shuffleSrc = appJsText.slice(appJsText.indexOf('const shuffle'),
+        appJsText.indexOf('const uniq'));
+      const buildSeg = appJsText.slice(appJsText.indexOf('/* ---------- registro'),
+        appJsText.indexOf('/* ---------- player lezione/storia'));
+      const ctx = { S: seed, console,
+        esc: x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+        normalize: x => String(x || '').toLowerCase().replace(/[.,!?;:«»"']/g, ' ').replace(/\s+/g, ' ').trim(),
+        uniq: a => [...new Set(a.filter(Boolean))] };
+      vm.createContext(ctx);
+      vm.runInContext(shuffleSrc + glossSeg + buildSeg +
+        ';this.__fb = feedbackPhrase; this.__trs = feedbackTranslations; this.__legacy = fromLegacy;', ctx);
+      let shot = null;
+      for (const L of seed.lessons)
+        for (const q of Object.values(L.content.quiz || {}).flat())
+          if (q.tipo === 'listen_choice' && q.finglish === 'yek chaai mikhaam, lotfan') shot = ctx.__legacy(q);
+      if (!shot) return false;
+      const trs = ctx.__trs(shot, ctx.__fb(shot));
+      if (trs.answerDiffers || trs.phraseIt !== 'Vorrei un tè, per favore') {
+        console.log('v3.20 doppione', trs); return false;
+      }
+      // audit: nessuna risposta italiana risulta "frase diversa"
+      for (const L of seed.lessons)
+        for (const q of Object.values(L.content.quiz || {}).flat()) {
+          const e = ctx.__legacy(q); if (!e) continue;
+          const t = ctx.__trs(e, ctx.__fb(e));
+          if (t.answerDiffers && t.answerIt &&
+              ctx.normalize(t.answerIt) === ctx.normalize(e.answer)) return false;
+        }
+      // suono: note programmate subito anche se resume() resta appeso
+      const seg = appJsText.slice(appJsText.indexOf('/* suoni-feedback:start'),
+        appJsText.indexOf('/* suoni-feedback:end */'));
+      const played = [];
+      class MockCtx {
+        constructor() { this.currentTime = 0; this.state = 'suspended'; this.destination = {}; }
+        resume() { return new Promise(() => {}); } // iOS interrupted: mai risolta
+        createOscillator() { return { type: '', frequency: { setValueAtTime: f => played.push(f) }, connect() {}, start() {}, stop() {} }; }
+        createGain() { return { gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect() {} }; }
+      }
+      const sctx = { console, P: { sounds: true }, window: { AudioContext: MockCtx },
+        document: { addEventListener() {} } };
+      vm.createContext(sctx);
+      vm.runInContext(seg + ';this.__pf = playFeedback;', sctx);
+      if (!sctx.__pf('correct') || played.length !== 2) return false; // sincrono, non dopo resume
+      played.length = 0;
+      if (!sctx.__pf('wrong') || played.length !== 2) return false;
+      if (!appJsText.includes('unlockFeedbackAudio(); // v3.20')) return false;
+      // percorso post-lezione: reset sheet, tabbar ancorata, INIZIA libera
+      return appJsText.includes('function resetSheetState()') &&
+        appJsText.includes("if (tab !== 'sessione') resetSheetState()") &&
+        appJsText.includes('pendingPathScroll = true') &&
+        appJsText.includes("cur.scrollIntoView({ block: 'center' })") &&
+        cssText0.includes('overflow-x:clip') &&
+        cssText0.includes('.tabbar{position:fixed;left:0;right:0;margin:0 auto;bottom:0') &&
+        !cssText0.includes('.tabbar{position:fixed;left:50%') &&
+        cssText0.includes('.node-wrap.has-start{margin-top:52px}') &&
+        cssText0.includes('.start-bubble{position:absolute;top:-44px');
     })());
 
   } finally {
