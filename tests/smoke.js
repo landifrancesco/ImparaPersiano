@@ -116,8 +116,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.21 una sola volta (footer home)', (html.match(/v3.21/g) || []).length === 1 &&
-      html.includes('?v=321') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.22 una sola volta (footer home)', (html.match(/v3.22/g) || []).length === 1 &&
+      html.includes('?v=322') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -403,7 +403,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
     check('cultura persiana nelle nuove lezioni', ['Nowruz','haft-sin','Yalda','taarof','Hafez'].every(k => JSON.stringify(s.lessons).includes(k)));
     check('carte con registro/varianti v3.3', s.phrases.filter(p => p.variante).length >= 80 &&
       s.phrases.filter(p => p.variante).every(p => p.registro && p.variante.tts_fa));
-    check('seedVersion 16 (personaggi coerenti v3.21)', s.seedVersion === 16);
+    check('seedVersion 16 (personaggi coerenti v3.22)', s.seedVersion === 16);
     check('personaggio femminile sempre Elham, mai il vecchio nome',
       !/\bSa/.test('x') && !new RegExp('\\bSa'+'ra\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases)) &&
       JSON.stringify(s.lessons).includes('Elham') && !appJsText.includes('Sa'+'ra'));
@@ -445,7 +445,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.21/g) || []).length === 1 && privacyHtml.includes('?v=321'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.22/g) || []).length === 1 && privacyHtml.includes('?v=322'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -487,7 +487,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
     check('service worker v320 con handler push + click',
-      swText.includes('impara-persiano-v321') && swText.includes('?v=321') && swText.includes("addEventListener('push'") &&
+      swText.includes('impara-persiano-v322') && swText.includes('?v=322') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 
@@ -974,11 +974,11 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
         cssText0.includes('.node-wrap.has-start{margin-top:52px}') &&
         cssText0.includes('.start-bubble{position:absolute;top:-44px');
     })());
-    // v3.21 segnalazioni utente 2026-12-20: personaggi coerenti (solo
+    // v3.22 segnalazioni utente 2026-12-20: personaggi coerenti (solo
     // Elham/Francesco parlano) e fix che non fanno perdere progressi
     // (chiavi lezione stabili, salvataggio immediato, niente fresco
     // sopra progressi non letti; merge monotono testato in cloudflare).
-    check('v3.21 solo Elham/Francesco + progressi intoccabili', (() => {
+    check('v3.22 solo Elham/Francesco + progressi intoccabili', (() => {
       const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/seed.json'), 'utf8'));
       const speakers = new Set();
       (function walk(x) {
@@ -999,11 +999,19 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
         return (i + 1) + ':' + d.toISOString().slice(0, 10);
       }).join(',');
       if (keys !== expected) return false;
-      return appJsText.includes('saveProgress(true, true); // v3.21') &&
+      return appJsText.includes('saveProgress(true, true); // v3.22') &&
         appJsText.includes('progressLoadFailed') &&
         appJsText.includes("window.addEventListener('pagehide', flushProgress)") &&
         appJsText.includes('P.seedVersion = Math.max(P.seedVersion || 0, S.seedVersion || 0)');
     })());
+    // v3.22 quota D1 condivisa esaurita: salvataggio mai in silenzio —
+    // risposta verificata, retry, avviso, coda locale stesso account.
+    check('v3.22 salvataggio verificato + coda locale + avviso', (() =>
+      appJsText.includes('data && data.stored') &&
+      appJsText.includes('mergePendingProgress') &&
+      appJsText.includes('pending.username === AUTH.user.username') &&
+      appJsText.includes('Salvataggio non riuscito') &&
+      appJsText.includes('postProgress(attempt + 1)'))());
 
   } finally {
     srv.kill();

@@ -30,6 +30,7 @@ function mockKv() {
     map,
     async get(key) { return map.has(key) ? map.get(key) : null; },
     async put(key, value) { map.set(key, value); },
+    async delete(key) { map.delete(key); },
   };
 }
 
@@ -124,6 +125,8 @@ function mockD1() {
       } else if (sql.startsWith('DELETE FROM sessions WHERE user_id =')) {
         for (const [k, v] of sessions) if (v.user_id === args[0]) { sessions.delete(k); changes++; }
       } else if (sql.startsWith('INSERT INTO progress')) {
+        // v3.22: simula quota scritture D1 esaurita (free tier condiviso)
+        if (mockD1.failProgressWrites) throw new Error('D1 daily row write limit');
         progress.set(args[0], { data: args[1], updated_at: args[2] }); changes = 1;
       } else if (sql.startsWith('DELETE FROM progress WHERE user_id =')) {
         changes = progress.delete(args[0]) ? 1 : 0;
@@ -458,13 +461,13 @@ async function main() {
   const older = { xp: 10, phrases: [], updatedAt: '2026-12-19T00:00:00.000Z' };
   r = await progressPost({ request: authReq('/api/progress', { progress: older }, { Cookie: cookie1 }), env: envA });
   s = await r.json();
-  // v3.21: un salvataggio vecchio/fresco non cancella più niente:
+  // v3.22: un salvataggio vecchio/fresco non cancella più niente:
   // merge monotono, XP e completamenti restano quelli massimi.
-  check('v3.21 progress vecchio merge monotono (niente regressione)',
+  check('v3.22 progress vecchio merge monotono (niente regressione)',
     s.stored === true && s.merged === true);
   r = await stateGet({ request: authReq('/api/state', undefined, { Cookie: cookie1 }), env: envA });
   s = await r.json();
-  check('v3.21 XP intatto dopo salvataggio vecchio', s.kvProgress.xp === 123);
+  check('v3.22 XP intatto dopo salvataggio vecchio', s.kvProgress.xp === 123);
   const doneProg = { xp: 200, streak: 3, seedVersion: 15,
     updatedAt: '2026-12-20T10:00:00.000Z', lastLessonDate: '2026-12-20',
     lessons: { '2026-12-16': { lessonDone: true, storyDone: true, plays: 1, storyPlays: 1, best: 90 } },
@@ -474,7 +477,7 @@ async function main() {
     lessons: {}, phrases: [{ finglish: 'yek ghahve mikhaam, lotfan', box: 0, seen: 0, correct: 0, wrong: 0, reps: 0, saved: false }] };
   const merged1 = mergeProgress(doneProg, staleFresh);
   const merged2 = mergeProgress(staleFresh, doneProg);
-  check('v3.21 mergeProgress: seedVersion bump + fresco non perde progressi',
+  check('v3.22 mergeProgress: seedVersion bump + fresco non perde progressi',
     [merged1, merged2].every(m => m.xp === 200 && m.streak === 3 &&
       m.seedVersion === 16 && m.lastLessonDate === '2026-12-20' &&
       m.lessons['2026-12-16'].lessonDone && m.lessons['2026-12-16'].storyDone &&
@@ -482,9 +485,38 @@ async function main() {
   const newerDone = { ...staleFresh, xp: 220,
     lessons: { '2026-12-17': { lessonDone: true, plays: 1, best: 80 } } };
   const merged3 = mergeProgress(doneProg, newerDone);
-  check('v3.21 mergeProgress: completamenti di client diversi si uniscono',
+  check('v3.22 mergeProgress: completamenti di client diversi si uniscono',
     merged3.xp === 220 && merged3.lessons['2026-12-16'].storyDone &&
     merged3.lessons['2026-12-17'].lessonDone);
+
+  // v3.22 regressione quota D1: scrittura progressi rifiutata (free
+  // tier condiviso esaurito da un'altra app) -> fallback KV, lettura
+  // unita D1+KV, e al ritorno di D1 la copia KV viene ripulita.
+  const kvFallback = mockKv();
+  const envKv = { ...envA, IMPARA_KV: kvFallback };
+  const barDone = { xp: 140, streak: 2, seedVersion: 16,
+    updatedAt: '2026-12-20T12:00:00.000Z', lastLessonDate: '2026-12-20',
+    lessons: { '2026-12-16': { lessonDone: true, storyDone: false, plays: 1, best: 90 } },
+    phrases: [] };
+  mockD1.failProgressWrites = true;
+  r = await progressPost({ request: authReq('/api/progress', { progress: barDone }, { Cookie: cookie1 }), env: envKv });
+  s = await r.json();
+  check('v3.22 quota D1 esaurita -> salvataggio fallback KV stored',
+    s.stored === true && s.fallback === 'kv', JSON.stringify(s));
+  r = await stateGet({ request: authReq('/api/state', undefined, { Cookie: cookie1 }), env: envKv });
+  s = await r.json();
+  check('v3.22 lettura unita: lezione bar completata, storia corrente',
+    s.kvProgress.xp === 140 && s.kvProgress.lessons['2026-12-16'].lessonDone === true &&
+    !s.kvProgress.lessons['2026-12-16'].storyDone);
+  mockD1.failProgressWrites = false;
+  r = await progressPost({ request: authReq('/api/progress', { progress: barDone }, { Cookie: cookie1 }), env: envKv });
+  s = await r.json();
+  check('v3.22 D1 tornato: salvataggio su D1 e fallback KV ripulito',
+    s.stored === true && !s.fallback && kvFallback.map.size === 0);
+  r = await stateGet({ request: authReq('/api/state', undefined, { Cookie: cookie1 }), env: envKv });
+  s = await r.json();
+  check('v3.22 dopo reset quota progressi intatti (seedVersion bump incluso)',
+    s.kvProgress.xp === 140 && s.kvProgress.lessons['2026-12-16'].lessonDone === true);
 
   r = await authAny({ request: authReq('/api/auth/login',
     { ...goodBody, password: 'sbagliata123' }), env: envA });
@@ -495,7 +527,7 @@ async function main() {
   r = await authAny({ request: authReq('/api/auth/login', goodBody), env: envA });
   s = await r.json();
   let cookie2 = (r.headers.get('Set-Cookie') || '').split(';')[0];
-  check('login username ok + progressi server', r.status === 200 && s.progress.xp === 123);
+  check('login username ok + progressi server', r.status === 200 && s.progress.xp === 140);
 
   // v3.13 cambio password da loggato (cookie1 = altra sessione stessa utenza)
   const chpw = (body, cookie) => authAny({ request: authReq(

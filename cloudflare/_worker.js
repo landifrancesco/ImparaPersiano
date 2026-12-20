@@ -181,15 +181,22 @@ async function ensureSchema(env) {
     await run('ALTER TABLE users_v20 RENAME TO users');
     try { await run('DELETE FROM attempts'); } catch (e) {}
   }
-  await run('CREATE TABLE IF NOT EXISTS sessions(' +
+  // v3.22: crea solo le tabelle mancanti (lettura sqlite_master).
+  // CREATE a ogni cold start consumava scritture D1: con la quota
+  // giornaliera free esaurita (condivisa tra le app dell'account)
+  // anche i salvataggi progressi fallivano in silenzio.
+  const tablesRes = await database.prepare(
+    "SELECT name FROM sqlite_master WHERE type='table'").all();
+  const tables = new Set(((tablesRes && tablesRes.results) || []).map(r => r.name));
+  if (!tables.has('sessions')) await run('CREATE TABLE IF NOT EXISTS sessions(' +
     'token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, ' +
     'created_at INTEGER NOT NULL, expires_at INTEGER NOT NULL)');
-  await run('CREATE TABLE IF NOT EXISTS progress(' +
+  if (!tables.has('progress')) await run('CREATE TABLE IF NOT EXISTS progress(' +
     'user_id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)');
-  await run('CREATE TABLE IF NOT EXISTS attempts(' +
+  if (!tables.has('attempts')) await run('CREATE TABLE IF NOT EXISTS attempts(' +
     'key TEXT PRIMARY KEY, count INTEGER NOT NULL, ' +
     'window_start INTEGER NOT NULL, locked_until INTEGER NOT NULL)');
-  await run('CREATE TABLE IF NOT EXISTS push_subscriptions(' +
+  if (!tables.has('push_subscriptions')) await run('CREATE TABLE IF NOT EXISTS push_subscriptions(' +
     'endpoint TEXT PRIMARY KEY, user_id TEXT NOT NULL, p256dh TEXT NOT NULL, ' +
     'auth TEXT NOT NULL, created_at INTEGER NOT NULL, last_seen_at INTEGER NOT NULL)');
   schemaCache.set(database, true);
@@ -329,11 +336,35 @@ async function sessionUser(env, request) {
              migrationRequired: !row.username };
   } catch (e) { return null; }
 }
+/* v3.22: fallback KV per i progressi. La quota scritture D1 free è
+   giornaliera e condivisa tra le app dello stesso account Cloudflare:
+   quando un'altra app la esaurisce, INSERT progress fallisce e la
+   lezione completata si perdeva senza alcun avviso. Se D1 rifiuta la
+   scrittura, il progresso (già fuso in modo monotono) va in KV, che ha
+   una quota separata; la lettura fonde D1+KV e il primo salvataggio
+   riuscito su D1 ripulisce la copia KV. */
+const kvProgressKey = userId => 'farsi:progress-fallback:' + userId;
+async function readKvProgress(env, userId) {
+  const store = env && env.IMPARA_KV;
+  if (!store) return null;
+  try {
+    const v = await store.get(kvProgressKey(userId));
+    return v ? JSON.parse(v) : null;
+  } catch (e) { return null; }
+}
+async function readProgressSources(env, userId) {
+  let d1 = null;
+  try {
+    const row = await db(env).prepare(
+      'SELECT data FROM progress WHERE user_id = ?').bind(userId).first();
+    if (row) { try { d1 = JSON.parse(row.data); } catch (e) { d1 = null; } }
+  } catch (e) { d1 = null; }
+  const kvP = await readKvProgress(env, userId);
+  return { d1, kv: kvP, merged: mergeProgress(d1, kvP) };
+}
 async function userProgress(env, userId) {
-  const row = await db(env).prepare(
-    'SELECT data FROM progress WHERE user_id = ?').bind(userId).first();
-  if (!row) return null;
-  try { return JSON.parse(row.data); } catch (e) { return null; }
+  const { merged } = await readProgressSources(env, userId);
+  return merged || null;
 }
 /* v3.21: i progressi NON regrediscono mai. Prima l'intero blob era
    last-write-wins su updatedAt: un client vecchio (altra scheda/
@@ -416,14 +447,29 @@ function mergeProgress(existing, incoming) {
   return out;
 }
 async function saveUserProgress(env, userId, progress) {
-  const existing = await userProgress(env, userId);
+  const { kv: kvExisting, merged: existing } =
+    await readProgressSources(env, userId);
   const merged = mergeProgress(existing, progress);
-  await db(env).prepare(
-    'INSERT INTO progress(user_id,data,updated_at) VALUES(?,?,?) ' +
-    'ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at')
-    .bind(userId, JSON.stringify(merged), merged.updatedAt || new Date().toISOString()).run();
-  return { stored: true, merged: !!existing,
-           serverUpdatedAt: merged.updatedAt || null };
+  try {
+    await db(env).prepare(
+      'INSERT INTO progress(user_id,data,updated_at) VALUES(?,?,?) ' +
+      'ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at')
+      .bind(userId, JSON.stringify(merged), merged.updatedAt || new Date().toISOString()).run();
+    // D1 è tornato a scrivere: la copia di emergenza in KV non serve più.
+    if (kvExisting && env && env.IMPARA_KV) {
+      try { await env.IMPARA_KV.delete(kvProgressKey(userId)); } catch (e) {}
+    }
+    return { stored: true, merged: !!existing,
+             serverUpdatedAt: merged.updatedAt || null };
+  } catch (d1Error) {
+    // v3.22: D1 rifiuta (quota scritture esaurita): salva in KV, quota
+    // separata, invece di perdere la lezione in silenzio.
+    const store = env && env.IMPARA_KV;
+    if (!store) throw d1Error;
+    await store.put(kvProgressKey(userId), JSON.stringify(merged));
+    return { stored: true, merged: !!existing, fallback: 'kv',
+             serverUpdatedAt: merged.updatedAt || null };
+  }
 }
 
 const GENERIC_LOGIN = 'Username o password non corretti.';
@@ -632,6 +678,9 @@ async function handleDelete(env, request, body) {
     return jsonH(401, { ok: false, error: 'Password non corretta.' });
   }
   await db(env).prepare('DELETE FROM progress WHERE user_id = ?').bind(user.id).run();
+  if (env && env.IMPARA_KV) { // v3.22: via anche la copia fallback KV
+    try { await env.IMPARA_KV.delete(kvProgressKey(user.id)); } catch (e) {}
+  }
   await db(env).prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(user.id).run();
   await db(env).prepare('DELETE FROM sessions WHERE user_id = ?').bind(user.id).run();
   await db(env).prepare('DELETE FROM users WHERE id = ?').bind(user.id).run();

@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.21 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.22 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -46,7 +46,7 @@ let session = null;    // lezione/storia in corso
 let AUTH = { user: null, sitekey: null }; // account (v1.7); v1.8: ospite = landing, lezioni bloccate
 let authMode = 'accedi', authToken = null, authFormAt = 0, turnstileWidget = null, legacyIdentifier = '';
 let review = null;     // sessione ripasso
-let progressLoadFailed = false; // v3.21: lettura progressi fallita -> mai salvare sopra
+let progressLoadFailed = false; // v3.22: lettura progressi fallita -> mai salvare sopra
 
 const todayStr = () => {
   const d = new Date();
@@ -393,7 +393,7 @@ function migrateLessons() {
     const keys = Object.keys(slots || {});
     if (!keys.length) continue;
     const cur = P.lessons[date] || {};
-    // v3.21: preserva ogni campo esistente (skip compresi): la
+    // v3.22: preserva ogni campo esistente (skip compresi): la
     // migrazione aggiunge, non cancella mai progressi.
     P.lessons[date] = {
       ...cur,
@@ -452,15 +452,45 @@ function mergeSeed() {
   for (const p of S.phrases) {
     if (!have.has(normalize(p.finglish))) P.phrases.push(freshCard(p));
   }
-  // v3.21: aggiornamento seed additivo: nuove carte aggiunte, lezioni
+  // v3.22: aggiornamento seed additivo: nuove carte aggiunte, lezioni
   // completate/XP/serie mai toccati (chiave stabile = data lezione).
   P.seedVersion = Math.max(P.seedVersion || 0, S.seedVersion || 0);
 }
+/* v3.22: salvataggi mai persi in silenzio. La quota scritture D1 free
+   è condivisa tra le app dello stesso account Cloudflare: esaurita da
+   un'altra app, POST /api/progress falliva e il client ignorava la
+   risposta, così una lezione completata spariva al ricaricamento.
+   Ora: risposta verificata (stored:true), retry, avviso visibile se
+   fallisce, e copia locale "pending" legata allo username che al
+   prossimo avvio viene fusa (monotona) e reinviata. Da ospite o con
+   username diverso la copia locale non viene mai migrata. */
+function mergePendingProgress(pending) {
+  if (!pending || typeof pending !== 'object') return false;
+  let changed = false;
+  for (const [date, rec] of Object.entries(pending.lessons || {})) {
+    if (!rec || typeof rec !== 'object') continue;
+    const cur = (P.lessons && P.lessons[date]) || {};
+    const next = { ...cur, ...rec };
+    next.lessonDone = !!(cur.lessonDone || rec.lessonDone);
+    next.storyDone = !!(cur.storyDone || rec.storyDone);
+    if (next.lessonDone) delete next.lessonSkipped;
+    if (next.storyDone) delete next.storySkipped;
+    for (const k of ['plays', 'storyPlays', 'best'])
+      next[k] = Math.max(cur[k] || 0, rec[k] || 0) || next[k] || 0;
+    if (!next.best) next.best = null;
+    P.lessons = P.lessons || {};
+    if (JSON.stringify(P.lessons[date]) !== JSON.stringify(next)) {
+      P.lessons[date] = next; changed = true;
+    }
+  }
+  for (const k of ['xp', 'streak', 'quizDone', 'seedVersion'])
+    if ((pending[k] || 0) > (P[k] || 0)) { P[k] = pending[k]; changed = true; }
+  for (const k of ['lastStudyDate', 'lastLessonDate', 'updatedAt'])
+    if ((pending[k] || '') > (P[k] || '')) { P[k] = pending[k]; changed = true; }
+  return changed;
+}
 function loadProgress() {
-  // Solo progressi server dell'account; il vecchio localStorage da ospite
-  // non viene letto né migrato.
-  try { localStorage.removeItem(LS_KEY); } catch (e) {}
-  // v3.21: loggato ma progressi non letti per errore server != account
+  // v3.22: loggato ma progressi non letti per errore server != account
   // nuovo. In quel caso niente salvataggi: un progresso fresco non deve
   // mai sovrascrivere quello vero su D1.
   progressLoadFailed = !!(AUTH.user && !AUTH.user.migrationRequired &&
@@ -468,29 +498,86 @@ function loadProgress() {
   P = (AUTH.user && !AUTH.user.migrationRequired && S.kvProgress)
     ? S.kvProgress : freshProgress();
   mergeSeed();
+  // v3.22: recupera un salvataggio rimasto in coda locale (solo stesso
+  // account): fusione monotona + reinvio immediato.
+  let pending = null;
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (raw) pending = JSON.parse(raw);
+  } catch (e) {}
+  const mine = pending && AUTH.user && !AUTH.user.migrationRequired &&
+    pending.username === AUTH.user.username && pending.progress;
+  if (!mine) {
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    return;
+  }
+  if (mergePendingProgress(pending.progress) && !progressLoadFailed) {
+    mergeSeed();
+    saveProgress(true, true);
+  }
 }
 let saveTimer = null;
-function postProgress() {
+let saveInFlight = false;
+let saveWarnedAt = 0;
+async function postProgress(attempt = 0) {
   saveTimer = null;
-  fetch('/api/progress', { method: 'POST', headers: {'Content-Type':'application/json'},
-    body: JSON.stringify({ progress: P }) }).catch(() => {});
+  if (!AUTH.user || AUTH.user.migrationRequired || progressLoadFailed) return;
+  if (saveInFlight && attempt === 0) { // un salvataggio alla volta, poi l'ultimo stato
+    saveTimer = setTimeout(() => postProgress(), 800);
+    return;
+  }
+  saveInFlight = true;
+  let stored = false;
+  try {
+    const r = await fetch('/api/progress', { method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ progress: P }) });
+    const data = await r.json().catch(() => null);
+    stored = !!(r.ok && data && data.stored);
+  } catch (e) { stored = false; }
+  saveInFlight = false;
+  if (stored) {
+    try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    return;
+  }
+  // v3.22: mai in silenzio — copia locale in coda, retry, avviso.
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(
+      { username: AUTH.user.username, progress: P }));
+  } catch (e) {}
+  if (attempt < 2) {
+    saveTimer = setTimeout(() => postProgress(attempt + 1), 1500 * (attempt + 1));
+    return;
+  }
+  if (Date.now() - saveWarnedAt > 60000) {
+    saveWarnedAt = Date.now();
+    toast('⚠️ Salvataggio non riuscito: progresso tenuto sul telefono, ' +
+      'verrà reinviato alla prossima apertura.');
+  }
 }
 function saveProgress(sync = true, immediate = false) {
   if (!AUTH.user || AUTH.user.migrationRequired) return; // ospite: niente salvato
-  if (progressLoadFailed) return; // v3.21: mai scrivere sopra progressi non letti
+  if (progressLoadFailed) return; // v3.22: mai scrivere sopra progressi non letti
   if (sync) P.updatedAt = new Date().toISOString();
-  try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch (e) {}
+  // v3.22: copia locale legata all'account finché il server non conferma.
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(
+      { username: AUTH.user.username, progress: P }));
+  } catch (e) {}
   if (!sync) return;
   clearTimeout(saveTimer);
-  // v3.21: fine lezione/storia salva SUBITO (niente finestra debounce in
+  // v3.22: fine lezione/storia salva SUBITO (niente finestra debounce in
   // cui chiudere/ricaricare perdeva il completamento).
   if (immediate) { postProgress(); return; }
   saveTimer = setTimeout(postProgress, 600);
 }
-/* v3.21: flush del salvataggio in attesa quando la pagina si chiude o
+/* v3.22: flush del salvataggio in attesa quando la pagina si chiude o
    va in background, così l'ultimo progresso non resta nel timer. */
 function flushProgress() {
-  if (saveTimer && AUTH.user && !progressLoadFailed) {
+  if (!AUTH.user || progressLoadFailed) return;
+  let hasPending = false;
+  try { hasPending = !!localStorage.getItem(LS_KEY); } catch (e) {}
+  if (saveTimer || hasPending) {
     clearTimeout(saveTimer); postProgress();
   }
 }
@@ -1641,14 +1728,14 @@ function finishSession() {
   P.lastLessonDate = todayStr();
   addXp(gained);
   touchStudyDay();
-  saveProgress(true, true); // v3.21: completamento salvato subito, no debounce
+  saveProgress(true, true); // v3.22: completamento salvato subito, no debounce
   session = null;
   resetSheetState();
   playFeedback('complete'); // v3.5: piccolo jingle morbido
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=321" alt="" width="96" height="96">
+    <img src="/logo.svg?v=322" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2194,7 +2281,7 @@ function bindAccount() {
         }
       } catch (e) {}
       if (S.guest) { location.reload(); return; } // stato completo non arrivato: riparti pulito
-      // v3.21: errore lettura progressi -> non salvare un fresco sopra
+      // v3.22: errore lettura progressi -> non salvare un fresco sopra
       progressLoadFailed = !serverProgress && !!S.kvError;
       P = serverProgress || freshProgress();
       mergeSeed(); saveProgress();
@@ -2369,7 +2456,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=321" alt="" width="88" height="88">
+    <img src="/logo.svg?v=322" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2409,7 +2496,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=321" alt="" width="90" height="90">
+      <img src="/logo.svg?v=322" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();
