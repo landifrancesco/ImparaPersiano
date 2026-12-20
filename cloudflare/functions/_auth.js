@@ -274,17 +274,95 @@ export async function userProgress(env, userId) {
   if (!row) return null;
   try { return JSON.parse(row.data); } catch (e) { return null; }
 }
+/* v3.21: i progressi NON regrediscono mai. Prima l'intero blob era
+   last-write-wins su updatedAt: un client vecchio (altra scheda/
+   dispositivo, stato caricato prima di finire una lezione) o un
+   progresso fresco nato da un errore di lettura poteva sovrascrivere
+   lezioni completate e XP. Ora ogni salvataggio è un merge monotono:
+   completamenti in OR per data-lezione (chiave stabile), XP/serie/
+   conteggi al massimo, carte unite senza perdere ripassi. Le sole
+   impostazioni (registro/suoni) seguono il client più recente. */
+const pNum = v => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
+const pMaxStr = (a, b) => [a || '', b || ''].sort().pop() || '';
+function mergeLessonRec(a, b) {
+  const out = { ...(a || {}), ...(b || {}) };
+  out.lessonDone = !!(a && a.lessonDone) || !!(b && b.lessonDone);
+  out.storyDone = !!(a && a.storyDone) || !!(b && b.storyDone);
+  if (out.lessonDone) delete out.lessonSkipped;
+  else if ((a && a.lessonSkipped) || (b && b.lessonSkipped)) out.lessonSkipped = true;
+  if (out.storyDone) delete out.storySkipped;
+  else if ((a && a.storySkipped) || (b && b.storySkipped)) out.storySkipped = true;
+  for (const k of ['plays', 'storyPlays', 'best'])
+    out[k] = Math.max(pNum(a && a[k]), pNum(b && b[k])) || out[k] || 0;
+  if (!out.best) out.best = null;
+  return out;
+}
+function mergeNumMap(a, b) {
+  const out = { ...(a || {}) };
+  for (const [k, v] of Object.entries(b || {}))
+    out[k] = typeof v === 'number' ? Math.max(pNum(out[k]), v) : v;
+  return out;
+}
+const phraseKey = p => String((p && p.finglish) || '').toLowerCase()
+  .replace(/[.,!?;:«»"']/g, ' ').replace(/\s+/g, ' ').trim();
+function mergePhrases(a, b, incomingNewer) {
+  const byKey = new Map();
+  for (const p of [...(a || []), ...(b || [])]) {
+    if (!p || typeof p !== 'object') continue;
+    const k = phraseKey(p) || JSON.stringify(p);
+    const cur = byKey.get(k);
+    if (!cur) { byKey.set(k, { ...p }); continue; }
+    const base = incomingNewer ? { ...cur, ...p } : { ...p, ...cur };
+    for (const f of ['box', 'seen', 'correct', 'wrong', 'reps'])
+      base[f] = Math.max(pNum(cur[f]), pNum(p[f]));
+    base.saved = !!cur.saved || !!p.saved;
+    base.lastSeenDate = pMaxStr(cur.lastSeenDate, p.lastSeenDate);
+    if (base.box > 0) base.due = base.due || cur.due || p.due;
+    byKey.set(k, base);
+  }
+  return [...byKey.values()];
+}
+export function mergeProgress(existing, incoming) {
+  if (!existing || typeof existing !== 'object') return incoming;
+  if (!incoming || typeof incoming !== 'object') return existing;
+  const incomingNewer = !existing.updatedAt || !incoming.updatedAt ||
+    incoming.updatedAt >= existing.updatedAt;
+  const newer = incomingNewer ? incoming : existing;
+  const older = incomingNewer ? existing : incoming;
+  const out = { ...older, ...newer };
+  out.xp = Math.max(pNum(existing.xp), pNum(incoming.xp));
+  out.streak = Math.max(pNum(existing.streak), pNum(incoming.streak));
+  out.quizDone = Math.max(pNum(existing.quizDone), pNum(incoming.quizDone));
+  out.seedVersion = Math.max(pNum(existing.seedVersion), pNum(incoming.seedVersion));
+  out.lastStudyDate = pMaxStr(existing.lastStudyDate, incoming.lastStudyDate);
+  out.lastLessonDate = pMaxStr(existing.lastLessonDate, incoming.lastLessonDate);
+  out.updatedAt = pMaxStr(existing.updatedAt, incoming.updatedAt) ||
+    new Date().toISOString();
+  out.lessons = {};
+  for (const date of new Set([...Object.keys(existing.lessons || {}),
+                               ...Object.keys(incoming.lessons || {})]))
+    out.lessons[date] = mergeLessonRec((existing.lessons || {})[date],
+                                       (incoming.lessons || {})[date]);
+  out.attempts = {};
+  for (const date of new Set([...Object.keys(existing.attempts || {}),
+                               ...Object.keys(incoming.attempts || {})]))
+    out.attempts[date] = { ...((existing.attempts || {})[date] || {}),
+                           ...((incoming.attempts || {})[date] || {}) };
+  out.xpByDay = mergeNumMap(existing.xpByDay, incoming.xpByDay);
+  out.reviewXpDays = mergeNumMap(existing.reviewXpDays, incoming.reviewXpDays);
+  out.reviewedByDay = mergeNumMap(existing.reviewedByDay, incoming.reviewedByDay);
+  out.phrases = mergePhrases(existing.phrases, incoming.phrases, incomingNewer);
+  return out;
+}
 export async function saveUserProgress(env, userId, progress) {
   const existing = await userProgress(env, userId);
-  if (existing && existing.updatedAt && progress.updatedAt &&
-      existing.updatedAt > progress.updatedAt)
-    return { stored: false, reason: 'esiste una versione piu recente',
-             serverUpdatedAt: existing.updatedAt };
+  const merged = mergeProgress(existing, progress);
   await db(env).prepare(
     'INSERT INTO progress(user_id,data,updated_at) VALUES(?,?,?) ' +
     'ON CONFLICT(user_id) DO UPDATE SET data=excluded.data, updated_at=excluded.updated_at')
-    .bind(userId, JSON.stringify(progress), progress.updatedAt || new Date().toISOString()).run();
-  return { stored: true };
+    .bind(userId, JSON.stringify(merged), merged.updatedAt || new Date().toISOString()).run();
+  return { stored: true, merged: !!existing,
+           serverUpdatedAt: merged.updatedAt || null };
 }
 
 const GENERIC_LOGIN = 'Username o password non corretti.';

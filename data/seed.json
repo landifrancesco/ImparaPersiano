@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 15,
+ "seedVersion": 16,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -4472,11 +4472,11 @@
     "titolo_it": "A tavola: cosa ti piace?",
     "dialogo": [
      {
-      "nome": "Maman",
+      "nome": "Elham",
       "genere": "femminile",
-      "finglish": "ghazaa haazere! biyaayin, sofreh pahn-e.",
-      "italiano": "Il cibo è pronto! Venite, la tovaglia è stesa.",
-      "tts_fa": "غذا حاضره! بیاین، سفره پهنه."
+      "finglish": "ghazaa haazere! biya, sofreh pahn-e.",
+      "italiano": "Il cibo è pronto! Vieni, la tovaglia è stesa.",
+      "tts_fa": "غذا حاضره! بیا، سفره پهنه."
      },
      {
       "nome": "Francesco",
@@ -4501,7 +4501,7 @@
       "registro": "informale"
      },
      {
-      "nome": "Maman",
+      "nome": "Elham",
       "genere": "femminile",
       "finglish": "nooshe jaan! bishtar bokhor, taarof nakon.",
       "italiano": "Buon appetito! Mangiane ancora, non fare taarof.",
@@ -4518,9 +4518,9 @@
     ],
     "scelte": [
      {
-      "situazione_it": "Maman ha cucinato per te: ringraziala come si deve.",
+      "situazione_it": "Elham ha cucinato per te: ringraziala come si deve.",
       "battuta": {
-       "nome": "Maman",
+       "nome": "Elham",
        "genere": "femminile",
        "finglish": "ghazaa chetor bud?",
        "italiano": "Com'era il cibo?",
@@ -4530,10 +4530,10 @@
        {
         "finglish": "kheyli khoshmaze bud, dastetun dard nakone!",
         "italiano": "Era delizioso, grazie per aver cucinato!",
-        "nota_it": "dastetun dard nakone («che la mano non ti faccia male») è IL grazie a chi cucina, con -tun di rispetto per Maman.",
+        "nota_it": "dastetun dard nakone («che la mano non ti faccia male») è IL grazie a chi cucina, con -tun di rispetto per Elham.",
         "tts_fa": "خیلی خوشمزه بود، دستتون درد نکنه!",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "nooshe jaan, aafiyat baashe!",
          "italiano": "Buon appetito, ti faccia bene!",
@@ -4546,7 +4546,7 @@
         "nota_it": "Corretto ma freddo: merci va bene ovunque, ma a tavola dastet dard nakone scalda il cuore di chi cucina.",
         "tts_fa": "مرسی، خوب بود.",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "faghat khub?",
          "italiano": "Solo buono?",
@@ -4560,7 +4560,7 @@
         "nota_it": "seeram = sono sazio: vero, ma senza un complimento suona come un rifiuto. Prima loda, poi fermati.",
         "tts_fa": "من سیرم.",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "ye kam-e dige bokhor!",
          "italiano": "Mangiane ancora un po'!",
@@ -4659,7 +4659,7 @@
       "tts_fa": "دستت درد نکنه",
       "voce": "femminile",
       "registro": "informale",
-      "nota_registro": "Dastet a un amico che ha cucinato; dastetun a Maman, ospiti, persone più grandi: è il grazie di rispetto.",
+      "nota_registro": "Dastet a un amico che ha cucinato; dastetun a chi cucina, ospiti, persone più grandi: è il grazie di rispetto.",
       "variante": {
        "registro": "formale",
        "finglish": "dastetun dard nakone",
@@ -5392,37 +5392,30 @@
    "topic": "Famiglia e presentazioni",
    "content": {
     "titolo_it": "A casa di Elham: conoscere la famiglia",
-    "intro_it": "La porta si apre e c'è Maman con il chaai pronto: oggi ti presenti come si deve, dici da dove vieni e parli della tua famiglia. Calore garantito.",
-    "missione_it": "Obiettivo: presentati a Maman, di' che vieni dall'Italia e racconta chi c'è nella tua khaanevaade (famiglia).",
+    "intro_it": "La porta si apre ed Elham ha il chaai pronto: oggi ti presenti come si deve, dici da dove vieni e parli della tua famiglia. Calore garantito.",
+    "missione_it": "Obiettivo: presentati a Elham, di’ che vieni dall’Italia e racconta chi c’è nella tua khaanevaade (famiglia).",
     "obiettivo_it": "Presentarti, dire da dove vieni e parlare di madre, padre, sorella e fratello.",
-    "scena_it": "Il salotto di casa di Elham, la sera: Maman accoglie Francesco alla porta, Elham fa le presentazioni con il vassoio del chaai.",
+    "scena_it": "Il salotto di casa di Elham, la sera: Elham accoglie Francesco alla porta con il vassoio del chaai.",
     "formato": "scelte",
     "ritmo": "normale",
     "dialogo": [
      {
       "nome": "Elham",
       "genere": "femminile",
-      "finglish": "Maman, in Francesco-e, doostam-e.",
-      "italiano": "Mamma, questo è Francesco, è un mio amico.",
-      "tts_fa": "مامان، این فرانچسکوئه، دوستمه."
-     },
-     {
-      "nome": "Maman",
-      "genere": "femminile",
-      "finglish": "salaam Francesco joon, khosh oomadi! chetori?",
-      "italiano": "Ciao caro Francesco, benvenuto! Come stai?",
-      "tts_fa": "سلام فرانچسکو جون، خوش اومدی! چطوری؟",
-      "registro": "informale"
+      "finglish": "Francesco joon, khosh umadi! chetori?",
+      "italiano": "Caro Francesco, benvenuto! Come stai?",
+      "tts_fa": "فرانچسکو جون، خوش اومدی! چطوری؟"
      },
      {
       "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "salaam, merci! khoshbakhtam.",
-      "italiano": "Ciao, grazie! Piacere di conoscerla.",
-      "tts_fa": "سلام، مرسی! خوشبختم."
+      "finglish": "salaam Elham, merci! khoshbakhtam.",
+      "italiano": "Ciao Elham, grazie! Piacere di conoscerti.",
+      "tts_fa": "سلام الهام، مرسی! خوشبختم.",
+      "registro": "informale"
      },
      {
-      "nome": "Maman",
+      "nome": "Elham",
       "genere": "femminile",
       "finglish": "khaanevaade-t khuban?",
       "italiano": "La tua famiglia sta bene?",
@@ -5433,22 +5426,29 @@
       "genere": "maschile",
       "finglish": "merci, maadaram va pedaram khuban. yek khaahar daaram.",
       "italiano": "Grazie, mia madre e mio padre stanno bene. Ho una sorella.",
-      "tts_fa": "مرسی، مادرم و پدرم خوبن. یه خواهر دارم."
+      "tts_fa": "مرسی، مادرم و پدرم خوبن. یک خواهر دارم."
      },
      {
       "nome": "Elham",
       "genere": "femminile",
       "finglish": "manam yek baraadar daaram. biya chaai bokhorim!",
-      "italiano": "Anch'io ho un fratello. Vieni, beviamo un tè!",
-      "tts_fa": "منم یه برادر دارم. بیا چایی بخوریم!",
+      "italiano": "Anch’io ho un fratello. Vieni, beviamo un tè!",
+      "tts_fa": "منم یک برادر دارم. بیا چایی بخوریم!"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "merci Elham, chaai mikhoram!",
+      "italiano": "Grazie Elham, bevo un tè!",
+      "tts_fa": "مرسی الهام، چایی می‌خورم!",
       "registro": "informale"
      }
     ],
     "scelte": [
      {
-      "situazione_it": "Maman ti accoglie alla porta e vuole sapere chi sei e da dove vieni.",
+      "situazione_it": "Elham ti accoglie alla porta e vuole sapere chi sei e da dove vieni.",
       "battuta": {
-       "nome": "Maman",
+       "nome": "Elham",
        "genere": "femminile",
        "finglish": "salaam, khosh oomadi! esmet chie? az kojaa oomadi?",
        "italiano": "Ciao, benvenuta! Come ti chiami? Da dove vieni?",
@@ -5461,7 +5461,7 @@
         "nota_it": "Completa e calda: saluto, az Italiaa oomadam e khoshbakhtam per la presentazione.",
         "tts_fa": "سلام، مرسی! من از ایتالیا اومدم. خوشبختم!",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "Italiaa! khosh oomadi, biya chaai bokhor.",
          "italiano": "L'Italia! Benvenuta, vieni a bere un tè.",
@@ -5471,10 +5471,10 @@
        {
         "finglish": "Italiaa.",
         "italiano": "Italia.",
-        "nota_it": "Una parola sola: Maman capisce, ma az Italiaa oomadam suona molto più gentile.",
+        "nota_it": "Una parola sola: Elham capisce, ma az Italiaa oomadam suona molto più gentile.",
         "tts_fa": "ایتالیا.",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "az Italiaa oomadi? khosh oomadi!",
          "italiano": "Vieni dall'Italia? Benvenuta!",
@@ -5498,9 +5498,9 @@
       ]
      },
      {
-      "situazione_it": "Seduti con il chaai, Maman ti chiede della tua famiglia.",
+      "situazione_it": "Seduti con il chaai, Elham ti chiede della tua famiglia.",
       "battuta": {
-       "nome": "Maman",
+       "nome": "Elham",
        "genere": "femminile",
        "finglish": "khaanevaade-t chetoran?",
        "italiano": "Come sta la tua famiglia?",
@@ -5513,7 +5513,7 @@
         "nota_it": "Risposta calda e completa: khaahar, baraadar e daaram (ho).",
         "tts_fa": "مرسی، خوبن. یه خواهر و یه برادر دارم.",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "che khube! maadaret va pedaret chetoran?",
          "italiano": "Che bello! Tua madre e tuo padre come stanno?",
@@ -5523,7 +5523,7 @@
        {
         "finglish": "chand saalete?",
         "italiano": "Quanti anni hai?",
-        "nota_it": "Attenzione: chand saalete si chiede solo tra giovani e in confidenza; a Maman, alla prima visita, suona indiscreto. Rispondi alla sua domanda, invece.",
+        "nota_it": "Attenzione: chand saalete si chiede solo tra giovani e in confidenza; a chi ti accoglie in casa, alla prima visita, suona indiscreto. Rispondi alla sua domanda, invece.",
         "tts_fa": "چند سالته؟",
         "reazione": {
          "nome": "Elham",
@@ -5536,10 +5536,10 @@
        {
         "finglish": "man doost daaram.",
         "italiano": "Io ho un amico / mi piace.",
-        "nota_it": "doost daaram da solo è ambiguo e non risponde: Maman vuole sapere della khaanevaade.",
+        "nota_it": "doost daaram da solo è ambiguo e non risponde: Elham vuole sapere della khaanevaade.",
         "tts_fa": "من دوست دارم.",
         "reazione": {
-         "nome": "Maman",
+         "nome": "Elham",
          "genere": "femminile",
          "finglish": "doost? khaanevaade-t chi-ye?",
          "italiano": "Un amico? E la tua famiglia chi è?",
@@ -5658,7 +5658,7 @@
      "nota_it": "La parola delle presentazioni: letteralmente «sono fortunato/a» ad averti conosciuto.",
      "tts_fa": "خوشبختم!"
     },
-    "cliffhanger_it": "Chaai, famiglia e tante risate: Maman ti invita a restare ancora. Nella prossima unità: la casa, le stanze e che tempo fa fuori.",
+    "cliffhanger_it": "Chaai, famiglia e tante risate: Elham ti invita a restare ancora. Nella prossima unità: la casa, le stanze e che tempo fa fuori.",
     "quiz": {
      "mattina": [
       {
@@ -5708,7 +5708,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Ascolta Maman e scegli il significato",
+       "consegna_it": "Ascolta Elham e scegli il significato",
        "finglish": "khaanevaade-t khuban?",
        "opzioni": [
         "Come ti chiami?",
@@ -5771,7 +5771,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Maman ti accoglie: ascolta e scegli la risposta giusta",
+       "consegna_it": "Elham ti accoglie: ascolta e scegli la risposta giusta",
        "finglish": "salaam, khosh oomadi! az kojaa oomadi?",
        "opzioni": [
         "chand saalete?",
@@ -5816,7 +5816,7 @@
       },
       {
        "tipo": "speak",
-       "consegna_it": "Ti presenti a Maman: saluta, di' da dove vieni e che hai una sorella e un fratello, ad alta voce",
+       "consegna_it": "Ti presenti a Elham: saluta, di' da dove vieni e che hai una sorella e un fratello, ad alta voce",
        "finglish": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar va yek baraadar daaram.",
        "opzioni": [],
        "risposta": "salaam, merci! man az Italiaa oomadam. khoshbakhtam! yek khaahar va yek baraadar daaram.",
@@ -5849,21 +5849,21 @@
    "content": {
     "titolo_it": "In taxi con Francesco e Elham: dritto, poi a destra",
     "intro_it": "Mele in borsa e fretta addosso: Elham e Francesco fermano un taxi. Oggi impari a dire dove vai, chiedere quanto costa la corsa e scendere al punto giusto.",
-    "missione_it": "Obiettivo: chiedi la tariffa fino a meydoon-e Valiasr, guida il Ranande (autista) con raast e mostaghim e scendi dicendo haminjaa peyaade misham.",
+    "missione_it": "Obiettivo: chiedi la tariffa fino a meydoon-e Valiasr, guida Francesco con raast e mostaghim e scendi dicendo haminjaa peyaade misham.",
     "obiettivo_it": "Prendere un taxi, chiedere la tariffa e dare indicazioni semplici: destra, sinistra, dritto, ferma qui.",
-    "scena_it": "Una strada trafficata di Teheran nel tardo pomeriggio: Elham e Francesco con la borsa delle mele, un taxi che rallenta accanto a loro.",
+    "scena_it": "Una strada trafficata di Teheran nel tardo pomeriggio: Elham con la borsa delle mele ferma il taxi guidato da Francesco.",
     "formato": "scelte",
     "ritmo": "normale",
     "dialogo": [
      {
-      "nome": "Francesco",
-      "genere": "maschile",
+      "nome": "Elham",
+      "genere": "femminile",
       "finglish": "salaam! taa meydoon-e Valiasr chand tomane?",
       "italiano": "Ciao! Fino a piazza Valiasr quanti toman sono?",
       "tts_fa": "سلام! تا میدون ولیعصر چند تومنه؟"
      },
      {
-      "nome": "Ranande",
+      "nome": "Francesco",
       "genere": "maschile",
       "finglish": "salaam, befarmayid! bist hezaar toman.",
       "italiano": "Ciao, prego, salite! Ventimila toman.",
@@ -5879,15 +5879,15 @@
       "registro": "formale"
      },
      {
-      "nome": "Ranande",
+      "nome": "Francesco",
       "genere": "maschile",
       "finglish": "injaa raast beram yaa chap?",
       "italiano": "Qui vado a destra o a sinistra?",
       "tts_fa": "اینجا راست برم یا چپ؟"
      },
      {
-      "nome": "Francesco",
-      "genere": "maschile",
+      "nome": "Elham",
+      "genere": "femminile",
       "finglish": "raast, ba'd mostaghim. oonjaa negah daarid.",
       "italiano": "A destra, poi dritto. Fermatevi là.",
       "tts_fa": "راست، بعد مستقیم. اونجا نگه دارید.",
@@ -5903,22 +5903,22 @@
     ],
     "scelte": [
      {
-      "situazione_it": "Il taxi si ferma e il Ranande ti guarda dallo specchietto.",
+      "situazione_it": "Il taxi si ferma e Francesco ti guarda dallo specchietto.",
       "battuta": {
-       "nome": "Ranande",
+       "nome": "Francesco",
        "genere": "maschile",
-       "finglish": "salaam! kojaa mirid?",
-       "italiano": "Ciao! Dove andate?",
-       "tts_fa": "سلام! کجا می‌رید؟"
+       "finglish": "salaam! kojaa miri?",
+       "italiano": "Ciao! Dove vai?",
+       "tts_fa": "سلام! کجا می‌ری؟"
       },
       "opzioni": [
        {
-        "finglish": "salaam! taa meydoon-e Valiasr mirim. chand tomane?",
+        "finglish": "salaam! taa meydoon-e Valiasr miram. chand tomane?",
         "italiano": "Ciao! Andiamo a piazza Valiasr. Quanti toman sono?",
         "nota_it": "Perfetta: destinazione con taa e tariffa chiesta prima di partire.",
-        "tts_fa": "سلام! تا میدون ولیعصر می‌ریم. چند تومنه؟",
+        "tts_fa": "سلام! تا میدون ولیعصر می‌رم. چند تومنه؟",
         "reazione": {
-         "nome": "Ranande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "befarmayid, bist hezaar toman.",
          "italiano": "Prego, salite: ventimila toman.",
@@ -5928,10 +5928,10 @@
        {
         "finglish": "meydoon.",
         "italiano": "La piazza.",
-        "nota_it": "Una parola sola: il tassista capisce, ma aggiungi taa... mirim e suona già farsi vero.",
+        "nota_it": "Una parola sola: Francesco capisce, ma aggiungi taa... miram e suona già farsi vero.",
         "tts_fa": "میدون.",
         "reazione": {
-         "nome": "Ranande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "kodoom meydoon? Valiasr?",
          "italiano": "Quale piazza? Valiasr?",
@@ -5942,7 +5942,7 @@
        {
         "finglish": "man khaste-am, chaai mikhaam.",
         "italiano": "Sono stanco, voglio un tè.",
-        "nota_it": "Verissimo, ma non è una destinazione: il Ranande resta fermo in mezzo al traffico.",
+        "nota_it": "Verissimo, ma non è una destinazione: Francesco resta fermo in mezzo al traffico.",
         "tts_fa": "من خسته‌ام، چایی می‌خوام.",
         "reazione": {
          "nome": "Elham",
@@ -5957,7 +5957,7 @@
      {
       "situazione_it": "Siete quasi arrivati: vedi la piazza e vuoi scendere proprio lì.",
       "battuta": {
-       "nome": "Ranande",
+       "nome": "Francesco",
        "genere": "maschile",
        "finglish": "injaa negah daaram yaa oonjaa?",
        "italiano": "Mi fermo qui o là?",
@@ -5970,7 +5970,7 @@
         "nota_it": "Completa e gentile: haminjaa (proprio qui), negah daarid, peyaade misham.",
         "tts_fa": "همین‌جا نگه دارید، لطفاً. پیاده می‌شم، مرسی.",
         "reazione": {
-         "nome": "Ranande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "chashm! khodaahaafez, be salaamat.",
          "italiano": "Certo! Arrivederci, stammi bene.",
@@ -5996,7 +5996,7 @@
         "nota_it": "Svolta improvvisa lontano dalla piazza: raast è destra, chap è sinistra.",
         "tts_fa": "چپ، چپ!",
         "reazione": {
-         "nome": "Ranande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "chap? meydoon raast-e!",
          "italiano": "A sinistra? La piazza è a destra!",
@@ -6140,7 +6140,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Ascolta il tassista e scegli il significato",
+       "consegna_it": "Ascolta Francesco e scegli il significato",
        "finglish": "kojaa mirid?",
        "opzioni": [
         "Quanto costa?",
@@ -6232,7 +6232,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Il tassista chiede la direzione: ascolta e scegli la risposta",
+       "consegna_it": "Francesco chiede la direzione: ascolta e scegli la risposta",
        "finglish": "raast beram yaa chap?",
        "opzioni": [
         "mostaghim berid, lotfan",
@@ -6311,7 +6311,7 @@
     "intro_it": "Ieri il ghahve, oggi i numeri: Elham e Francesco sono al mercato tra mele e spezie, e il prezzo si tratta con un sorriso. Conta fino a dieci e prova a chiedere uno sconto.",
     "missione_it": "Obiettivo: chiedi il prezzo delle mele, di' che è un po' caro e compra un chilo pagando hasht hezaar toman.",
     "obiettivo_it": "Contare da 1 a 10, chiedere un prezzo e trattare gentilmente al mercato.",
-    "scena_it": "Un banco di frutta al mercato di Teheran: Elham e Francesco davanti a una montagna di mele, il Forushande (venditore) dietro la bilancia.",
+    "scena_it": "Un banco di frutta al mercato di Teheran: Elham compra le mele e Francesco, per provare la scena, fa il venditore dietro la bilancia.",
     "formato": "scelte",
     "ritmo": "normale",
     "dialogo": [
@@ -6323,11 +6323,11 @@
       "tts_fa": "سلام! این سیب چنده؟"
      },
      {
-      "nome": "Forushande",
+      "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "salaam, khosh oomadid! yek kilo dah hezaar tomane.",
-      "italiano": "Ciao, benvenuti! Un chilo costa diecimila toman.",
-      "tts_fa": "سلام، خوش اومدید! یه کیلو ده هزار تومنه.",
+      "finglish": "salaam, khosh umadi! yek kilo dah hezaar tomane.",
+      "italiano": "Ciao, benvenuta! Un chilo costa diecimila toman.",
+      "tts_fa": "سلام، خوش اومدی! یک کیلو ده هزار تومنه.",
       "registro": "formale"
      },
      {
@@ -6339,18 +6339,18 @@
       "registro": "informale"
      },
      {
-      "nome": "Francesco",
-      "genere": "maschile",
-      "finglish": "arzoontar mishe? yek kilo mikhaaim.",
-      "italiano": "Si può fare meno? Ne vorremmo un chilo.",
-      "tts_fa": "ارزون‌تر می‌شه؟ یه کیلو می‌خوایم."
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "arzoontar mishe? yek kilo mikhaam.",
+      "italiano": "Si può fare meno? Ne vorrei un chilo.",
+      "tts_fa": "ارزون‌تر می‌شه؟ یک کیلو می‌خوام."
      },
      {
-      "nome": "Forushande",
+      "nome": "Francesco",
       "genere": "maschile",
-      "finglish": "baashe, baraye shomaa hasht hezaar toman.",
-      "italiano": "Va bene, per voi ottomila toman.",
-      "tts_fa": "باشه، برای شما هشت هزار تومن.",
+      "finglish": "baashe, baraye to hasht hezaar toman.",
+      "italiano": "Va bene, per te ottomila toman.",
+      "tts_fa": "باشه، برای تو هشت هزار تومن.",
       "registro": "formale"
      },
      {
@@ -6364,13 +6364,13 @@
     ],
     "scelte": [
      {
-      "situazione_it": "Sei davanti al banco delle mele: vuoi sapere il prezzo di un chilo.",
+      "situazione_it": "Sei davanti al banco delle mele di Francesco: vuoi sapere il prezzo di un chilo.",
       "battuta": {
-       "nome": "Forushande",
+       "nome": "Francesco",
        "genere": "maschile",
-       "finglish": "salaam, khosh oomadid! sib mikhaaid?",
-       "italiano": "Ciao, benvenuti! Volete delle mele?",
-       "tts_fa": "سلام، خوش اومدید! سیب می‌خواید؟"
+       "finglish": "salaam, khosh umadi! sib mikhaai?",
+       "italiano": "Ciao, benvenuta! Vuoi delle mele?",
+       "tts_fa": "سلام، خوش اومدی! سیب می‌خوای؟"
       },
       "opzioni": [
        {
@@ -6379,7 +6379,7 @@
         "nota_it": "Perfetta: saluti, quantità e chand tomane per il prezzo.",
         "tts_fa": "سلام! یه کیلو سیب چند تومنه؟",
         "reazione": {
-         "nome": "Forushande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "yek kilo dah hezaar tomane.",
          "italiano": "Un chilo costa diecimila toman.",
@@ -6392,7 +6392,7 @@
         "nota_it": "Si capisce, ma è secca: aggiungi salaam, la quantità e lotfan.",
         "tts_fa": "سیب می‌خوام.",
         "reazione": {
-         "nome": "Forushande",
+         "nome": "Francesco",
          "genere": "maschile",
          "finglish": "chand kilo? yek kilo yaa nim kilo?",
          "italiano": "Quanti chili? Un chilo o mezzo chilo?",
@@ -6416,9 +6416,9 @@
       ]
      },
      {
-      "situazione_it": "Il venditore dice dah hezaar toman: ti sembra caro, ma vuoi restare gentile.",
+      "situazione_it": "Francesco dice dah hezaar toman: ti sembra caro, ma vuoi restare gentile.",
       "battuta": {
-       "nome": "Forushande",
+       "nome": "Francesco",
        "genere": "maschile",
        "finglish": "yek kilo dah hezaar tomane.",
        "italiano": "Un chilo costa diecimila toman.",
@@ -6431,11 +6431,11 @@
         "nota_it": "La trattativa gentile: yek kam (un po') ammorbidisce, arzoontar mishe? apre lo sconto.",
         "tts_fa": "یکم گرونه، ارزون‌تر می‌شه؟",
         "reazione": {
-         "nome": "Forushande",
+         "nome": "Francesco",
          "genere": "maschile",
-         "finglish": "baashe, baraye shomaa hasht hezaar.",
-         "italiano": "Va bene, per voi ottomila.",
-         "tts_fa": "باشه، برای شما هشت هزار."
+         "finglish": "baashe, baraye to hasht hezaar.",
+         "italiano": "Va bene, per te ottomila.",
+         "tts_fa": "باشه، برای تو هشت هزار."
         }
        },
        {
@@ -6444,11 +6444,11 @@
         "nota_it": "Corretto, ma scappi subito: al mercato trattare è parte del gioco.",
         "tts_fa": "نه، نمی‌خوام. خداحافظ!",
         "reazione": {
-         "nome": "Forushande",
+         "nome": "Francesco",
          "genere": "maschile",
-         "finglish": "sabr konid! arzoontar midaam.",
-         "italiano": "Aspettate! Ve le do a meno.",
-         "tts_fa": "صبر کنید! ارزون‌تر می‌دم."
+         "finglish": "sabr kon! arzoontar midaam.",
+         "italiano": "Aspetta! Te lo do a meno.",
+         "tts_fa": "صبر کن! ارزون‌تر می‌دم."
         },
         "accettabile": true
        },
@@ -6458,8 +6458,8 @@
         "nota_it": "Hai appena detto che è regalato: nessuno sconto in arrivo. arzoone = economico, geroone = caro.",
         "tts_fa": "خیلی ارزونه، مرسی!",
         "reazione": {
-         "nome": "Francesco",
-         "genere": "maschile",
+         "nome": "Elham",
+         "genere": "femminile",
          "finglish": "arzoone? dah hezaar geroone!",
          "italiano": "Economico? Diecimila è caro!",
          "tts_fa": "ارزونه؟ ده هزار گرونه!"
@@ -6622,7 +6622,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Ascolta il venditore e scegli il significato",
+       "consegna_it": "Ascolta Francesco e scegli il significato",
        "finglish": "yek kilo dah hezaar tomane.",
        "opzioni": [
         "Mezzo chilo costa diecimila toman",
@@ -6685,7 +6685,7 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Il venditore dice il prezzo: ascolta e scegli la risposta gentile per trattare",
+       "consegna_it": "Francesco dice il prezzo: ascolta e scegli la risposta gentile per trattare",
        "finglish": "dah hezaar toman.",
        "opzioni": [
         "kheyli arzoone, merci!",
@@ -6764,7 +6764,7 @@
     "intro_it": "Ieri i saluti, oggi si entra davvero in scena: Elham e Francesco sono al bar, un po' stanchi e con sete. Devi ordinare per loro — e stavolta quel ghahve deve uscire con la v sonora e il ro al posto giusto.",
     "missione_it": "Obiettivo: ordina un ghahve per Francesco e un chaai per Elham, di' cosa ti piace di più e chiedi il conto senza passare all'inglese.",
     "obiettivo_it": "Ordinare da bere, dire cosa ti piace molto o poco e chiedere il conto.",
-    "scena_it": "Un piccolo bar a Teheran, la mattina: Elham e Francesco al bancone, Omid il barista dietro la macchina del caffè.",
+    "scena_it": "Un piccolo bar a Teheran, la mattina: Elham e Francesco al bancone. Elham offre da bere e non vuole farsi pagare il conto.",
     "formato": "scelte",
     "ritmo": "normale",
     "dialogo": [
@@ -6800,11 +6800,11 @@
       "registro": "informale"
      },
      {
-      "nome": "Omid",
-      "genere": "maschile",
-      "finglish": "salaam, khosh umadid! ghahve baa shir yaa bedoon-e shir?",
-      "italiano": "Ciao, benvenuti! Caffè con latte o senza latte?",
-      "tts_fa": "سلام، خوش اومدید! قهوه با شیر یا بدون شیر؟"
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "khosh umadi! ghahve baa shir yaa bedoon-e shir?",
+      "italiano": "Benvenuto! Caffè con latte o senza latte?",
+      "tts_fa": "خوش اومدی! قهوه با شیر یا بدون شیر؟"
      },
      {
       "nome": "Francesco",
@@ -6823,30 +6823,30 @@
       "registro": "informale"
      },
      {
-      "nome": "Omid",
-      "genere": "maschile",
-      "finglish": "chashm! yek ghahve, yek chaai. aab ham mikhaaid?",
-      "italiano": "Certo! Un caffè, un tè. Volete anche acqua?",
-      "tts_fa": "چشم! یه قهوه، یه چایی. آب هم می‌خواید؟",
-      "registro": "formale"
-     },
-     {
       "nome": "Elham",
       "genere": "femminile",
+      "finglish": "chashm! yek ghahve, yek chaai. aab ham mikhaai?",
+      "italiano": "Certo! Un caffè, un tè. Vuoi anche acqua?",
+      "tts_fa": "چشم! یه قهوه، یه چایی. آب هم می‌خوای؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
       "finglish": "bale, merci. hesaab chande?",
-      "italiano": "Sì, grazie. Quant'è il conto?",
+      "italiano": "Sì, grazie. Quant’è il conto?",
       "tts_fa": "بله، مرسی. حساب چنده؟"
      }
     ],
     "scelte": [
      {
-      "situazione_it": "Omid il barista vi accoglie al bancone e chiede cosa prendete.",
+      "situazione_it": "Elham ti accoglie al bancone e chiede cosa prendi.",
       "battuta": {
-       "nome": "Omid",
-       "genere": "maschile",
-       "finglish": "salaam, khosh umadid! chaai mikhaaid yaa ghahve?",
-       "italiano": "Ciao, benvenuti! Volete tè o caffè?",
-       "tts_fa": "سلام، خوش اومدید! چایی می‌خواید یا قهوه؟"
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "salaam, khosh umadi! chaai mikhaai yaa ghahve?",
+       "italiano": "Ciao, benvenuto! Vuoi tè o caffè?",
+       "tts_fa": "سلام، خوش اومدی! چایی می‌خوای یا قهوه؟"
       },
       "opzioni": [
        {
@@ -6855,8 +6855,8 @@
         "nota_it": "Perfetta: ro dopo ghahve, kheyli prima di doost daaram, lotfan che ammorbidisce.",
         "tts_fa": "من قهوه رو خیلی دوست دارم: یه قهوه می‌خوام، لطفاً.",
         "reazione": {
-         "nome": "Omid",
-         "genere": "maschile",
+         "nome": "Elham",
+         "genere": "femminile",
          "finglish": "chashm! baa shir yaa bedoon-e shir?",
          "italiano": "Certo! Con latte o senza latte?",
          "tts_fa": "چشم! با شیر یا بدون شیر؟"
@@ -6868,8 +6868,8 @@
         "nota_it": "Si capisce, ma è secca: aggiungi yek (uno) e lotfan (per favore) e suona subito gentile.",
         "tts_fa": "قهوه می‌خوام.",
         "reazione": {
-         "nome": "Omid",
-         "genere": "maschile",
+         "nome": "Elham",
+         "genere": "femminile",
          "finglish": "baashe... baa shir?",
          "italiano": "Va bene... con latte?",
          "tts_fa": "باشه... با شیر؟"
@@ -6944,23 +6944,23 @@
       ]
      },
      {
-      "situazione_it": "È il momento del conto, ma Omid sorride e scuote la testa.",
+      "situazione_it": "È il momento del conto, ma Elham sorride e scuote la testa.",
       "battuta": {
-       "nome": "Omid",
-       "genere": "maschile",
-       "finglish": "hesaab baa man: mehmoone manid!",
-       "italiano": "Il conto è mio: siete miei ospiti!",
-       "tts_fa": "حساب با من: مهمون منید!"
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "hesaab baa man: mehmoone mani!",
+       "italiano": "Il conto è mio: sei mio ospite!",
+       "tts_fa": "حساب با من: مهمون منی!"
       },
       "opzioni": [
        {
         "finglish": "merci, kheyli lotf daari!",
         "italiano": "Grazie, sei molto gentile!",
-        "nota_it": "hesaab baa man è taarof: Omid vi dichiara suoi ospiti. Accettare ringraziando — kheyli lotf daari, sei molto gentile — è la mossa giusta; insistere a pagare riapre la battaglia del taarof.",
+        "nota_it": "hesaab baa man è taarof: Elham ti dichiara suo ospite. Accettare ringraziando — kheyli lotf daari, sei molto gentile — è la mossa giusta; insistere a pagare riapre la battaglia del taarof.",
         "tts_fa": "مرسی، خیلی لطف داری!",
         "reazione": {
-         "nome": "Omid",
-         "genere": "maschile",
+         "nome": "Elham",
+         "genere": "femminile",
          "finglish": "ghaabeli nadaare, noosh-e joon!",
          "italiano": "Figurati, salute!",
          "tts_fa": "قابلی نداره، نوش جون!"
@@ -6969,11 +6969,11 @@
        {
         "finglish": "na, man hesaab ro midaam!",
         "italiano": "No, il conto lo pago io!",
-        "nota_it": "Parte la battaglia del taarof: generoso, ma Omid non mollerà facilmente.",
+        "nota_it": "Parte la battaglia del taarof: generoso, ma Elham non mollerà facilmente.",
         "tts_fa": "نه، من حساب رو می‌دم!",
         "reazione": {
-         "nome": "Omid",
-         "genere": "maschile",
+         "nome": "Elham",
+         "genere": "femminile",
          "finglish": "emrooz mehmoone mani, fardaa to!",
          "italiano": "Oggi sei mio ospite, domani tu!",
          "tts_fa": "امروز مهمون منی، فردا تو!"
@@ -6983,14 +6983,14 @@
        {
         "finglish": "hesaab chande?",
         "italiano": "Quant'è il conto?",
-        "nota_it": "Insisti a pagare dopo che ti ha detto che siete ospiti: Elham ti salva.",
+        "nota_it": "Insisti a pagare dopo che Elham ti ha detto che sei suo ospite: lei ti richiama al taarof.",
         "tts_fa": "حساب چنده؟",
         "reazione": {
          "nome": "Elham",
          "genere": "femminile",
-         "finglish": "Omid goft mehmoone maast, begu merci!",
-         "italiano": "Omid ha detto che siamo suoi ospiti, di' grazie!",
-         "tts_fa": "امید گفت مهمون ماست، بگو مرسی!"
+         "finglish": "mehmoone mani, begu merci!",
+         "italiano": "Sei mio ospite, di’ grazie!",
+         "tts_fa": "مهمون منی، بگو مرسی!"
         }
        }
       ]
@@ -7124,7 +7124,7 @@
      "nota_it": "Te la dicono quando bevi o mangi qualcosa di buono; rispondi merci. Letteralmente: che ti nutra l'anima.",
      "tts_fa": "نوش جون!"
     },
-    "cliffhanger_it": "Domani: Omid dice «mehmoone mani» e non vuole farsi pagare. Come si risponde a tanta gentilezza?",
+    "cliffhanger_it": "Domani: Elham dice «mehmoone mani» e non vuole farsi pagare. Come si risponde a tanta gentilezza?",
     "quiz": {
      "mattina": [
       {
@@ -7240,8 +7240,8 @@
       },
       {
        "tipo": "listen_choice",
-       "consegna_it": "Omid chiede cosa prendi: ascolta e scegli la risposta",
-       "finglish": "chaai mikhaaid yaa ghahve?",
+       "consegna_it": "Elham chiede cosa prendi: ascolta e scegli la risposta",
+       "finglish": "chaai mikhaai yaa ghahve?",
        "opzioni": [
         "man khaste-am",
         "hesaab chande?",
@@ -7250,10 +7250,10 @@
        ],
        "risposta": "yek ghahve mikhaam, lotfan",
        "accettate": [],
-       "spiegazione_it": "mikhaaid è il Lei cortese di Omid e yaa vuol dire «o»: alla sua domanda si ordina con yek (uno) + mikhaam (voglio), e lotfan ammorbidisce la richiesta.",
-       "tts_fa": "چایی می‌خواید یا قهوه؟",
-       "voce": "maschile",
-       "finglish_it": "Vuole tè o caffè?"
+       "spiegazione_it": "mikhaai è il tu di Elham e yaa vuol dire «o»: alla sua domanda si ordina con yek (uno) + mikhaam (voglio), e lotfan ammorbidisce la richiesta.",
+       "tts_fa": "چایی می‌خوای یا قهوه؟",
+       "voce": "femminile",
+       "finglish_it": "Vuoi tè o caffè?"
       },
       {
        "tipo": "choice",
@@ -10440,7 +10440,7 @@
    "saved": false,
    "lastSeenDate": "",
    "registro": "informale",
-   "nota_registro": "Dastet a un amico che ha cucinato; dastetun a Maman, ospiti, persone più grandi: è il grazie di rispetto.",
+   "nota_registro": "Dastet a un amico che ha cucinato; dastetun a chi cucina, ospiti, persone più grandi: è il grazie di rispetto.",
    "variante": {
     "registro": "formale",
     "finglish": "dastetun dard nakone",
@@ -11086,7 +11086,7 @@
    "saved": false,
    "lastSeenDate": "",
    "registro": "informale",
-   "nota_registro": "Dastet a un amico che ha cucinato; dastetun a Maman, ospiti, persone più grandi: è il grazie di rispetto.",
+   "nota_registro": "Dastet a un amico che ha cucinato; dastetun a chi cucina, ospiti, persone più grandi: è il grazie di rispetto.",
    "variante": {
     "registro": "formale",
     "finglish": "dastetun dard nakone",
@@ -12918,13 +12918,10 @@
   "maadaram-e": "è mia madre",
   "maadaret": "tua madre",
   "maaman": "mamma",
-  "maast": "è nostro (ospite)",
-  "maman": "mamma",
   "mamnunam": "grazie (molto)",
   "man": "io",
   "manam": "anch'io",
-  "mani": "sei mio…",
-  "manid": "siete miei…",
+  "mani": "sei mio ospite",
   "mehmaan": "ospite (formale)",
   "mehmaan-e": "ospite di",
   "mehmoone": "ospite di",
@@ -12968,6 +12965,7 @@
   "mipazam": "cucino",
   "mipazi": "cucini",
   "miraam": "vado",
+  "miram": "vado",
   "miravam": "vado (formale)",
   "miravid": "andate (formale)",
   "miri": "vai",
@@ -13020,7 +13018,6 @@
   "nowruz-e": "Nowruz a…",
   "nowruze": "è Nowruz",
   "o": "e",
-  "omid": "Omid (nome) / speranza",
   "oomadam": "sono arrivato/a",
   "oomadi": "sei arrivato/a",
   "oomadid": "siete arrivati / benvenuti",
@@ -13112,6 +13109,7 @@
   "tomane": "è … toman (costa)",
   "tu": "dentro",
   "tulani-e": "è lungo",
+  "umadi": "sei venuto/a (khosh umadi = benvenuto/a)",
   "umadid": "benvenuti",
   "un": "quello",
   "unjaa": "lì / là",

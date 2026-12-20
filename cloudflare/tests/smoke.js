@@ -5,7 +5,7 @@
 import { onRequestGet as stateGet, onRequest as stateAny } from '../functions/api/state.js';
 import { onRequestPost as progressPost, onRequest as progressAny } from '../functions/api/progress.js';
 import { onRequest as authAny } from '../functions/api/auth.js';
-import { cleanupInactive } from '../functions/_auth.js';
+import { cleanupInactive, mergeProgress } from '../functions/_auth.js';
 import { onRequest as pushAny } from '../functions/api/push.js';
 import { onRequest as notifyAny } from '../functions/api/notify.js';
 import { doneToday, romeToday, encryptPushPayload, vapidJwt,
@@ -179,7 +179,7 @@ async function main() {
   let r = await stateGet({ env: {} });
   let s = await r.json();
   check('state senza KV -> 200 ok', r.status === 200 && s.ok);
-  check('state seedVersion 15', s.seedVersion === 15, `v=${s.seedVersion}`);
+  check('state seedVersion 16', s.seedVersion === 16, `v=${s.seedVersion}`);
   check('state ospite: 18 anteprime lezione', s.lessons.length === 18 && s.guest === true, `n=${s.lessons.length}`);
   check('state kvConfigured false, kvProgress null', s.kvConfigured === false && s.kvProgress === null);
   check('state ospite: niente contenuto giocabile (frasi/audio/dialoghi)',
@@ -458,7 +458,33 @@ async function main() {
   const older = { xp: 10, phrases: [], updatedAt: '2026-12-19T00:00:00.000Z' };
   r = await progressPost({ request: authReq('/api/progress', { progress: older }, { Cookie: cookie1 }), env: envA });
   s = await r.json();
-  check('progress account più vecchio rifiutato', s.stored === false && !!s.serverUpdatedAt);
+  // v3.21: un salvataggio vecchio/fresco non cancella più niente:
+  // merge monotono, XP e completamenti restano quelli massimi.
+  check('v3.21 progress vecchio merge monotono (niente regressione)',
+    s.stored === true && s.merged === true);
+  r = await stateGet({ request: authReq('/api/state', undefined, { Cookie: cookie1 }), env: envA });
+  s = await r.json();
+  check('v3.21 XP intatto dopo salvataggio vecchio', s.kvProgress.xp === 123);
+  const doneProg = { xp: 200, streak: 3, seedVersion: 15,
+    updatedAt: '2026-12-20T10:00:00.000Z', lastLessonDate: '2026-12-20',
+    lessons: { '2026-12-16': { lessonDone: true, storyDone: true, plays: 1, storyPlays: 1, best: 90 } },
+    phrases: [{ finglish: 'yek ghahve mikhaam, lotfan', box: 2, seen: 4, correct: 3, wrong: 1, reps: 4, saved: true }] };
+  const staleFresh = { xp: 0, streak: 0, seedVersion: 16,
+    updatedAt: '2026-12-20T11:00:00.000Z', lastLessonDate: '',
+    lessons: {}, phrases: [{ finglish: 'yek ghahve mikhaam, lotfan', box: 0, seen: 0, correct: 0, wrong: 0, reps: 0, saved: false }] };
+  const merged1 = mergeProgress(doneProg, staleFresh);
+  const merged2 = mergeProgress(staleFresh, doneProg);
+  check('v3.21 mergeProgress: seedVersion bump + fresco non perde progressi',
+    [merged1, merged2].every(m => m.xp === 200 && m.streak === 3 &&
+      m.seedVersion === 16 && m.lastLessonDate === '2026-12-20' &&
+      m.lessons['2026-12-16'].lessonDone && m.lessons['2026-12-16'].storyDone &&
+      m.phrases[0].box === 2 && m.phrases[0].seen === 4 && m.phrases[0].saved));
+  const newerDone = { ...staleFresh, xp: 220,
+    lessons: { '2026-12-17': { lessonDone: true, plays: 1, best: 80 } } };
+  const merged3 = mergeProgress(doneProg, newerDone);
+  check('v3.21 mergeProgress: completamenti di client diversi si uniscono',
+    merged3.xp === 220 && merged3.lessons['2026-12-16'].storyDone &&
+    merged3.lessons['2026-12-17'].lessonDone);
 
   r = await authAny({ request: authReq('/api/auth/login',
     { ...goodBody, password: 'sbagliata123' }), env: envA });

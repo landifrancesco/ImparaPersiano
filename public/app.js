@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.20 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.21 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -46,6 +46,7 @@ let session = null;    // lezione/storia in corso
 let AUTH = { user: null, sitekey: null }; // account (v1.7); v1.8: ospite = landing, lezioni bloccate
 let authMode = 'accedi', authToken = null, authFormAt = 0, turnstileWidget = null, legacyIdentifier = '';
 let review = null;     // sessione ripasso
+let progressLoadFailed = false; // v3.21: lettura progressi fallita -> mai salvare sopra
 
 const todayStr = () => {
   const d = new Date();
@@ -392,12 +393,17 @@ function migrateLessons() {
     const keys = Object.keys(slots || {});
     if (!keys.length) continue;
     const cur = P.lessons[date] || {};
+    // v3.21: preserva ogni campo esistente (skip compresi): la
+    // migrazione aggiunge, non cancella mai progressi.
     P.lessons[date] = {
+      ...cur,
       lessonDone: true,
       storyDone: cur.storyDone || keys.includes('sera') || keys.length >= 2,
       plays: cur.plays || 0, storyPlays: cur.storyPlays || 0,
       best: cur.best || null,
     };
+    delete P.lessons[date].lessonSkipped;
+    if (P.lessons[date].storyDone) delete P.lessons[date].storySkipped;
   }
 }
 /* Pulizia progressi server: Francesco (non il vecchio nome). Le nuove
@@ -446,28 +452,52 @@ function mergeSeed() {
   for (const p of S.phrases) {
     if (!have.has(normalize(p.finglish))) P.phrases.push(freshCard(p));
   }
-  P.seedVersion = S.seedVersion;
+  // v3.21: aggiornamento seed additivo: nuove carte aggiunte, lezioni
+  // completate/XP/serie mai toccati (chiave stabile = data lezione).
+  P.seedVersion = Math.max(P.seedVersion || 0, S.seedVersion || 0);
 }
 function loadProgress() {
   // Solo progressi server dell'account; il vecchio localStorage da ospite
   // non viene letto né migrato.
   try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  // v3.21: loggato ma progressi non letti per errore server != account
+  // nuovo. In quel caso niente salvataggi: un progresso fresco non deve
+  // mai sovrascrivere quello vero su D1.
+  progressLoadFailed = !!(AUTH.user && !AUTH.user.migrationRequired &&
+    !S.kvProgress && S.kvError);
   P = (AUTH.user && !AUTH.user.migrationRequired && S.kvProgress)
     ? S.kvProgress : freshProgress();
   mergeSeed();
 }
 let saveTimer = null;
-function saveProgress(sync = true) {
+function postProgress() {
+  saveTimer = null;
+  fetch('/api/progress', { method: 'POST', headers: {'Content-Type':'application/json'},
+    body: JSON.stringify({ progress: P }) }).catch(() => {});
+}
+function saveProgress(sync = true, immediate = false) {
   if (!AUTH.user || AUTH.user.migrationRequired) return; // ospite: niente salvato
+  if (progressLoadFailed) return; // v3.21: mai scrivere sopra progressi non letti
   if (sync) P.updatedAt = new Date().toISOString();
   try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch (e) {}
   if (!sync) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    fetch('/api/progress', { method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({ progress: P }) }).catch(() => {});
-  }, 600);
+  // v3.21: fine lezione/storia salva SUBITO (niente finestra debounce in
+  // cui chiudere/ricaricare perdeva il completamento).
+  if (immediate) { postProgress(); return; }
+  saveTimer = setTimeout(postProgress, 600);
 }
+/* v3.21: flush del salvataggio in attesa quando la pagina si chiude o
+   va in background, così l'ultimo progresso non resta nel timer. */
+function flushProgress() {
+  if (saveTimer && AUTH.user && !progressLoadFailed) {
+    clearTimeout(saveTimer); postProgress();
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') flushProgress();
+});
+window.addEventListener('pagehide', flushProgress);
 function clearLocalProgress() {
   try { localStorage.removeItem(LS_KEY); } catch (e) {}
   P = freshProgress();
@@ -525,7 +555,7 @@ function skipNode(type, date) {
   if (type === 'lesson') rec.lessonSkipped = true;
   else rec.storySkipped = true;
   P.lessons[date] = rec;
-  saveProgress(); // niente XP, niente lastLessonDate/streak
+  saveProgress(true, true); // niente XP, niente lastLessonDate/streak
   toast((type === 'lesson' ? 'Lezione saltata' : 'Storia saltata') +
     ' ⏭️ Puoi farla quando vuoi toccando lo step.');
   render();
@@ -1611,14 +1641,14 @@ function finishSession() {
   P.lastLessonDate = todayStr();
   addXp(gained);
   touchStudyDay();
-  saveProgress();
+  saveProgress(true, true); // v3.21: completamento salvato subito, no debounce
   session = null;
   resetSheetState();
   playFeedback('complete'); // v3.5: piccolo jingle morbido
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=320" alt="" width="96" height="96">
+    <img src="/logo.svg?v=321" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2164,6 +2194,8 @@ function bindAccount() {
         }
       } catch (e) {}
       if (S.guest) { location.reload(); return; } // stato completo non arrivato: riparti pulito
+      // v3.21: errore lettura progressi -> non salvare un fresco sopra
+      progressLoadFailed = !serverProgress && !!S.kvError;
       P = serverProgress || freshProgress();
       mergeSeed(); saveProgress();
       toast(endpoint === 'register' ? 'Account creato. Lezioni sbloccate!' : 'Bentornato!');
@@ -2337,7 +2369,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=320" alt="" width="88" height="88">
+    <img src="/logo.svg?v=321" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2377,7 +2409,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=320" alt="" width="90" height="90">
+      <img src="/logo.svg?v=321" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();
