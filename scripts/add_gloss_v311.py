@@ -234,6 +234,17 @@ GLOSS = {
  'naraahat': 'triste / preoccupato', 'benushim': 'beviamo (formale)',
  'age': 'se', 'agar': 'se (formale)', 'esteraahat': 'riposo',
  'ostaad': 'professore', 'khaste': 'stanco/a',
+ # giorno 19: Shab-e Yalda
+ 'deraaztarin': 'il più lungo', 'saal': 'anno', 'saale': "è … dell'anno",
+ 'hendevune': 'anguria', 'hendevaane': 'anguria (formale)', 'ru-ye': 'sopra',
+ 'sofreh-st': 'è sulla sofreh', 'gozaashtam': 'ho messo',
+ 'aajil': 'ajil (frutta secca e noci)', 'bokhorid': 'mangiate / mangi (Lei)',
+ 'zemestaan': 'inverno', 'divaan-e': 'Divan (libro di poesie) di',
+ 'yaldaat': 'la tua Yalda', 'yaldaa-ye': 'Yalda di', 'yaldaa-st': 'è Yalda',
+ 'mikhaabim': 'dormiamo', 'mikhaabam': 'dormo', 'mikhunim': 'leggiamo',
+ 'mikhaanim': 'leggiamo (formale)', 'hast': "c'è / è",
+ 'migirim': 'prendiamo / facciamo', 'begim': 'diciamo', 'rasmi-e': 'è formale',
+ 'haafez': 'Hafez (poeta)', 'miram': 'vado', 'umadi': 'sei arrivato/a',
 }
 
 def tokens(seed):

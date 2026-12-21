@@ -39,7 +39,8 @@ async function main() {
     check('XP migrati = 50', s.stats.xp === 50, `xp=${s.stats.xp}`);
     check('streak migrata = 1', s.stats.streak === 1);
     check('mazzo ampliato dalle vecchie lezioni (>=140 frasi)', s.phrases.length >= 140, `n=${s.phrases.length}`);
-    check('18 lezioni (giorni 1-18)', s.lessons.length === 18 && s.lessons[0].date === '2027-01-01');
+    check('19 lezioni (giorni 1-19, Yalda giorno 19)', s.lessons.length === 19 && s.lessons[0].date === '2027-01-02' &&
+      s.lessons.some(l => l.dayNumber === 19 && /Yalda/.test(l.topic)));
     check('tentativi legacy 15 dic conservati per migrazione', (s.attemptsByDate['2026-12-15'] || []).length === 2);
     check('serbatoio esercizi legacy presente nel seed', Object.values(s.lessons[0].content.quiz).flat().length >= 12);
     check('topic nuovi presenti', ['Numeri','Taxi','Famiglia','Nowruz','Devo','Ospiti'].every(k => s.lessons.some(l => l.topic.includes(k))));
@@ -116,8 +117,8 @@ async function main() {
     const cssText0 = fs.readFileSync(path.join(ROOT, 'public/style.css'), 'utf8');
     const landingJs0 = appJsText.slice(appJsText.indexOf('function viewLanding'), appJsText.indexOf('function viewPercorso'));
     check('percorso Duolingo in app.js', ['Percorso','INIZIA','Unità 1','Ripasso','Profilo','confetti'].every(k => appJsText.includes(k) || html.includes(k)));
-    check('versione v3.22 una sola volta (footer home)', (html.match(/v3.22/g) || []).length === 1 &&
-      html.includes('?v=322') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
+    check('versione v3.23 una sola volta (footer home)', (html.match(/v3.23/g) || []).length === 1 &&
+      html.includes('?v=323') && !appJsText.includes('>v2.8<') && !appJsText.includes('>v2.4<'));
     check('header ospite: UN bottone lapis Accedi / Registrati', appJsText.includes('btn lapis header-auth') &&
       appJsText.includes('data-go-auth="accedi">Accedi / Registrati</button>') &&
       !appJsText.includes('header-login') && !appJsText.includes('header-register') &&
@@ -384,7 +385,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       // scelte Storia accettabili marcate nei dati e accettate
       const accettabili = seed.lessons.flatMap(l => (l.content.scelte || [])
         .flatMap(sc => sc.opzioni.filter(o => o.accettabile)));
-      if (accettabili.length !== 25) return false;
+      if (accettabili.length !== 27) return false;
       const story = ctx.__st(d2);
       const reply = story.find(e => e.acceptedAnswers && e.acceptedAnswers.length);
       if (!reply || !ctx.__acc(reply, reply.acceptedAnswers[0])) return false;
@@ -403,7 +404,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
     check('cultura persiana nelle nuove lezioni', ['Nowruz','haft-sin','Yalda','taarof','Hafez'].every(k => JSON.stringify(s.lessons).includes(k)));
     check('carte con registro/varianti v3.3', s.phrases.filter(p => p.variante).length >= 80 &&
       s.phrases.filter(p => p.variante).every(p => p.registro && p.variante.tts_fa));
-    check('seedVersion 16 (personaggi coerenti v3.22)', s.seedVersion === 16);
+    check('seedVersion 17 (lezione Yalda v3.23)', s.seedVersion === 17);
     check('personaggio femminile sempre Elham, mai il vecchio nome',
       !/\bSa/.test('x') && !new RegExp('\\bSa'+'ra\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases)) &&
       JSON.stringify(s.lessons).includes('Elham') && !appJsText.includes('Sa'+'ra'));
@@ -445,7 +446,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       JSON.stringify(s.lessons).includes('Francesco') &&
       !new RegExp('\\bRe'+'za\\b').test(JSON.stringify(s.lessons) + JSON.stringify(s.phrases) + appJsText));
     const privacyHtml = fs.readFileSync(path.join(ROOT, 'public/privacy.html'), 'utf8');
-    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.22/g) || []).length === 1 && privacyHtml.includes('?v=322'));
+    check('privacy: versione una sola volta (footer)', (privacyHtml.match(/v3.23/g) || []).length === 1 && privacyHtml.includes('?v=323'));
     check('privacy semplice e corretta',
       ['non raccoglie dati personali','niente email','fatto con l’AI','possono contenere errori',
        'Cloudflare Pages','Cloudflare D1','Cloudflare KV','Turnstile','Microsoft Edge TTS',
@@ -487,7 +488,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
        'pushManager.subscribe','lastLessonDate'].every(k => appJsText.includes(k)));
     const swText = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
     check('service worker v320 con handler push + click',
-      swText.includes('impara-persiano-v322') && swText.includes('?v=322') && swText.includes("addEventListener('push'") &&
+      swText.includes('impara-persiano-v323') && swText.includes('?v=323') && swText.includes("addEventListener('push'") &&
       swText.includes('showNotification') && swText.includes('notificationclick') &&
       swText.includes('/icon-192.png'));
 
@@ -994,7 +995,7 @@ check('v3.3 registro ripristinato: scelta in Profilo salvata nell\'account',
       // chiavi completamento stabili: dayNumber->date identiche a v3.20
       const keys = seed.lessons.slice().sort((a, b) => a.dayNumber - b.dayNumber)
         .map(l => l.dayNumber + ':' + l.date).join(',');
-      const expected = Array.from({ length: 18 }, (_, i) => {
+      const expected = Array.from({ length: 19 }, (_, i) => {
         const d = new Date(Date.UTC(2026, 11, 15 + i));
         return (i + 1) + ':' + d.toISOString().slice(0, 10);
       }).join(',');
