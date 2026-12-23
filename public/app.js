@@ -1,5 +1,5 @@
 'use strict';
-/* ImparaPersiano v3.24 — persiano parlato dall'italiano.
+/* ImparaPersiano v3.25 — persiano parlato dall'italiano.
    Modello Duolingo: percorso lineare, un nodo = una lezione breve con
    esercizi misti; nodi "storia" con dialogo a bolle ed esercizi dentro.
    Niente slot mattina/pomeriggio/sera. Audio: solo MP3 pre-generati con
@@ -1735,7 +1735,7 @@ function finishSession() {
   const perfect = accuracy === 1;
   const cultura = L.content.cultura;
   $('#app').innerHTML = `<div class="card reward">
-    <img src="/logo.svg?v=324" alt="" width="96" height="96">
+    <img src="/logo.svg?v=325" alt="" width="96" height="96">
     <h2>${perfect ? 'Perfetto!' : accuracy >= 0.5 ? 'Bravo!' : 'Fatto!'}</h2>
     <div class="reward-stats">
       <div class="reward-stat gold"><b>+<span id="xpCount">0</span> XP</b><span>${Math.round(accuracy * 100)}% giusto</span></div>
@@ -2456,7 +2456,7 @@ function viewProfilo() {
   const level = Math.floor(P.xp / 100) + 1;
   const levelPct = P.xp % 100;
   $('#app').innerHTML = `<div class="simple-center">
-    <img src="/logo.svg?v=324" alt="" width="88" height="88">
+    <img src="/logo.svg?v=325" alt="" width="88" height="88">
     <h2>Livello ${level}</h2>
     <div class="level-bar"><i style="width:${levelPct}%"></i></div>
     <div class="reward-stats">
@@ -2496,7 +2496,7 @@ document.querySelectorAll('#tabbar button').forEach(b => b.onclick = () => {
     render();
   } catch (e) {
     $('#app').innerHTML = `<div class="card center">
-      <img src="/logo.svg?v=324" alt="" width="90" height="90">
+      <img src="/logo.svg?v=325" alt="" width="90" height="90">
       <h2>Qualcosa non va</h2><p class="muted">Riprova tra poco.</p></div>`;
   }
 })();
