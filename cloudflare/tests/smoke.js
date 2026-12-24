@@ -182,8 +182,8 @@ async function main() {
   let r = await stateGet({ env: {} });
   let s = await r.json();
   check('state senza KV -> 200 ok', r.status === 200 && s.ok);
-  check('state seedVersion 19', s.seedVersion === 19, `v=${s.seedVersion}`);
-  check('state ospite: 21 anteprime lezione', s.lessons.length === 21 && s.guest === true, `n=${s.lessons.length}`);
+  check('state seedVersion 20', s.seedVersion === 20, `v=${s.seedVersion}`);
+  check('state ospite: 22 anteprime lezione', s.lessons.length === 22 && s.guest === true, `n=${s.lessons.length}`);
   check('state kvConfigured false, kvProgress null', s.kvConfigured === false && s.kvProgress === null);
   check('state ospite: niente contenuto giocabile (frasi/audio/dialoghi)',
     s.phrases.length === 0 && Object.keys(s.gloss || {}).length === 0 && Object.keys(s.audioManifest).length === 0 &&
@@ -201,7 +201,7 @@ async function main() {
   check('state con KV -> kvConfigured true', s.kvConfigured === true);
   check('state ospite: kvProgress null (niente progresso condiviso)', s.kvProgress === null && s.user === null);
   check('state ospite: lezione ingestita solo anteprima in testa',
-    s.lessons.length === 22 && s.lessons[0].date === '2027-01-15' && s.lessons[0].locked && !s.lessons[0].content.dialogo);
+    s.lessons.length === 23 && s.lessons[0].date === '2027-01-15' && s.lessons[0].locked && !s.lessons[0].content.dialogo);
 
   // --- /api/progress ---
   const prog = { xp: 60, phrases: [], updatedAt: '2026-12-21T00:00:00.000Z' };
@@ -426,7 +426,7 @@ async function main() {
   check('state account: progressi server propri + username',
     s.kvProgress.xp === 123 && s.user.username === 'studente_1');
   check('state account: contenuto completo sbloccato, Francesco, registro v3.3',
-    s.guest === false && s.lessons.length === 21 && s.phrases.length >= 140 &&
+    s.guest === false && s.lessons.length === 22 && s.phrases.length >= 140 &&
     Object.keys(s.audioManifest).length > 100 &&
     s.lessons.every(l => Array.isArray(l.content.dialogo) && l.content.quiz) &&
     JSON.stringify(s.lessons).includes('Francesco') &&
