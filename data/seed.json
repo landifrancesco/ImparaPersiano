@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 24,
+ "seedVersion": 25,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -12791,6 +12791,513 @@
      ]
     }
    }
+  },
+  {
+   "date": "2027-01-10",
+   "dayNumber": 27,
+   "topic": "Dal dentista: dandunam dard mikone",
+   "content": {
+    "titolo_it": "A Francesco fa male un dente, Elham lo manda dal dentista",
+    "dialogo": [
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "Elham, dandunam dard mikone.",
+      "italiano": "Elham, mi fa male un dente.",
+      "tts_fa": "الهام، دندونم درد می‌کنه.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "az key dard mikone?",
+      "italiano": "Da quando fa male?",
+      "tts_fa": "از کی درد می‌کنه؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "az dishab. kheyli dard daare.",
+      "italiano": "Da ieri sera. Fa molto male.",
+      "tts_fa": "از دیشب. خیلی درد داره.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "baayad pish-e dandunpezeshk beri.",
+      "italiano": "Devi andare dal dentista.",
+      "tts_fa": "باید پیش دندان‌پزشک بری.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "mitarsam! age bekeshe chi?",
+      "italiano": "Ho paura! E se lo estrae?",
+      "tts_fa": "می‌ترسم! اگه بکشه چی؟",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "natars, avval dahaaneto baaz mikone va negah mikone.",
+      "italiano": "Non avere paura, prima ti apre la bocca e guarda.",
+      "tts_fa": "نترس، اول دهنتو باز می‌کنه و نگاه می‌کنه.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "baashe, fardaa nobat migiram.",
+      "italiano": "Va bene, domani prendo appuntamento.",
+      "tts_fa": "باشه، فردا نوبت می‌گیرم.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "shab masvaak bezan va esteraahat kon.",
+      "italiano": "Stasera lavati i denti e riposa.",
+      "tts_fa": "شب مسواک بزن و استراحت کن.",
+      "registro": "informale"
+     }
+    ],
+    "scelte": [
+     {
+      "situazione_it": "Elham fa la dentista e non la conosci: ti chiede di aprire la bocca, rispondile con il Lei.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "dahaanetaan raa baaz konid, lotfan.",
+       "italiano": "Apra la bocca, per favore. (Lei)",
+       "tts_fa": "دهانتان را باز کنید، لطفاً."
+      },
+      "opzioni": [
+       {
+        "finglish": "bale, dahaanam raa baaz mikonam.",
+        "italiano": "Sì, apro la bocca. (formale)",
+        "nota_it": "Dahaanam raa, la mia bocca con la marca intera, e mikonam restano allo stesso livello cortese di konid: Elham capisce che sei pronto per il controllo.",
+        "tts_fa": "بله، دهانم را باز می‌کنم.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aafarin, in dandaan raa mibinam.",
+         "italiano": "Bravo, vedo questo dente.",
+         "tts_fa": "آفرین، این دندان را می‌بینم."
+        }
+       },
+       {
+        "finglish": "chashm, baaz mikonam.",
+        "italiano": "Certo, la apro.",
+        "nota_it": "Chashm, certo, e baaz mikonam, la apro, rispondono in modo naturale e cortese: con dahaanam raa la frase dice anche che cosa stai aprendo.",
+        "tts_fa": "چشم، باز می‌کنم.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "khub ast, negah mikonam.",
+         "italiano": "Bene, guardo.",
+         "tts_fa": "خوب است، نگاه می‌کنم."
+        }
+       },
+       {
+        "finglish": "dahaaneto baaz kon!",
+        "italiano": "Apri tu la bocca!",
+        "nota_it": "Dahaaneto e kon danno del tu e rovesciano i ruoli: sulla poltrona è Elham, la dentista, a guardare, e a lei si risponde con il Lei.",
+        "tts_fa": "دهنتو باز کن!",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "man dandunpezeshkam!",
+         "italiano": "Sono io la dentista!",
+         "tts_fa": "من دندان‌پزشکم!"
+        }
+       }
+      ]
+     },
+     {
+      "situazione_it": "A Francesco fa molto male un dente: digli che deve andare dal dentista e la sera lavarsi i denti.",
+      "battuta": {
+       "nome": "Francesco",
+       "genere": "maschile",
+       "finglish": "dandunam kheyli dard mikone, chi kaar konam?",
+       "italiano": "Mi fa molto male un dente, che cosa faccio?",
+       "tts_fa": "دندونم خیلی درد می‌کنه، چی کار کنم؟"
+      },
+      "opzioni": [
+       {
+        "finglish": "baayad pish-e dandunpezeshk beri, shabhaa ham masvaak bezan.",
+        "italiano": "Devi andare dal dentista, e la sera lavati anche i denti.",
+        "nota_it": "Pish-e dandunpezeshk beri manda Francesco dalla persona giusta e masvaak bezan aggiunge la cura di ogni sera: consiglio completo, senza aspettare che peggiori.",
+        "tts_fa": "باید پیش دندان‌پزشک بری، شب‌ها هم مسواک بزن.",
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "baashe, fardaa nobat migiram.",
+         "italiano": "Va bene, domani prendo appuntamento.",
+         "tts_fa": "باشه، فردا نوبت می‌گیرم."
+        }
+       },
+       {
+        "finglish": "nobat begir va pish-e dandunpezeshk boro.",
+        "italiano": "Prendi appuntamento e vai dal dentista.",
+        "nota_it": "Nobat begir, prendi appuntamento, e boro, vai, dicono la stessa cosa in modo naturale: con masvaak bezan il consiglio copre anche le sere a casa.",
+        "tts_fa": "نوبت بگیر و پیش دندان‌پزشک برو.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "chashm, nobat migiram.",
+         "italiano": "Certo, prendo appuntamento.",
+         "tts_fa": "چشم، نوبت می‌گیرم."
+        }
+       },
+       {
+        "finglish": "chiizi nakhor va taa hafte-ye baad sabr kon.",
+        "italiano": "Non mangiare niente e aspetta fino alla settimana prossima.",
+        "nota_it": "Sabr kon, aspetta, rimanda tutto di una settimana: un dente che fa molto male non migliora da solo, e Francesco resterebbe senza mangiare e senza cura.",
+        "tts_fa": "چیزی نخور و تا هفته‌ی بعد صبر کن.",
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "na, kheyli dard daare!",
+         "italiano": "No, fa troppo male!",
+         "tts_fa": "نه، خیلی درد داره!"
+        }
+       }
+      ]
+     }
+    ],
+    "frasi": [
+     {
+      "finglish": "dandunam dard mikone.",
+      "italiano": "mi fa male un dente.",
+      "nota_it": "Dandun è il dente detto in fretta, con -am, mio, attaccato in fondo: dard mikone, fa dolore, è la stessa costruzione di saram dard mikone, cambia solo la parte del corpo che duole.",
+      "tts_fa": "دندونم درد می‌کنه.",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Dandunam e mikone sono le forme parlate; dandaan-e man e mikonad dicono la stessa cosa con le parole intere, come in una visita raccontata con calma.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "dandaan-e man dard mikonad.",
+       "tts_fa": "دندان من درد می‌کند.",
+       "voce": "maschile",
+       "italiano": "mi fa male un dente. (formale)"
+      }
+     },
+     {
+      "finglish": "baayad pish-e dandunpezeshk beri.",
+      "italiano": "devi andare dal dentista.",
+      "nota_it": "Pish-e vuol dire presso, da una persona: per il dentista non si va in un posto ma da qualcuno, e dandunpezeshk unisce dandun, dente, e pezeshk, medico, in una parola sola.",
+      "tts_fa": "باید پیش دندان‌پزشک بری.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Beri dà del tu a chi deve andarci; beravid è lo stesso congiuntivo con il Lei, come lo direbbe chi ti consiglia e non ti conosce bene.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "baayad pish-e dandunpezeshk beravid.",
+       "tts_fa": "باید پیش دندان‌پزشک بروید.",
+       "voce": "femminile",
+       "italiano": "deve andare dal dentista. (Lei)"
+      }
+     },
+     {
+      "finglish": "dahaaneto baaz kon.",
+      "italiano": "apri la bocca.",
+      "nota_it": "Dahaan è la bocca e -eto la rende tua, con il ro parlato attaccato: baaz kon, fai aperto, è l'ordine breve che si sente sulla poltrona del dentista prima di ogni controllo.",
+      "tts_fa": "دهنتو باز کن.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Dahaaneto e kon danno del tu; dahaanetaan raa e konid chiedono la stessa cosa con il Lei, come fa Elham quando interpreta la dentista.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "dahaanetaan raa baaz konid.",
+       "tts_fa": "دهانتان را باز کنید.",
+       "voce": "femminile",
+       "italiano": "apra la bocca. (Lei)"
+      }
+     },
+     {
+      "finglish": "baayad in dandun ro bekeshi?",
+      "italiano": "devi estrarre questo dente?",
+      "nota_it": "Bekeshi viene da keshidan, tirare: un dente si tira fuori, e in dandun ro indica proprio quel dente lì, quello che duole e che si sta guardando insieme.",
+      "tts_fa": "باید این دندون رو بکشی؟",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Bekeshi chiede a un amico dentista; bekeshid chiede con il Lei, a chi ti sta curando e decide se il dente va tolto.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "baayad in dandaan raa bekeshid?",
+       "tts_fa": "باید این دندان را بکشید؟",
+       "voce": "maschile",
+       "italiano": "deve estrarre questo dente? (Lei)"
+      }
+     },
+     {
+      "finglish": "shabhaa masvaak bezan.",
+      "italiano": "la sera lavati i denti.",
+      "nota_it": "Masvaak è lo spazzolino e bezan, fai, qui vale come usa: il persiano dice fare lo spazzolino, e shabhaa, le sere, trasforma il consiglio in un'abitudine di ogni sera.",
+      "tts_fa": "شب‌ها مسواک بزن.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Bezan è l'imperativo da tu, per un amico o un figlio; bezanid aggiunge la desinenza del Lei, come in un consiglio dato con cortesia.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "shabhaa masvaak bezanid.",
+       "tts_fa": "شب‌ها مسواک بزنید.",
+       "voce": "femminile",
+       "italiano": "la sera si lavi i denti. (Lei)"
+      }
+     },
+     {
+      "finglish": "age dard bishtar shod, zang bezan.",
+      "italiano": "se il dolore aumenta, chiama.",
+      "nota_it": "Bishtar shod, è diventato di più, descrive il dolore che cresce dopo la visita: zang bezan, fai una telefonata, è la raccomandazione con cui si chiude quasi ogni appuntamento.",
+      "tts_fa": "اگه درد بیشتر شد، زنگ بزن.",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Age e bezan danno del tu; agar e bezanid dicono la stessa condizione con il Lei, a chi deve chiamare se il dolore peggiora.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "agar dard bishtar shod, zang bezanid.",
+       "tts_fa": "اگر درد بیشتر شد، زنگ بزنید.",
+       "voce": "maschile",
+       "italiano": "se il dolore aumenta, chiami. (Lei)"
+      }
+     }
+    ],
+    "pattern": {
+     "testo_it": "Dal dentista passo passo: dandunam dard mikone per dire che un dente duole, baayad pish-e dandunpezeshk beri per mandare qualcuno dal dentista, dahaaneto baaz kon per l'apri la bocca, baayad in dandun ro bekeshi per chiedere se va estratto, shabhaa masvaak bezan per l'abitudine serale, age dard bishtar shod zang bezan per il richiamo se peggiora. Con il Lei: dandaan-e man mikonad, beravid, dahaanetaan raa konid, bekeshid, bezanid, agar e bezanid."
+    },
+    "cultura": {
+     "titolo_it": "Masvaak la sera, anche dopo il chai",
+     "testo_it": "Il chai della sera, spesso con qualcosa di dolce, chiude la giornata in molte case iraniane: proprio per questo masvaak bezan, lavati i denti, è il promemoria serale che si sente in famiglia, dai genitori ai figli e tra amici che si vogliono bene. Elham che lo ricorda a Francesco, col dente che duole, fa la stessa cosa: prima il dentista, poi la cura di ogni sera.",
+     "espressione": {
+      "finglish": "masvaak bezan",
+      "italiano": "lavati i denti",
+      "nota_it": "Masvaak è lo spazzolino e bezan, fai, lo trasforma in un'azione: due parole che in casa suonano come un augurio di buona notte, dette prima di dormire.",
+      "tts_fa": "مسواک بزن"
+     }
+    },
+    "quiz": {
+     "mattina": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «dandunam dard mikone.»?",
+       "risposta": "mi fa male un dente.",
+       "opzioni": [
+        "mi fa male un dente.",
+        "devi andare dal dentista.",
+        "apri la bocca.",
+        "devi estrarre questo dente?"
+       ],
+       "spiegazione_it": "Dandun è il dente detto in fretta, con -am, mio, attaccato in fondo: dard mikone, fa dolore, è la stessa costruzione di saram dard mikone, cambia solo la parte del corpo che duole.",
+       "tts_fa": "دندونم درد می‌کنه.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «mi fa male un dente.»?",
+       "risposta": "dandunam dard mikone.",
+       "opzioni": [
+        "dandunam dard mikone.",
+        "baayad pish-e dandunpezeshk beri.",
+        "dahaaneto baaz kon.",
+        "baayad in dandun ro bekeshi?"
+       ],
+       "spiegazione_it": "Dandun è il dente detto in fretta, con -am, mio, attaccato in fondo: dard mikone, fa dolore, è la stessa costruzione di saram dard mikone, cambia solo la parte del corpo che duole.",
+       "tts_fa": "دندونم درد می‌کنه.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «baayad pish-e dandunpezeshk beri.»?",
+       "risposta": "devi andare dal dentista.",
+       "opzioni": [
+        "devi andare dal dentista.",
+        "apri la bocca.",
+        "devi estrarre questo dente?",
+        "la sera lavati i denti."
+       ],
+       "spiegazione_it": "Pish-e vuol dire presso, da una persona: per il dentista non si va in un posto ma da qualcuno, e dandunpezeshk unisce dandun, dente, e pezeshk, medico, in una parola sola.",
+       "tts_fa": "باید پیش دندان‌پزشک بری.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «devi andare dal dentista.»?",
+       "risposta": "baayad pish-e dandunpezeshk beri.",
+       "opzioni": [
+        "baayad pish-e dandunpezeshk beri.",
+        "dahaaneto baaz kon.",
+        "baayad in dandun ro bekeshi?",
+        "shabhaa masvaak bezan."
+       ],
+       "spiegazione_it": "Pish-e vuol dire presso, da una persona: per il dentista non si va in un posto ma da qualcuno, e dandunpezeshk unisce dandun, dente, e pezeshk, medico, in una parola sola.",
+       "tts_fa": "باید پیش دندان‌پزشک بری.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «dahaaneto baaz kon.»?",
+       "risposta": "apri la bocca.",
+       "opzioni": [
+        "apri la bocca.",
+        "devi estrarre questo dente?",
+        "la sera lavati i denti.",
+        "se il dolore aumenta, chiama."
+       ],
+       "spiegazione_it": "Dahaan è la bocca e -eto la rende tua, con il ro parlato attaccato: baaz kon, fai aperto, è l'ordine breve che si sente sulla poltrona del dentista prima di ogni controllo.",
+       "tts_fa": "دهنتو باز کن.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «apri la bocca.»?",
+       "risposta": "dahaaneto baaz kon.",
+       "opzioni": [
+        "dahaaneto baaz kon.",
+        "baayad in dandun ro bekeshi?",
+        "shabhaa masvaak bezan.",
+        "age dard bishtar shod, zang bezan."
+       ],
+       "spiegazione_it": "Dahaan è la bocca e -eto la rende tua, con il ro parlato attaccato: baaz kon, fai aperto, è l'ordine breve che si sente sulla poltrona del dentista prima di ogni controllo.",
+       "tts_fa": "دهنتو باز کن.",
+       "voce": "femminile"
+      }
+     ],
+     "pomeriggio": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «baayad in dandun ro bekeshi?»?",
+       "risposta": "devi estrarre questo dente?",
+       "opzioni": [
+        "devi estrarre questo dente?",
+        "la sera lavati i denti.",
+        "se il dolore aumenta, chiama.",
+        "mi fa male un dente."
+       ],
+       "spiegazione_it": "Bekeshi viene da keshidan, tirare: un dente si tira fuori, e in dandun ro indica proprio quel dente lì, quello che duole e che si sta guardando insieme.",
+       "tts_fa": "باید این دندون رو بکشی؟",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «devi estrarre questo dente?»?",
+       "risposta": "baayad in dandun ro bekeshi?",
+       "opzioni": [
+        "baayad in dandun ro bekeshi?",
+        "shabhaa masvaak bezan.",
+        "age dard bishtar shod, zang bezan.",
+        "dandunam dard mikone."
+       ],
+       "spiegazione_it": "Bekeshi viene da keshidan, tirare: un dente si tira fuori, e in dandun ro indica proprio quel dente lì, quello che duole e che si sta guardando insieme.",
+       "tts_fa": "باید این دندون رو بکشی؟",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «shabhaa masvaak bezan.»?",
+       "risposta": "la sera lavati i denti.",
+       "opzioni": [
+        "la sera lavati i denti.",
+        "se il dolore aumenta, chiama.",
+        "mi fa male un dente.",
+        "devi andare dal dentista."
+       ],
+       "spiegazione_it": "Masvaak è lo spazzolino e bezan, fai, qui vale come usa: il persiano dice fare lo spazzolino, e shabhaa, le sere, trasforma il consiglio in un'abitudine di ogni sera.",
+       "tts_fa": "شب‌ها مسواک بزن.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «la sera lavati i denti.»?",
+       "risposta": "shabhaa masvaak bezan.",
+       "opzioni": [
+        "shabhaa masvaak bezan.",
+        "age dard bishtar shod, zang bezan.",
+        "dandunam dard mikone.",
+        "baayad pish-e dandunpezeshk beri."
+       ],
+       "spiegazione_it": "Masvaak è lo spazzolino e bezan, fai, qui vale come usa: il persiano dice fare lo spazzolino, e shabhaa, le sere, trasforma il consiglio in un'abitudine di ogni sera.",
+       "tts_fa": "شب‌ها مسواک بزن.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «age dard bishtar shod, zang bezan.»?",
+       "risposta": "se il dolore aumenta, chiama.",
+       "opzioni": [
+        "se il dolore aumenta, chiama.",
+        "mi fa male un dente.",
+        "devi andare dal dentista.",
+        "apri la bocca."
+       ],
+       "spiegazione_it": "Bishtar shod, è diventato di più, descrive il dolore che cresce dopo la visita: zang bezan, fai una telefonata, è la raccomandazione con cui si chiude quasi ogni appuntamento.",
+       "tts_fa": "اگه درد بیشتر شد، زنگ بزن.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «se il dolore aumenta, chiama.»?",
+       "risposta": "age dard bishtar shod, zang bezan.",
+       "opzioni": [
+        "age dard bishtar shod, zang bezan.",
+        "dandunam dard mikone.",
+        "baayad pish-e dandunpezeshk beri.",
+        "dahaaneto baaz kon."
+       ],
+       "spiegazione_it": "Bishtar shod, è diventato di più, descrive il dolore che cresce dopo la visita: zang bezan, fai una telefonata, è la raccomandazione con cui si chiude quasi ogni appuntamento.",
+       "tts_fa": "اگه درد بیشتر شد، زنگ بزن.",
+       "voce": "maschile"
+      }
+     ],
+     "sera": [
+      {
+       "tipo": "order",
+       "consegna_it": "Metti le parole in ordine",
+       "risposta": "dandunam dard mikone",
+       "opzioni": [
+        "dandunam",
+        "dard",
+        "mikone"
+       ],
+       "spiegazione_it": "Dandun è il dente detto in fretta, con -am, mio, attaccato in fondo: dard mikone, fa dolore, è la stessa costruzione di saram dard mikone, cambia solo la parte del corpo che duole.",
+       "tts_fa": "دندونم درد می‌کنه.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "type",
+       "consegna_it": "Traduci: «devi andare dal dentista.»",
+       "risposta": "baayad pish-e dandunpezeshk beri.",
+       "opzioni": [],
+       "spiegazione_it": "Pish-e vuol dire presso, da una persona: per il dentista non si va in un posto ma da qualcuno, e dandunpezeshk unisce dandun, dente, e pezeshk, medico, in una parola sola.",
+       "tts_fa": "باید پیش دندان‌پزشک بری.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "listen_type",
+       "consegna_it": "Ascolta e scrivi",
+       "risposta": "dahaaneto baaz kon.",
+       "opzioni": [],
+       "spiegazione_it": "Dahaan è la bocca e -eto la rende tua, con il ro parlato attaccato: baaz kon, fai aperto, è l'ordine breve che si sente sulla poltrona del dentista prima di ogni controllo.",
+       "tts_fa": "دهنتو باز کن.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "speak",
+       "consegna_it": "Dillo ad alta voce",
+       "risposta": "age dard bishtar shod, zang bezan.",
+       "opzioni": [],
+       "spiegazione_it": "Bishtar shod, è diventato di più, descrive il dolore che cresce dopo la visita: zang bezan, fai una telefonata, è la raccomandazione con cui si chiude quasi ogni appuntamento.",
+       "tts_fa": "اگه درد بیشتر شد، زنگ بزن.",
+       "voce": "maschile"
+      }
+     ]
+    }
+   }
   }
  ],
  "phrases": [
@@ -17896,6 +18403,162 @@
    "reps": 0,
    "saved": false,
    "lastSeenDate": ""
+  },
+  {
+   "finglish": "dandunam dard mikone.",
+   "italiano": "mi fa male un dente.",
+   "nota_it": "Dandun è il dente detto in fretta, con -am, mio, attaccato in fondo: dard mikone, fa dolore, è la stessa costruzione di saram dard mikone, cambia solo la parte del corpo che duole.",
+   "tts_fa": "دندونم درد می‌کنه.",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Dandunam e mikone sono le forme parlate; dandaan-e man e mikonad dicono la stessa cosa con le parole intere, come in una visita raccontata con calma.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "dandaan-e man dard mikonad.",
+    "tts_fa": "دندان من درد می‌کند.",
+    "voce": "maschile",
+    "italiano": "mi fa male un dente. (formale)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "baayad pish-e dandunpezeshk beri.",
+   "italiano": "devi andare dal dentista.",
+   "nota_it": "Pish-e vuol dire presso, da una persona: per il dentista non si va in un posto ma da qualcuno, e dandunpezeshk unisce dandun, dente, e pezeshk, medico, in una parola sola.",
+   "tts_fa": "باید پیش دندان‌پزشک بری.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Beri dà del tu a chi deve andarci; beravid è lo stesso congiuntivo con il Lei, come lo direbbe chi ti consiglia e non ti conosce bene.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "baayad pish-e dandunpezeshk beravid.",
+    "tts_fa": "باید پیش دندان‌پزشک بروید.",
+    "voce": "femminile",
+    "italiano": "deve andare dal dentista. (Lei)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "dahaaneto baaz kon.",
+   "italiano": "apri la bocca.",
+   "nota_it": "Dahaan è la bocca e -eto la rende tua, con il ro parlato attaccato: baaz kon, fai aperto, è l'ordine breve che si sente sulla poltrona del dentista prima di ogni controllo.",
+   "tts_fa": "دهنتو باز کن.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Dahaaneto e kon danno del tu; dahaanetaan raa e konid chiedono la stessa cosa con il Lei, come fa Elham quando interpreta la dentista.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "dahaanetaan raa baaz konid.",
+    "tts_fa": "دهانتان را باز کنید.",
+    "voce": "femminile",
+    "italiano": "apra la bocca. (Lei)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "baayad in dandun ro bekeshi?",
+   "italiano": "devi estrarre questo dente?",
+   "nota_it": "Bekeshi viene da keshidan, tirare: un dente si tira fuori, e in dandun ro indica proprio quel dente lì, quello che duole e che si sta guardando insieme.",
+   "tts_fa": "باید این دندون رو بکشی؟",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Bekeshi chiede a un amico dentista; bekeshid chiede con il Lei, a chi ti sta curando e decide se il dente va tolto.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "baayad in dandaan raa bekeshid?",
+    "tts_fa": "باید این دندان را بکشید؟",
+    "voce": "maschile",
+    "italiano": "deve estrarre questo dente? (Lei)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "shabhaa masvaak bezan.",
+   "italiano": "la sera lavati i denti.",
+   "nota_it": "Masvaak è lo spazzolino e bezan, fai, qui vale come usa: il persiano dice fare lo spazzolino, e shabhaa, le sere, trasforma il consiglio in un'abitudine di ogni sera.",
+   "tts_fa": "شب‌ها مسواک بزن.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Bezan è l'imperativo da tu, per un amico o un figlio; bezanid aggiunge la desinenza del Lei, come in un consiglio dato con cortesia.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "shabhaa masvaak bezanid.",
+    "tts_fa": "شب‌ها مسواک بزنید.",
+    "voce": "femminile",
+    "italiano": "la sera si lavi i denti. (Lei)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "age dard bishtar shod, zang bezan.",
+   "italiano": "se il dolore aumenta, chiama.",
+   "nota_it": "Bishtar shod, è diventato di più, descrive il dolore che cresce dopo la visita: zang bezan, fai una telefonata, è la raccomandazione con cui si chiude quasi ogni appuntamento.",
+   "tts_fa": "اگه درد بیشتر شد، زنگ بزن.",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Age e bezan danno del tu; agar e bezanid dicono la stessa condizione con il Lei, a chi deve chiamare se il dolore peggiora.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "agar dard bishtar shod, zang bezanid.",
+    "tts_fa": "اگر درد بیشتر شد، زنگ بزنید.",
+    "voce": "maschile",
+    "italiano": "se il dolore aumenta, chiami. (Lei)"
+   },
+   "topic": "Dal dentista: dandunam dard mikone",
+   "box": 0,
+   "dueDate": "2027-01-10",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
   }
  ],
  "gloss": {
@@ -18233,7 +18896,7 @@
   "mikhunam": "studio / leggo",
   "mikhuni": "studi / leggi",
   "mikonad": "fa (formale)",
-  "mikonam": "faccio / riposo",
+  "mikonam": "faccio",
   "mikone": "fa (parlato)",
   "mikoni": "fai",
   "mikonid": "fate",
@@ -18281,7 +18944,7 @@
   "nazar-e": "opinione di",
   "nazaram": "la mia opinione (be nazaram = secondo me)",
   "nazaret": "la tua opinione",
-  "negah": "sguardo / fermo (negah daar = fermati)",
+  "negah": "sguardo / guarda",
   "nemikhaaham": "non voglio (formale)",
   "nemikhaam": "non voglio",
   "nemiram": "non vado",
@@ -18332,7 +18995,7 @@
   "saa'ati": "ora (che saa’ati = a che ora)",
   "saal-e": "anno",
   "saalete": "hai … anni",
-  "sabr": "pazienza (sabr konid = aspettate)",
+  "sabr": "pazienza / aspetta",
   "sabze": "germogli (haft-sin)",
   "safar": "viaggio",
   "salaam": "ciao",
@@ -18476,7 +19139,7 @@
   "nobat": "appuntamento / turno",
   "migiri": "prendi / prenoti",
   "migirid": "prendete / prenota (Lei)",
-  "migiram": "prendo / prenoto",
+  "migiram": "prendo",
   "daru": "medicina",
   "ruzi": "al giorno",
   "baar": "volta",
@@ -18579,6 +19242,28 @@
   "miam": "vengo",
   "nemikhoram": "non mangio",
   "midam": "do / avviso",
-  "baad": "dopo / poi"
+  "baad": "dopo / poi",
+  "dandunam": "il mio dente",
+  "dandun": "dente",
+  "dandaan": "dente (formale)",
+  "dandaan-e": "dente di",
+  "beri": "che tu vada",
+  "beravid": "che lei vada (Lei)",
+  "dandunpezeshk": "dentista",
+  "dandunpezeshkam": "sono dentista",
+  "dahaaneto": "la tua bocca",
+  "dahaanetaan": "la sua bocca (Lei)",
+  "dahaanam": "la mia bocca",
+  "bekeshi": "che tu estragga / tiri",
+  "bekeshid": "che lei estragga (Lei)",
+  "bekeshe": "che estragga",
+  "masvaak": "spazzolino",
+  "shabhaa": "le sere / la sera",
+  "dishab": "ieri sera",
+  "mitarsam": "ho paura",
+  "natars": "non avere paura",
+  "avval": "prima",
+  "hafte-ye": "settimana di",
+  "mibinam": "vedo"
  }
 }
