@@ -1,6 +1,6 @@
 {
  "exportedAt": "2026-12-17",
- "seedVersion": 25,
+ "seedVersion": 26,
  "stats": {
   "xp": 50,
   "streak": 1,
@@ -13298,6 +13298,514 @@
      ]
     }
    }
+  },
+  {
+   "date": "2027-01-11",
+   "dayNumber": 28,
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "content": {
+    "titolo_it": "A Francesco gira la testa per strada, Elham chiama aiuto",
+    "dialogo": [
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "Elham, haalam bad-e.",
+      "italiano": "Elham, mi sento male.",
+      "tts_fa": "الهام، حالم بده.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "chi shode? beshin inja.",
+      "italiano": "Che cosa è successo? Siediti qui.",
+      "tts_fa": "چی شده؟ بشین اینجا.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "saram gij mire, komak kon.",
+      "italiano": "Mi gira la testa, aiutami.",
+      "tts_fa": "سرم گیج می‌ره، کمک کن.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "aaraam baash, man injaam. aab bokhor.",
+      "italiano": "Stai tranquillo, sono qui. Bevi un po' d'acqua.",
+      "tts_fa": "آرام باش، من اینجام. آب بخور.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "behtaram, vali haalam bad-e.",
+      "italiano": "Sto meglio, ma mi sento male.",
+      "tts_fa": "بهترم، ولی حالم بده.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "baayad be bimaarestaan berim. ambulans mikhaam.",
+      "italiano": "Dobbiamo andare in ospedale. Mi serve un'ambulanza.",
+      "tts_fa": "باید به بیمارستان بریم. آمبولانس می‌خوام.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Francesco",
+      "genere": "maschile",
+      "finglish": "zang bezan, lotfan.",
+      "italiano": "Chiama, per favore.",
+      "tts_fa": "زنگ بزن، لطفاً.",
+      "registro": "informale"
+     },
+     {
+      "nome": "Elham",
+      "genere": "femminile",
+      "finglish": "zang mizanam, to esteraahat kon.",
+      "italiano": "Chiamo io, tu riposa.",
+      "tts_fa": "زنگ می‌زنم، تو استراحت کن.",
+      "registro": "informale"
+     }
+    ],
+    "scelte": [
+     {
+      "situazione_it": "Elham interpreta l'operatrice del numero di emergenza: rispondile con il Lei e chiedi l'ambulanza.",
+      "battuta": {
+       "nome": "Elham",
+       "genere": "femminile",
+       "finglish": "salaam, kojaa hastid?",
+       "italiano": "Buongiorno, dove si trova? (Lei)",
+       "tts_fa": "سلام، کجا هستید؟"
+      },
+      "opzioni": [
+       {
+        "finglish": "lotfan ambulans befrestid, haal-e man bad ast.",
+        "italiano": "Mandi un'ambulanza, per favore, mi sento male. (Lei)",
+        "nota_it": "Befrestid, mandi, con il Lei e haal-e man bad ast con le parole intere restano cortesi anche in emergenza: Elham, l'operatrice, capisce subito che cosa serve.",
+        "tts_fa": "لطفاً آمبولانس بفرستید، حال من بد است.",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "chashm, ambulans mifrestam.",
+         "italiano": "Certo, mando un'ambulanza.",
+         "tts_fa": "چشم، آمبولانس می‌فرستم."
+        }
+       },
+       {
+        "finglish": "komak mikhaaham, haalam bad-e.",
+        "italiano": "Ho bisogno di aiuto, mi sento male.",
+        "nota_it": "Mikhaaham, voglio con la forma intera, chiede aiuto in modo naturale e cortese: con ambulans befrestid dici anche che cosa deve arrivare, senza perdere tempo.",
+        "tts_fa": "کمک می‌خواهم، حالم بده.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "khub ast, komak mifrestam.",
+         "italiano": "Va bene, mando aiuto.",
+         "tts_fa": "خوب است، کمک می‌فرستم."
+        }
+       },
+       {
+        "finglish": "komak kon, zud baash!",
+        "italiano": "Aiutami, sbrigati!",
+        "nota_it": "Kon e baash danno del tu a chi non conosci: al telefono con l'operatrice serve il Lei, konid e befrestid, anche quando la paura fa alzare la voce.",
+        "tts_fa": "کمک کن، زود باش!",
+        "reazione": {
+         "nome": "Elham",
+         "genere": "femminile",
+         "finglish": "aaraam baashid, lotfan.",
+         "italiano": "Stia tranquillo, per favore. (Lei)",
+         "tts_fa": "آرام باشید، لطفاً."
+        }
+       }
+      ]
+     },
+     {
+      "situazione_it": "A Francesco gira la testa e si sente male: fallo sedere e digli che sei qui e chiami l'ambulanza.",
+      "battuta": {
+       "nome": "Francesco",
+       "genere": "maschile",
+       "finglish": "saram gij mire, haalam bad-e.",
+       "italiano": "Mi gira la testa, mi sento male.",
+       "tts_fa": "سرم گیج می‌ره، حالم بده."
+      },
+      "opzioni": [
+       {
+        "finglish": "beshin, aaraam baash, man injaam va ambulans mikhaam.",
+        "italiano": "Siediti, stai tranquillo, sono qui e chiamo un'ambulanza.",
+        "nota_it": "Beshin lo fa sedere subito, aaraam baash e man injaam lo calmano, ambulans mikhaam dice che l'aiuto sta arrivando: tre cose in una frase, nell'ordine giusto.",
+        "tts_fa": "بشین، آرام باش، من اینجام و آمبولانس می‌خوام.",
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "mersi, behtaram.",
+         "italiano": "Grazie, sto meglio.",
+         "tts_fa": "مرسی، بهترم."
+        }
+       },
+       {
+        "finglish": "beshin va aab bokhor, man komak mikonam.",
+        "italiano": "Siediti e bevi un po' d'acqua, ti aiuto io.",
+        "nota_it": "Beshin e aab bokhor sono la prima cosa da fare e komak mikonam, ti aiuto, rassicura Francesco: con ambulans mikhaam aggiungi anche la chiamata, se non migliora.",
+        "tts_fa": "بشین و آب بخور، من کمک می‌کنم.",
+        "accettabile": true,
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "baashe, aab mikhoram.",
+         "italiano": "Va bene, bevo un po' d'acqua.",
+         "tts_fa": "باشه، آب می‌خورم."
+        }
+       },
+       {
+        "finglish": "boro khune va tanhaa bekhaab.",
+        "italiano": "Vai a casa e dormi da solo.",
+        "nota_it": "Boro e bekhaab lo mandano via da solo proprio mentre gli gira la testa: chi si sente male va fatto sedere e tenuto vicino, non lasciato andare.",
+        "tts_fa": "برو خونه و تنها بخواب.",
+        "reazione": {
+         "nome": "Francesco",
+         "genere": "maschile",
+         "finglish": "na, haalam bad-e!",
+         "italiano": "No, mi sento male!",
+         "tts_fa": "نه، حالم بده!",
+         "voce": "maschile"
+        }
+       }
+      ]
+     }
+    ],
+    "frasi": [
+     {
+      "finglish": "komak kon!",
+      "italiano": "aiutami!",
+      "nota_it": "Komak è l'aiuto e kon, fai, lo trasforma in una richiesta immediata: due parole sole, senza giri, perché in un'emergenza la brevità aiuta chi deve capire e muoversi.",
+      "tts_fa": "کمک کن!",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Kon dà del tu a chi ti è vicino; konid chiede lo stesso aiuto con il Lei, a una persona sconosciuta o a chi risponde al telefono.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "komak konid!",
+       "tts_fa": "کمک کنید!",
+       "voce": "maschile",
+       "italiano": "mi aiuti! (Lei)"
+      }
+     },
+     {
+      "finglish": "haalam bad-e.",
+      "italiano": "mi sento male.",
+      "nota_it": "Haal è come stai, il tuo stato, e -am lo rende mio con -e, è, attaccato in fondo: bad, male, descrive tutto il corpo in una parola, senza dover dire dove duole.",
+      "tts_fa": "حالم بده.",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Haalam e bad-e sono le forme parlate attaccate; haal-e man e bad ast dicono la stessa cosa con le parole intere, come si racconta a chi deve aiutarti.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "haal-e man bad ast.",
+       "tts_fa": "حال من بد است.",
+       "voce": "maschile",
+       "italiano": "mi sento male. (formale)"
+      }
+     },
+     {
+      "finglish": "saram gij mire.",
+      "italiano": "mi gira la testa.",
+      "nota_it": "Gij descrive la testa che gira e mire, va, dice che il giro sta succedendo adesso: saram, la mia testa, è il soggetto, ma in italiano lo sentiamo come un sintomo che ci capita addosso.",
+      "tts_fa": "سرم گیج می‌ره.",
+      "voce": "maschile",
+      "registro": "informale",
+      "nota_registro": "Mire è la forma parlata accorciata; miravad la dice intera e più curata, come quando descrivi il sintomo con calma a chi ti sta visitando.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "saram gij miravad.",
+       "tts_fa": "سرم گیج می‌رود.",
+       "voce": "maschile",
+       "italiano": "mi gira la testa. (formale)"
+      }
+     },
+     {
+      "finglish": "baayad be bimaarestaan berim.",
+      "italiano": "dobbiamo andare in ospedale.",
+      "nota_it": "Bimaarestaan è l'ospedale, parola lunga costruita su bimaar, malato: berim, che andiamo, dopo baayad trasforma la preoccupazione in una decisione presa insieme, senza aspettare.",
+      "tts_fa": "باید به بیمارستان بریم.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Berim è la forma parlata di noi; beravim la dice intera, con lo stesso noi ma in un tono più curato, come in una decisione annunciata con fermezza.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "baayad be bimaarestaan beravim.",
+       "tts_fa": "باید به بیمارستان برویم.",
+       "voce": "femminile",
+       "italiano": "dobbiamo andare in ospedale. (formale)"
+      }
+     },
+     {
+      "finglish": "ambulans mikhaam.",
+      "italiano": "mi serve un'ambulanza.",
+      "nota_it": "Mikhaam, voglio, qui non è un capriccio ma un bisogno detto chiaro: ambulans è una parola internazionale, uguale quasi ovunque, e proprio per questo in emergenza si capisce subito.",
+      "tts_fa": "آمبولانس می‌خوام.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Mikhaam è la forma parlata; mikhaaham la dice intera e cortese, come si parla a chi risponde al numero di emergenza e deve mandare aiuto.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "ambulans mikhaaham.",
+       "tts_fa": "آمبولانس می‌خواهم.",
+       "voce": "femminile",
+       "italiano": "mi serve un'ambulanza. (formale)"
+      }
+     },
+     {
+      "finglish": "aaraam baash, man injaam.",
+      "italiano": "stai tranquillo, sono qui.",
+      "nota_it": "Aaraam è la calma e baash, stai, la chiede a chi sta male: man injaam, io sono qui, aggiunge la cosa che conta di più in quei minuti, una persona vicina che non se ne va.",
+      "tts_fa": "آرام باش، من اینجام.",
+      "voce": "femminile",
+      "registro": "informale",
+      "nota_registro": "Baash e injaam danno del tu a chi conosci bene; baashid e inja hastam dicono la stessa vicinanza con il Lei, a una persona sconosciuta che sta male.",
+      "variante": {
+       "registro": "formale",
+       "finglish": "aaraam baashid, man inja hastam.",
+       "tts_fa": "آرام باشید، من اینجا هستم.",
+       "voce": "femminile",
+       "italiano": "stia tranquillo, sono qui. (Lei)"
+      }
+     }
+    ],
+    "pattern": {
+     "testo_it": "In emergenza passo passo: komak kon per chiedere aiuto subito, haalam bad-e per dire che ti senti male, saram gij mire per la testa che gira, baayad be bimaarestaan berim per decidere di andare in ospedale, ambulans mikhaam per chiedere l'ambulanza, aaraam baash man injaam per calmare chi sta male. Con il Lei: konid, haal-e man bad ast, miravad, beravim, mikhaaham, baashid e inja hastam."
+    },
+    "cultura": {
+     "titolo_it": "Il 115 e la calma di chi resta vicino",
+     "testo_it": "In Iran il numero per l'emergenza medica è il 115: chi risponde chiede dove sei e che cosa è successo, e le frasi brevi di oggi servono proprio lì, dette con calma e con il Lei. Accanto a chi sta male, intanto, la cosa più iraniana è restare vicini: aaraam baash, man injaam, stai tranquillo, sono qui, è la frase che trasforma la paura in attesa condivisa.",
+     "espressione": {
+      "finglish": "aaraam baash, man injaam",
+      "italiano": "stai tranquillo, sono qui",
+      "nota_it": "Aaraam è la calma e injaam, sono qui, mette la presenza prima di tutto: due pezzi brevi che si dicono piano, vicino, finché l'aiuto non arriva.",
+      "tts_fa": "آرام باش، من اینجام"
+     }
+    },
+    "quiz": {
+     "mattina": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «komak kon!»?",
+       "risposta": "aiutami!",
+       "opzioni": [
+        "aiutami!",
+        "mi sento male.",
+        "mi gira la testa.",
+        "dobbiamo andare in ospedale."
+       ],
+       "spiegazione_it": "Komak è l'aiuto e kon, fai, lo trasforma in una richiesta immediata: due parole sole, senza giri, perché in un'emergenza la brevità aiuta chi deve capire e muoversi.",
+       "tts_fa": "کمک کن!",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «aiutami!»?",
+       "risposta": "komak kon!",
+       "opzioni": [
+        "komak kon!",
+        "haalam bad-e.",
+        "saram gij mire.",
+        "baayad be bimaarestaan berim."
+       ],
+       "spiegazione_it": "Komak è l'aiuto e kon, fai, lo trasforma in una richiesta immediata: due parole sole, senza giri, perché in un'emergenza la brevità aiuta chi deve capire e muoversi.",
+       "tts_fa": "کمک کن!",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «haalam bad-e.»?",
+       "risposta": "mi sento male.",
+       "opzioni": [
+        "mi sento male.",
+        "mi gira la testa.",
+        "dobbiamo andare in ospedale.",
+        "mi serve un'ambulanza."
+       ],
+       "spiegazione_it": "Haal è come stai, il tuo stato, e -am lo rende mio con -e, è, attaccato in fondo: bad, male, descrive tutto il corpo in una parola, senza dover dire dove duole.",
+       "tts_fa": "حالم بده.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «mi sento male.»?",
+       "risposta": "haalam bad-e.",
+       "opzioni": [
+        "haalam bad-e.",
+        "saram gij mire.",
+        "baayad be bimaarestaan berim.",
+        "ambulans mikhaam."
+       ],
+       "spiegazione_it": "Haal è come stai, il tuo stato, e -am lo rende mio con -e, è, attaccato in fondo: bad, male, descrive tutto il corpo in una parola, senza dover dire dove duole.",
+       "tts_fa": "حالم بده.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «saram gij mire.»?",
+       "risposta": "mi gira la testa.",
+       "opzioni": [
+        "mi gira la testa.",
+        "dobbiamo andare in ospedale.",
+        "mi serve un'ambulanza.",
+        "stai tranquillo, sono qui."
+       ],
+       "spiegazione_it": "Gij descrive la testa che gira e mire, va, dice che il giro sta succedendo adesso: saram, la mia testa, è il soggetto, ma in italiano lo sentiamo come un sintomo che ci capita addosso.",
+       "tts_fa": "سرم گیج می‌ره.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «mi gira la testa.»?",
+       "risposta": "saram gij mire.",
+       "opzioni": [
+        "saram gij mire.",
+        "baayad be bimaarestaan berim.",
+        "ambulans mikhaam.",
+        "aaraam baash, man injaam."
+       ],
+       "spiegazione_it": "Gij descrive la testa che gira e mire, va, dice che il giro sta succedendo adesso: saram, la mia testa, è il soggetto, ma in italiano lo sentiamo come un sintomo che ci capita addosso.",
+       "tts_fa": "سرم گیج می‌ره.",
+       "voce": "maschile"
+      }
+     ],
+     "pomeriggio": [
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «baayad be bimaarestaan berim.»?",
+       "risposta": "dobbiamo andare in ospedale.",
+       "opzioni": [
+        "dobbiamo andare in ospedale.",
+        "mi serve un'ambulanza.",
+        "stai tranquillo, sono qui.",
+        "aiutami!"
+       ],
+       "spiegazione_it": "Bimaarestaan è l'ospedale, parola lunga costruita su bimaar, malato: berim, che andiamo, dopo baayad trasforma la preoccupazione in una decisione presa insieme, senza aspettare.",
+       "tts_fa": "باید به بیمارستان بریم.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «dobbiamo andare in ospedale.»?",
+       "risposta": "baayad be bimaarestaan berim.",
+       "opzioni": [
+        "baayad be bimaarestaan berim.",
+        "ambulans mikhaam.",
+        "aaraam baash, man injaam.",
+        "komak kon!"
+       ],
+       "spiegazione_it": "Bimaarestaan è l'ospedale, parola lunga costruita su bimaar, malato: berim, che andiamo, dopo baayad trasforma la preoccupazione in una decisione presa insieme, senza aspettare.",
+       "tts_fa": "باید به بیمارستان بریم.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «ambulans mikhaam.»?",
+       "risposta": "mi serve un'ambulanza.",
+       "opzioni": [
+        "mi serve un'ambulanza.",
+        "stai tranquillo, sono qui.",
+        "aiutami!",
+        "mi sento male."
+       ],
+       "spiegazione_it": "Mikhaam, voglio, qui non è un capriccio ma un bisogno detto chiaro: ambulans è una parola internazionale, uguale quasi ovunque, e proprio per questo in emergenza si capisce subito.",
+       "tts_fa": "آمبولانس می‌خوام.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «mi serve un'ambulanza.»?",
+       "risposta": "ambulans mikhaam.",
+       "opzioni": [
+        "ambulans mikhaam.",
+        "aaraam baash, man injaam.",
+        "komak kon!",
+        "haalam bad-e."
+       ],
+       "spiegazione_it": "Mikhaam, voglio, qui non è un capriccio ma un bisogno detto chiaro: ambulans è una parola internazionale, uguale quasi ovunque, e proprio per questo in emergenza si capisce subito.",
+       "tts_fa": "آمبولانس می‌خوام.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Cosa significa «aaraam baash, man injaam.»?",
+       "risposta": "stai tranquillo, sono qui.",
+       "opzioni": [
+        "stai tranquillo, sono qui.",
+        "aiutami!",
+        "mi sento male.",
+        "mi gira la testa."
+       ],
+       "spiegazione_it": "Aaraam è la calma e baash, stai, la chiede a chi sta male: man injaam, io sono qui, aggiunge la cosa che conta di più in quei minuti, una persona vicina che non se ne va.",
+       "tts_fa": "آرام باش، من اینجام.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "choice",
+       "consegna_it": "Come si dice «stai tranquillo, sono qui.»?",
+       "risposta": "aaraam baash, man injaam.",
+       "opzioni": [
+        "aaraam baash, man injaam.",
+        "komak kon!",
+        "haalam bad-e.",
+        "saram gij mire."
+       ],
+       "spiegazione_it": "Aaraam è la calma e baash, stai, la chiede a chi sta male: man injaam, io sono qui, aggiunge la cosa che conta di più in quei minuti, una persona vicina che non se ne va.",
+       "tts_fa": "آرام باش، من اینجام.",
+       "voce": "femminile"
+      }
+     ],
+     "sera": [
+      {
+       "tipo": "order",
+       "consegna_it": "Metti le parole in ordine",
+       "risposta": "saram gij mire",
+       "opzioni": [
+        "saram",
+        "gij",
+        "mire"
+       ],
+       "spiegazione_it": "Gij descrive la testa che gira e mire, va, dice che il giro sta succedendo adesso: saram, la mia testa, è il soggetto, ma in italiano lo sentiamo come un sintomo che ci capita addosso.",
+       "tts_fa": "سرم گیج می‌ره.",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "type",
+       "consegna_it": "Traduci: «mi serve un'ambulanza.»",
+       "risposta": "ambulans mikhaam.",
+       "opzioni": [],
+       "spiegazione_it": "Mikhaam, voglio, qui non è un capriccio ma un bisogno detto chiaro: ambulans è una parola internazionale, uguale quasi ovunque, e proprio per questo in emergenza si capisce subito.",
+       "tts_fa": "آمبولانس می‌خوام.",
+       "voce": "femminile"
+      },
+      {
+       "tipo": "listen_type",
+       "consegna_it": "Ascolta e scrivi",
+       "risposta": "komak kon!",
+       "opzioni": [],
+       "spiegazione_it": "Komak è l'aiuto e kon, fai, lo trasforma in una richiesta immediata: due parole sole, senza giri, perché in un'emergenza la brevità aiuta chi deve capire e muoversi.",
+       "tts_fa": "کمک کن!",
+       "voce": "maschile"
+      },
+      {
+       "tipo": "speak",
+       "consegna_it": "Dillo ad alta voce",
+       "risposta": "aaraam baash, man injaam.",
+       "opzioni": [],
+       "spiegazione_it": "Aaraam è la calma e baash, stai, la chiede a chi sta male: man injaam, io sono qui, aggiunge la cosa che conta di più in quei minuti, una persona vicina che non se ne va.",
+       "tts_fa": "آرام باش، من اینجام.",
+       "voce": "femminile"
+      }
+     ]
+    }
+   }
   }
  ],
  "phrases": [
@@ -18559,6 +19067,162 @@
    "reps": 0,
    "saved": false,
    "lastSeenDate": ""
+  },
+  {
+   "finglish": "komak kon!",
+   "italiano": "aiutami!",
+   "nota_it": "Komak è l'aiuto e kon, fai, lo trasforma in una richiesta immediata: due parole sole, senza giri, perché in un'emergenza la brevità aiuta chi deve capire e muoversi.",
+   "tts_fa": "کمک کن!",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Kon dà del tu a chi ti è vicino; konid chiede lo stesso aiuto con il Lei, a una persona sconosciuta o a chi risponde al telefono.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "komak konid!",
+    "tts_fa": "کمک کنید!",
+    "voce": "maschile",
+    "italiano": "mi aiuti! (Lei)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "haalam bad-e.",
+   "italiano": "mi sento male.",
+   "nota_it": "Haal è come stai, il tuo stato, e -am lo rende mio con -e, è, attaccato in fondo: bad, male, descrive tutto il corpo in una parola, senza dover dire dove duole.",
+   "tts_fa": "حالم بده.",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Haalam e bad-e sono le forme parlate attaccate; haal-e man e bad ast dicono la stessa cosa con le parole intere, come si racconta a chi deve aiutarti.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "haal-e man bad ast.",
+    "tts_fa": "حال من بد است.",
+    "voce": "maschile",
+    "italiano": "mi sento male. (formale)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "saram gij mire.",
+   "italiano": "mi gira la testa.",
+   "nota_it": "Gij descrive la testa che gira e mire, va, dice che il giro sta succedendo adesso: saram, la mia testa, è il soggetto, ma in italiano lo sentiamo come un sintomo che ci capita addosso.",
+   "tts_fa": "سرم گیج می‌ره.",
+   "voce": "maschile",
+   "registro": "informale",
+   "nota_registro": "Mire è la forma parlata accorciata; miravad la dice intera e più curata, come quando descrivi il sintomo con calma a chi ti sta visitando.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "saram gij miravad.",
+    "tts_fa": "سرم گیج می‌رود.",
+    "voce": "maschile",
+    "italiano": "mi gira la testa. (formale)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "baayad be bimaarestaan berim.",
+   "italiano": "dobbiamo andare in ospedale.",
+   "nota_it": "Bimaarestaan è l'ospedale, parola lunga costruita su bimaar, malato: berim, che andiamo, dopo baayad trasforma la preoccupazione in una decisione presa insieme, senza aspettare.",
+   "tts_fa": "باید به بیمارستان بریم.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Berim è la forma parlata di noi; beravim la dice intera, con lo stesso noi ma in un tono più curato, come in una decisione annunciata con fermezza.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "baayad be bimaarestaan beravim.",
+    "tts_fa": "باید به بیمارستان برویم.",
+    "voce": "femminile",
+    "italiano": "dobbiamo andare in ospedale. (formale)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "ambulans mikhaam.",
+   "italiano": "mi serve un'ambulanza.",
+   "nota_it": "Mikhaam, voglio, qui non è un capriccio ma un bisogno detto chiaro: ambulans è una parola internazionale, uguale quasi ovunque, e proprio per questo in emergenza si capisce subito.",
+   "tts_fa": "آمبولانس می‌خوام.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Mikhaam è la forma parlata; mikhaaham la dice intera e cortese, come si parla a chi risponde al numero di emergenza e deve mandare aiuto.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "ambulans mikhaaham.",
+    "tts_fa": "آمبولانس می‌خواهم.",
+    "voce": "femminile",
+    "italiano": "mi serve un'ambulanza. (formale)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
+  },
+  {
+   "finglish": "aaraam baash, man injaam.",
+   "italiano": "stai tranquillo, sono qui.",
+   "nota_it": "Aaraam è la calma e baash, stai, la chiede a chi sta male: man injaam, io sono qui, aggiunge la cosa che conta di più in quei minuti, una persona vicina che non se ne va.",
+   "tts_fa": "آرام باش، من اینجام.",
+   "voce": "femminile",
+   "registro": "informale",
+   "nota_registro": "Baash e injaam danno del tu a chi conosci bene; baashid e inja hastam dicono la stessa vicinanza con il Lei, a una persona sconosciuta che sta male.",
+   "variante": {
+    "registro": "formale",
+    "finglish": "aaraam baashid, man inja hastam.",
+    "tts_fa": "آرام باشید، من اینجا هستم.",
+    "voce": "femminile",
+    "italiano": "stia tranquillo, sono qui. (Lei)"
+   },
+   "topic": "In emergenza: komak kon, ambulans mikhaam",
+   "box": 0,
+   "dueDate": "2027-01-11",
+   "due": false,
+   "seen": 0,
+   "correct": 0,
+   "wrong": 0,
+   "reps": 0,
+   "saved": false,
+   "lastSeenDate": ""
   }
  ],
  "gloss": {
@@ -18889,7 +19553,7 @@
   "mikhaam": "voglio",
   "mikhaanam": "leggo / studio (formale)",
   "mikhaay": "vuoi",
-  "mikhoram": "prendo / mangio",
+  "mikhoram": "mangio / bevo",
   "mikhori": "mangi / bevi",
   "mikhorid": "mangiate / bevete",
   "mikhorim": "mangiamo / beviamo",
@@ -19264,6 +19928,17 @@
   "natars": "non avere paura",
   "avval": "prima",
   "hafte-ye": "settimana di",
-  "mibinam": "vedo"
+  "mibinam": "vedo",
+  "haalam": "come sto / il mio stato",
+  "haal-e": "stato di",
+  "bad-e": "è male",
+  "gij": "che gira / vertigine",
+  "mire": "va",
+  "miravad": "va (formale)",
+  "bimaarestaan": "ospedale",
+  "ambulans": "ambulanza",
+  "injaam": "sono qui",
+  "shode": "successo / diventato",
+  "mersi": "grazie (informale)"
  }
 }
