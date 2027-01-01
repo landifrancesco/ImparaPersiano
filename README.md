@@ -1,6 +1,6 @@
 # ImparaPersiano
 
-**Versione: v3.33** · **Provala subito: https://impara-persiano.pages.dev**
+**Versione: v3.34** · **Provala subito: https://impara-persiano.pages.dev**
 
 Web app tipo Duolingo per imparare il **persiano parlato** partendo
 dall'italiano: traslitterazione latina a schermo (niente alfabeto
